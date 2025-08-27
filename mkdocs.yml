@@ -1,0 +1,65 @@
+site_name: "UMNI: Документация"
+theme:
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.annotation
+    - content.code.copy
+  language: ru
+  logo: assets/umni_logo_rus.svg
+  favicon: assets/favicon.png
+  name: material
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system preference
+extra:
+  plugins:
+    - search
+    - i18n:
+      default_language: ru
+      languages:
+        en: English
+        ru: Русский
+  palette:
+    primary: custom
+extra_css:
+  - stylesheets/extra.css
+nav:
+  - Добро пожаловать: index.md
+  - Руководство:
+    - Экосистема:
+      - Описание: ecosystem/index.md
+      - Системные требования: ecosystem/system-requirements.md
+      - Быстрый старт: ecosystem/fast-start.md
+      - Установка: ecosystem/install.md
+      - Первый запуск: ecosystem/first-run.md
+    - Устройства:
+        - Вступление: devices/index.md
+        - УМНЫЙ К1:
+          - devices/umni-c-one/index.md
+          - devices/umni-c-one/1-naznacenie-klemmnyx-kolodok.md
+          - devices/umni-c-one/2-tipovaia-sxema-vkliuceniia-ustroistv-i-datcikov.md
+          - devices/umni-c-one/3-pervyi-zapusk-kontrollera-umnyi-k1.md
+          - devices/umni-c-one/4-opisanie-interfeisa.md
+          - devices/umni-c-one/5-informacionnaya-panel.md
+          - devices/umni-c-one/6-panel-climata.md
+          - devices/umni-c-one/7-panel-upravleniya-portami-vvoda-vyvoda.md
