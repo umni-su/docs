@@ -49,7 +49,8 @@ description: "Единая прошивка UMNI Uni для контроллер
 - [Профили устройств](/docs/umni-uni/profiles) — функции, пины, размеры образов.
 - [Конфигурация](/docs/umni-uni/configuration) — `Kconfig`, порядок defaults, разметка flash.
 - [Устройство прошивки](/docs/umni-uni/architecture) — компоненты и порядок инициализации.
-- [REST API](/docs/umni-uni/rest-api) — авторизация, формат ответов и известные эндпоинты.
+- [REST API](/docs/umni-uni/rest-api) — авторизация, формат ответов и все эндпоинты.
+- [Модули прошивки](/docs/umni-uni/modules) — справочник по компонентам, начиная с OpenTherm.
 - [Известные проблемы](/docs/umni-uni/troubleshooting) — проверенные грабли.
 
 :::warning Документация и код

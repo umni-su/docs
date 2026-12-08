@@ -24,8 +24,9 @@ description: "Компоненты UMNI Uni, шина событий, хране
 | `um_webhooks`, `um_trust` | Вебхуки и доверенное управление по HMAC |
 | `um_dio`, `um_opencollectors`, `um_buzzer`, `um_alarm` | Входы/выходы PCF8574, OC, зуммер, тревога |
 | `um_adc_common`, `um_adc`, `um_ntc` | Аналоговые входы и NTC |
-| `um_onewire`, `um_opentherm`, `um_rf433` | 1-Wire, OpenTherm, RF433 |
+| `um_onewire`, [`um_opentherm`](/docs/umni-uni/modules/um-opentherm), `um_rf433` | 1-Wire, OpenTherm, RF433 |
 | `um_automations` | Автоматизации |
+| `um_consts` | Именованные константы для правил и cron |
 | `um_cron`, `um_helpers` | Расписание после NTP, SNTP, mDNS, время |
 
 ## Порядок инициализации {/* #init-order */}

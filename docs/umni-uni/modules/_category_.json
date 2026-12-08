@@ -1,0 +1,8 @@
+{
+  "label": "Модули прошивки",
+  "position": 10,
+  "link": {
+    "type": "doc",
+    "id": "umni-uni/modules/index"
+  }
+}

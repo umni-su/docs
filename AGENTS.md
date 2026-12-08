@@ -59,6 +59,13 @@ Never edit or commit them. Do not reintroduce `mkdocs.yml` or `site/`.
 - Do not invent pins, API fields, versions, or build statuses. Verify against
   `C:\Develop\UMNI\Firmwares\umni-uni` (`README.md`, `AGENTS.md`, `configs/`,
   `main/Kconfig.projbuild`, `partitions.csv`).
+- REST API routes are defined in `um_webserver_start()` in
+  `components/um_webserver/um_webserver.c`; handler behavior lives in the same
+  file and in `um_trust.c`. The old BookStack page is incomplete and partly
+  outdated.
+- Module pages live in `docs/umni-uni/modules/um-<name>.md`. Start from the
+  component README and public header, then add the page to
+  `docs/umni-uni/modules/index.md`.
 - Profile status is volatile: `umni-c1`, `umni-c1-mini`, `umni-c1-v2` build;
   `umni-ot` and `umni-skud` do not. Re-check before changing the table.
 - The firmware README can lag behind config. `sdkconfig.defaults` and

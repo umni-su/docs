@@ -50,7 +50,8 @@ and check `configs/`.
 - [Device profiles](/docs/umni-uni/profiles) — features, pins, image sizes.
 - [Configuration](/docs/umni-uni/configuration) — Kconfig, defaults order, flash layout.
 - [Firmware architecture](/docs/umni-uni/architecture) — components and init order.
-- [REST API](/docs/umni-uni/rest-api) - auth, response format, and known endpoints.
+- [REST API](/docs/umni-uni/rest-api) - auth, response format, and all endpoints.
+- [Firmware modules](/docs/umni-uni/modules) - component reference, starting with OpenTherm.
 - [Known issues](/docs/umni-uni/troubleshooting) - verified pitfalls.
 
 :::warning Docs and code
