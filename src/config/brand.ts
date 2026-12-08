@@ -1,0 +1,20 @@
+export const brand = {
+  name: 'UMNI',
+  title: 'UMNI Docs',
+  tagline: 'Документация прошивки, приложения и экосистемы UMNI',
+  url: 'https://docs.umni.su',
+  github: 'https://github.com/umni-su',
+  docsRepo: 'https://github.com/umni-su/docs',
+  site: 'https://umni.su',
+  favicon: 'img/brand/favicon.png',
+  logo: {
+    light: 'img/brand/logo-light.svg',
+    dark: 'img/brand/logo-dark.svg',
+    alt: 'UMNI',
+  },
+  colors: {
+    primary: '#008DD2',
+    primaryDark: '#006AA1',
+    primaryLight: '#109EE3',
+  },
+} as const;

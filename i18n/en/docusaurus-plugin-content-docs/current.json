@@ -1,0 +1,22 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.docs.category.Прошивка UMNI Uni": {
+    "message": "UMNI Uni firmware",
+    "description": "The label for category 'Прошивка UMNI Uni' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Устройства": {
+    "message": "Devices",
+    "description": "The label for category 'Устройства' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.УМНЫЙ К1 (UMNI-C1)": {
+    "message": "UMNI-C1 (UMNY K1)",
+    "description": "The label for category 'УМНЫЙ К1 (UMNI-C1)' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Разработчикам": {
+    "message": "Contributors",
+    "description": "The label for category 'Разработчикам' in sidebar 'docs'"
+  }
+}

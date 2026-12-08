@@ -1,0 +1,50 @@
+/**
+ * Глобальные стили UMNI Docs.
+ *
+ * Брендовые цвета и логотипы задаются в src/config/brand.ts.
+ * Здесь — только CSS-переменные Infima и небольшие визуальные правки.
+ */
+
+:root {
+  --ifm-color-primary: #008dd2;
+  --ifm-color-primary-dark: #007fbd;
+  --ifm-color-primary-darker: #0078b3;
+  --ifm-color-primary-darkest: #006aa1;
+  --ifm-color-primary-light: #109ee3;
+  --ifm-color-primary-lighter: #1aa5e7;
+  --ifm-color-primary-lightest: #3bb4ec;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --umni-hero-gradient: linear-gradient(135deg, #006aa1 0%, #008dd2 55%, #109ee3 100%);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #109ee3;
+  --ifm-color-primary-dark: #0d8ecb;
+  --ifm-color-primary-darker: #0c86c0;
+  --ifm-color-primary-darkest: #0a6e9e;
+  --ifm-color-primary-light: #29aae8;
+  --ifm-color-primary-lighter: #35afea;
+  --ifm-color-primary-lightest: #61c2ef;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+.navbar__logo {
+  height: 2rem;
+  width: auto;
+}
+
+.navbar__title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.markdown img {
+  max-width: 100%;
+  height: auto;
+}
+
+.markdown table {
+  display: table;
+  width: 100%;
+}
