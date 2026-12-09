@@ -56,9 +56,11 @@ repositories. Production needs:
 - controller access to the server over HTTP;
 - a reverse proxy if the server is exposed to the internet.
 
-:::warning Do not expose everything
+:::warning[Do not expose everything]
+
 The server stores tokens and device settings. Restrict API access, use HTTPS on
 the external perimeter, and do not publish PostgreSQL to the internet.
+
 :::
 
 ## API docs {/* #api */}

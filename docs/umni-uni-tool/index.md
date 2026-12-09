@@ -74,9 +74,11 @@ UMNI Uni публикует mDNS-сервис `_umni_api._tcp`. UMNI UNI TOOL с
 `syslog-data` и `syslog-status`. Полезные события: `rest`, `rf433_scan`,
 `fw_update`.
 
-:::note Порты ниже 1024
+:::note[Порты ниже 1024]
+
 На Linux, macOS и Android порт ниже 1024 требует повышенных прав. Если не
 хотите запускать приложение от администратора, выберите порт выше 1024.
+
 :::
 
 ## Ограничения {/* #limitations */}

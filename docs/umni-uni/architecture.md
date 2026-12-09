@@ -15,19 +15,20 @@ description: "Компоненты UMNI Uni, шина событий, хране
 
 | Компонент | Роль |
 | --- | --- |
-| `um_events` | Шина событий ESP-IDF (`UMNI_EVENT_*`) |
-| `um_capabilities` | Реестр включённых возможностей устройства |
-| `um_nvs`, `um_storage`, `um_store` | NVS, SPIFFS (`/spiffs`), JSON-хранилище |
-| `um_log` | Журнал: кольцо в ОЗУ, ротация в SPIFFS, REST `/api/log` |
-| `um_network`, `um_wifi`, `um_ethernet` | Сеть: Wi-Fi и W5500 по SPI |
-| `um_sockets`, `um_webserver` | TCP-сокеты, syslog, REST API и OTA |
-| `um_webhooks`, `um_trust` | Вебхуки и доверенное управление по HMAC |
-| `um_dio`, `um_opencollectors`, `um_buzzer`, `um_alarm` | Входы/выходы PCF8574, OC, зуммер, тревога |
-| `um_adc_common`, `um_adc`, `um_ntc` | Аналоговые входы и NTC |
-| `um_onewire`, [`um_opentherm`](/docs/umni-uni/modules/um-opentherm), `um_rf433` | 1-Wire, OpenTherm, RF433 |
-| `um_automations` | Автоматизации |
-| `um_consts` | Именованные константы для правил и cron |
-| `um_cron`, `um_helpers` | Расписание после NTP, SNTP, mDNS, время |
+| [`um_events`](/docs/umni-uni/modules/um-events) | Шина событий ESP-IDF (`UMNI_EVENT_*`) |
+| [`um_capabilities`](/docs/umni-uni/modules/um-capabilities) | Реестр включённых возможностей устройства |
+| [`um_nvs`](/docs/umni-uni/modules/um-nvs), [`um_storage`](/docs/umni-uni/modules/um-storage), [`um_store`](/docs/umni-uni/modules/um-store) | NVS, SPIFFS (`/spiffs`), JSON-хранилище |
+| [`um_log`](/docs/umni-uni/modules/um-log) | Журнал: RAM-кольцо, опциональный syslog, REST `/api/log` |
+| `um_network`, [`um_wifi`](/docs/umni-uni/modules/um-wifi), [`um_ethernet`](/docs/umni-uni/modules/um-ethernet) | Сеть: Wi-Fi и W5500 по SPI |
+| [`um_sockets`](/docs/umni-uni/modules/um-sockets), [`um_webserver`](/docs/umni-uni/modules/um-webserver) | TCP-сокеты, syslog, REST API и OTA |
+| [`um_webhooks`](/docs/umni-uni/modules/um-webhooks), [`um_trust`](/docs/umni-uni/modules/um-trust) | Вебхуки и доверенное управление по HMAC |
+| [`um_dio`](/docs/umni-uni/modules/um-dio), [`um_opencollectors`](/docs/umni-uni/modules/um-opencollectors), [`um_buzzer`](/docs/umni-uni/modules/um-buzzer), [`um_alarm`](/docs/umni-uni/modules/um-alarm) | Входы/выходы PCF8574, OC, зуммер, тревога |
+| `um_adc_common`, [`um_adc`](/docs/umni-uni/modules/um-adc), [`um_ntc`](/docs/umni-uni/modules/um-ntc) | Аналоговые входы и NTC |
+| [`um_onewire`](/docs/umni-uni/modules/um-onewire), [`um_opentherm`](/docs/umni-uni/modules/um-opentherm), [`um_rf433`](/docs/umni-uni/modules/um-rf433) | 1-Wire, OpenTherm, RF433 |
+| [`um_automations`](/docs/umni-uni/modules/um-automations) | Автоматизации |
+| [`um_consts`](/docs/umni-uni/modules/um-consts) | Именованные константы для правил и cron |
+| [`um_cron`](/docs/umni-uni/modules/um-cron), `um_helpers` | Расписание после NTP, SNTP, mDNS, время |
+| [`um_peer_events`](/docs/umni-uni/modules/um-peer-events) | Подписанные UDP-события датчиков между peer-ами |
 
 ## Порядок инициализации {/* #init-order */}
 
@@ -71,8 +72,8 @@ flowchart LR
 - Компоненты общаются через шину событий `um_events` (`UMNI_EVENT_BASE`).
 - Набор возможностей — `um_capabilities` (битовая маска и имена).
 - Конфиги — JSON в `/spiffs` (`um_storage`/`um_store`) плюс NVS (`um_nvs`).
-- REST API и OTA — `um_webserver`; SSE — `um_sse_server`; авторизация —
-  `um_trust` (Bearer-токен / Admin-HMAC / peer-HMAC).
+- REST API и OTA — `um_webserver`; авторизация — `um_trust`
+  (Bearer-токен / Admin-HMAC / peer-HMAC).
 - Сетевые события: `UMNI_EVENT_ETH_*`, `UMNI_EVENT_WIFI_*`.
 
 ## Соглашения {/* #conventions */}
@@ -90,9 +91,11 @@ flowchart LR
   `um_trust_enforce`.
 - Не логируйте токены, пароли и HMAC-ключи.
 
-:::warning Все компоненты собираются всегда
+:::warning[Все компоненты собираются всегда]
+
 Фильтрация компонентов по `UM_FEATURE_*` в `CMakeLists.txt` не работает:
 `COMPONENTS_BASE_DIR` не задан, а признаки фич ещё не загружены. Отключение
 фич действует только через `#if` в C-коде. Учитывайте это, если добавляете
 код без guard-ов.
+
 :::

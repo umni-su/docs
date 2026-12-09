@@ -21,6 +21,18 @@ npm.cmd run write-translations -- --locale en
 - There is no test runner or linter. Do not invent one.
 - On this Windows machine `npm.ps1` is blocked by ExecutionPolicy. Use
   `npm.cmd` in PowerShell.
+- Do not run `npm run build` while `npm run start` is running: both use
+  `.docusaurus`. A build leaves the EN locale config (`baseUrl: /en/`) in that
+  folder, and the running dev server then returns 404 for `/docs/...` and shows
+  the EN shell. Stop the dev server before building, or use a separate worktree.
+- The dev server runs one locale at a time. The locale dropdown only works in a
+  production build (`npm run build` + `npm run serve`); in dev, `/en/` is not
+  served by a RU `npm start`.
+- Keep `mermaid` pinned to `11.17.2` for reproducibility. Mermaid 11 and 12 both
+  crash on diagram hover with `tooltipElem.transition is not a function`; this
+  is why `src/css/custom.css` disables pointer events on
+  `.docusaurus-mermaid-container svg g.node`. Do not remove that rule unless
+  you replace the Mermaid tooltip handling.
 - Files are UTF-8. PowerShell 5.1 `Get-Content` without `-Encoding UTF8` garbles
   Cyrillic; prefer the Read tool or pass the encoding explicitly.
 
@@ -52,6 +64,9 @@ Never edit or commit them. Do not reintroduce `mkdocs.yml` or `site/`.
   ```
 
   The old `{#build}` form is not valid MDX here and fails the build.
+- Admonitions use the Docusaurus v3 title form `:::warning[Заголовок]` and need
+  blank lines after the opening and before the closing `:::`. The old
+  `:::warning Заголовок` form renders as literal text.
 - Internal doc links must be absolute routes (`/docs/umni-uni/build`), not
   relative `./build.md`. Relative links break in the English build when only
   part of the pages are translated.

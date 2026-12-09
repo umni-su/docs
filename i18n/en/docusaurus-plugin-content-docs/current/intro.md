@@ -28,10 +28,12 @@ a controller with Ethernet, Wi-Fi, OpenTherm, 1-Wire, and digital I/O.
 - Deploying a server? Start with the [ecosystem overview](/docs/ecosystem).
 - Want to fix or extend a page? See the [contributor guide](/docs/contributing).
 
-:::info Documentation status
+:::info[Documentation status]
+
 Some sections are still in progress. Firmware facts are checked against the
 [UMNI Uni source code](https://github.com/umni-su/umni-uni), not old articles.
 When docs and `configs/` disagree, the code is right.
+
 :::
 
 ## Reporting issues {/* #feedback */}

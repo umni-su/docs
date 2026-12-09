@@ -72,9 +72,11 @@ Message format: `<PRI>hostname tag: {...}`. Events are available in Tauri as
 `syslog-data` and `syslog-status`. Useful events: `rest`, `rf433_scan`, and
 `fw_update`.
 
-:::note Ports below 1024
+:::note[Ports below 1024]
+
 On Linux, macOS, and Android, ports below 1024 require elevated privileges. Pick
 a port above 1024 if you do not want to run the app as administrator.
+
 :::
 
 ## Limitations {/* #limitations */}

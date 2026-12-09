@@ -54,8 +54,10 @@ and check `configs/`.
 - [Firmware modules](/docs/umni-uni/modules) - component reference, starting with OpenTherm.
 - [Known issues](/docs/umni-uni/troubleshooting) - verified pitfalls.
 
-:::warning Docs and code
+:::warning[Docs and code]
+
 The firmware README can lag behind `configs/` and `AGENTS.md`. In this
 documentation the source of truth is `sdkconfig.defaults`,
 `configs/sdkconfig.defaults.*`, `main/Kconfig.projbuild`, and `partitions.csv`.
+
 :::

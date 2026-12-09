@@ -8,9 +8,11 @@ description: "Полный справочник REST API UMNI Uni: все энд
 REST API отдаёт компонент `um_webserver`. Все маршруты зарегистрированы в
 [`components/um_webserver/um_webserver.c`](https://github.com/umni-su/umni-uni/blob/main/components/um_webserver/um_webserver.c).
 
-:::warning Не публикуйте контроллер в интернет
+:::warning[Не публикуйте контроллер в интернет]
+
 API рассчитан на локальную сеть или выделенную подсеть. Для внешнего доступа
 используйте обратный прокси с HTTPS и ограничением по IP.
+
 :::
 
 ## Общие правила {/* #common */}
@@ -82,7 +84,7 @@ Authorization: Bearer <token>
 | `POST /api/settings` | Только секция `opentherm` при праве `opentherm` |
 | `POST /api/beep` | По праву `buzzer` |
 | `POST /api/rf/scan` | По праву `rf433` |
-| `GET /api/configuration`, `/api/reboot`, `/api/ota/*`, `/api/trust/*`, `/api/automations`, `/api/cron`, `/api/consts`, `/api/log`, `/api/wifi/scan`, `/api/login` | Запрещён |
+| `GET /api/configuration`, `/api/reboot`, `/api/ota/*`, `/api/trust/*`, `/api/automations`, `/api/cron`, `/api/consts`, `/api/log`, `/api/storage/*`, `/api/wifi/scan`, `/api/login` | Запрещён |
 
 ## Все эндпоинты {/* #endpoints */}
 
@@ -99,8 +101,12 @@ Authorization: Bearer <token>
 | `POST` | `/api/state` | Текущее состояние capability |
 | `GET` | `/api/configuration` | Прочитать конфигурацию устройства |
 | `POST` | `/api/configuration` | Сохранить конфигурацию устройства |
-| `GET` | `/api/log` | Журнал событий |
+| `GET` | `/api/log` | Журнал событий (RAM) |
 | `DELETE` | `/api/log` | Очистить журнал |
+| `GET` | `/api/storage/list` | Список файлов `/spiffs` |
+| `GET` | `/api/storage/file?name=` | Скачать файл конфигурации |
+| `PUT` | `/api/storage/file?name=` | Загрузить файл конфигурации |
+| `POST` | `/api/storage/format?confirm=FORMAT` | Отформатировать `/spiffs` |
 | `GET` | `/api/wifi/scan` | Сканировать Wi-Fi |
 | `POST` | `/api/rf/scan` | Запустить RF433-сканирование |
 | `GET` | `/api/automations` | Список автоматизаций |
@@ -162,7 +168,7 @@ Authorization: Bearer <token>
       }
     ],
     "heap": {"total": 380928, "free": 190464, "min": 166876},
-    "storage": {"total": 188416, "used": 12345, "free": 176071}
+    "storage": {"mounted": true, "total": 188416, "used": 12345, "free": 176071}
   }
 }
 ```
@@ -182,7 +188,7 @@ Authorization: Bearer <token>
 | `config` | `true`, если режим конфигурации **не** активен |
 | `networks` | Сетевые интерфейсы |
 | `heap` | Память |
-| `storage` | SPIFFS |
+| `storage` | SPIFFS: `mounted`, а при монтировании — `total/used/free` |
 
 `GET /api/systeminfo` разрешён peer-устройствам без прав.
 
@@ -256,9 +262,11 @@ disabled`; если `section` не передан — `Invalid arguments`.
 Форма `adc`/`ntc`/`rf433` зависит от компонента; используйте ответ устройства
 как источник истины.
 
-:::note Старый `section=dio`
+:::note[Старый `section=dio`]
+
 В старых статьях был `GET /api/conf?section=dio`. Текущий код отдаёт `inputs` и
 `outputs` отдельно. `dio` вернёт `Not found`.
+
 :::
 
 ### GET /api/reboot {/* #reboot */}
@@ -362,9 +370,11 @@ disabled`; если `section` не передан — `Invalid arguments`.
 | `wifi_ap_ssid`, `wifi_ap_password` | AP использует те же NVS-ключи, что STA |
 | `eth_*` | Тип IP (`1` DHCP, `2` static), адреса |
 
-:::warning Смена токена
+:::warning[Смена токена]
+
 При `"set_token": true` и пустом/коротком `token` сохранённый токен удаляется.
 После этого API снова доступен без авторизации, пока не задан новый токен.
+
 :::
 
 Ответ:
@@ -559,10 +569,12 @@ Peer-доступ — по праву, совпадающему с `capability`.
 - Действие: `capability`, `action` (`0`/`1`), опционально `subtype`, `peer`.
 - `active` опционален; сервер сам назначает `id`.
 
-:::warning Старый формат не подходит
+:::warning[Старый формат не подходит]
+
 В REST API v1.0 было `if: {"capability": ..., "op": ..., "value": ...}`.
 Текущий `um_webserver` требует `if.type` и `if.rules`; старый формат вернёт
 `Invalid arguments`.
+
 :::
 
 Полная схема — в
@@ -721,23 +733,62 @@ Peer-доступ ко всем `/api/consts` запрещён. При изме�
   "total": 137,
   "dropped": 0,
   "write_errors": 0,
+  "flushes": 0,
   "lines": [
     {
       "level": "E",
       "ts_ms": 1240,
       "tag": "wifi",
-      "msg": "STA disconnected",
-      "raw": "E (1240) wifi: STA disconnected"
+      "msg": "STA disconnected"
     }
   ]
 }
 ```
+
+Журнал хранится только в RAM (последние 64 строки). После перезагрузки он
+пуст; историю сохраняет только syslog-приёмник (`CONFIG_UM_CFG_LOG_SYSLOG`).
+`write_errors` и `flushes` всегда 0 и оставлены для совместимости.
 
 Требует `LOG`. Peer-доступ запрещён.
 
 ### DELETE /api/log {/* #delete-log */}
 
 Очищает журнал. Ответ: `{"success": true, "data": {"cleared": true}}`.
+
+---
+
+## Резервное копирование {/* #backup */}
+
+Доступно только локальному администратору (Bearer/`?token=`); peer-HMAC
+отклоняется. Подробности — в [`um_backup`](/docs/umni-uni/modules/um-backup).
+
+| Метод | Путь | Назначение |
+| --- | --- | --- |
+| `GET` | `/api/storage/list?all=0` | Файлы в `/spiffs`; `all=1` показывает `.bak/.new` |
+| `GET` | `/api/storage/file?name=<file>` | Скачать файл (octet-stream, чанками) |
+| `PUT` | `/api/storage/file?name=<file>` | Загрузить файл (до 32 КБ) |
+| `POST` | `/api/storage/format?confirm=FORMAT` | Отформатировать раздел |
+
+`GET /api/storage/list`:
+
+```json
+{
+  "success": true,
+  "data": {
+    "mount": "/spiffs",
+    "count": 1,
+    "files": [{"name": "consts.json", "size": 412}],
+    "upload_max": 32768,
+    "total": 165911,
+    "used": 2100
+  }
+}
+```
+
+`PUT` пишет через `.tmp → fsync → .new → .bak/основной` и возвращает
+`need_reboot: true`: после восстановления конфигов нужна перезагрузка.
+Формат требует `confirm=FORMAT` (или заголовок `X-UMNI-Confirm: FORMAT`),
+удаляет все файлы раздела и не затрагивает NVS.
 
 ---
 
@@ -863,11 +914,13 @@ idf.py -p COM29 erase-otadata
 
 ## Legacy: POST /api/login {/* #login */}
 
-:::danger Legacy-заглушка
+:::danger[Legacy-заглушка]
+
 В текущем коде `/api/login` принимает только `admin` / `1234` и возвращает
 фиксированный `secret_token_12345`. Не используйте этот эндпоинт для реальной
 аутентификации. Рабочий токен задаётся через `POST /api/configuration` с
 `set_token: true`.
+
 :::
 
 ```json

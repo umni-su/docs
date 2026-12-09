@@ -8,25 +8,64 @@ description: "Справочник по компонентам UMNI Uni: наз�
 
 Каждый модуль UMNI Uni — отдельный компонент `components/um_*` со своим
 `CMakeLists.txt`, `idf_component.yml`, публичным заголовком и README. Здесь
-собраны пользовательские и разработческие страницы по модулям.
+собраны страницы по всем компонентам, у которых есть README.
 
-## Документированные модули {/* #documented */}
+## Ядро {/* #core */}
 
-| Модуль | Что делает | Статус страницы |
-| --- | --- | --- |
-| [`um_opentherm`](./um-opentherm.md) | Управление котлом по OpenTherm/Plus | Готово |
-| `um_webserver` | REST API, OTA, SSE | Описан в [REST API](/docs/umni-uni/rest-api) |
-| `um_automations` | Правила автоматизации | Кратко в [REST API](/docs/umni-uni/rest-api) |
-| `um_cron` | Расписания после NTP | Кратко в [REST API](/docs/umni-uni/rest-api) |
-| `um_consts` | Именованные константы для правил | См. [REST API](/docs/umni-uni/rest-api#consts) |
-| `um_trust` | Доверенное управление и сопряжение | См. [um_trust](/docs/umni-uni/rest-api#trust) |
-| `um_log` | Журнал событий и `/api/log` | См. [REST API](/docs/umni-uni/rest-api#log) |
+| Модуль | Что делает |
+| --- | --- |
+| [`um_events`](/docs/umni-uni/modules/um-events) | Шина событий `UMNI_EVENT_*` |
+| [`um_capabilities`](/docs/umni-uni/modules/um-capabilities) | Реестр возможностей устройства |
+| [`um_nvs`](/docs/umni-uni/modules/um-nvs) | Настройки в NVS |
+| [`um_storage`](/docs/umni-uni/modules/um-storage) | Монтирование SPIFFS и файлы |
+| [`um_store`](/docs/umni-uni/modules/um-store) | Кольцевой буфер значений |
+| [`um_consts`](/docs/umni-uni/modules/um-consts) | Именованные константы |
+| [`um_log`](/docs/umni-uni/modules/um-log) | RAM-журнал событий и `/api/log` |
+| [`um_backup`](/docs/umni-uni/modules/um-backup) | Бэкап и восстановление `/spiffs` по REST |
 
-Остальные компоненты (`um_dio`, `um_adc`, `um_ntc`, `um_onewire`, `um_rf433`,
-`um_network`, `um_wifi`, `um_ethernet`, `um_sockets`, `um_webhooks`,
-`um_opencollectors`, `um_buzzer`, `um_alarm`, `um_storage`, `um_nvs`,
-`um_capabilities`, `um_events`, `um_helpers`) пока описаны в своих README и в
-разделе [Устройство прошивки](/docs/umni-uni/architecture).
+## Сеть и безопасность {/* #network */}
+
+| Модуль | Что делает |
+| --- | --- |
+| [`um_wifi`](/docs/umni-uni/modules/um-wifi) | STA, AP и AP+STA |
+| [`um_ethernet`](/docs/umni-uni/modules/um-ethernet) | W5500 по SPI |
+| [`um_sockets`](/docs/umni-uni/modules/um-sockets) | UDP syslog и mDNS-резолв |
+| [`um_webhooks`](/docs/umni-uni/modules/um-webhooks) | HTTP/HTTPS-вебхуки |
+| [`um_trust`](/docs/umni-uni/modules/um-trust) | Сопряжение и HMAC между устройствами |
+| [`um_webserver`](/docs/umni-uni/modules/um-webserver) | REST API, OTA и обработчики |
+| [`um_peer_events`](/docs/umni-uni/modules/um-peer-events) | Подписанные UDP-события peer-ов |
+
+## Входы и выходы {/* #io */}
+
+| Модуль | Что делает |
+| --- | --- |
+| [`um_dio`](/docs/umni-uni/modules/um-dio) | 6 входов и 8 выходов на PCF8574 |
+| [`um_opencollectors`](/docs/umni-uni/modules/um-opencollectors) | Выходы OC1/OC2 |
+| [`um_buzzer`](/docs/umni-uni/modules/um-buzzer) | Зуммер и шаблоны бипов |
+| [`um_alarm`](/docs/umni-uni/modules/um-alarm) | Вход тревоги с прерыванием |
+
+## Датчики {/* #sensors */}
+
+| Модуль | Что делает |
+| --- | --- |
+| [`um_adc`](/docs/umni-uni/modules/um-adc) | Аналоговые входы AI1/AI2 |
+| [`um_ntc`](/docs/umni-uni/modules/um-ntc) | NTC-термисторы |
+| [`um_onewire`](/docs/umni-uni/modules/um-onewire) | 1-Wire и DS18B20 |
+| [`um_rf433`](/docs/umni-uni/modules/um-rf433) | Приёмник 433 МГц |
+
+## Управление {/* #control */}
+
+| Модуль | Что делает |
+| --- | --- |
+| [`um_opentherm`](/docs/umni-uni/modules/um-opentherm) | Управление котлом по OpenTherm/Plus |
+| [`um_automations`](/docs/umni-uni/modules/um-automations) | Правила `if`/`then`/`else` |
+| [`um_cron`](/docs/umni-uni/modules/um-cron) | Расписания после NTP |
+
+## REST API {/* #rest */}
+
+Многие модули отдают данные через `um_webserver`. Общий формат запросов,
+авторизация и полный список эндпоинтов — в разделе
+[REST API](/docs/umni-uni/rest-api).
 
 ## Как добавить страницу модуля {/* #add-page */}
 
@@ -38,7 +77,9 @@ description: "Справочник по компонентам UMNI Uni: наз�
 4. Проверьте, что примеры JSON соответствуют текущему коду, а не старым
    статьям.
 
-:::warning Исходники — источник истины
+:::warning[Исходники — источник истины]
+
 README компонента может отставать от кода. Если страница и код расходятся,
 прав код; обновите страницу и, при необходимости, README компонента.
+
 :::

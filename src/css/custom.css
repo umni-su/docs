@@ -48,3 +48,14 @@
   display: table;
   width: 100%;
 }
+
+/*
+ * Mermaid 11/12 calls d3-selection's `.transition()` in its node tooltip
+ * handlers without pulling in d3-transition, which throws on mouseout.
+ * We don't use Mermaid tooltips or click handlers, so disable pointer events
+ * on diagram nodes instead of letting the broken handler run.
+ */
+.docusaurus-mermaid-container svg g.node,
+.docusaurus-mermaid-container svg g.node * {
+  pointer-events: none;
+}

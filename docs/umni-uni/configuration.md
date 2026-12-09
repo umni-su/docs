@@ -82,10 +82,12 @@ CONFIG_UM_CFG_MY_GPIO=21
 Не добавляйте `CONFIG_UM_FEATURE_*=y` в общий `sdkconfig.defaults`: там всё
 выключено, включение должно быть в профиле.
 
-:::note ADC-каналы
+:::note[ADC-каналы]
+
 `CONFIG_UM_CFG_AI*_ADC_CHANNEL` и `NTC*_ADC_CHANNEL` — вычисляемые значения от
 `choice`. Меняйте choice-символ, например
 `CONFIG_UM_CFG_AI1_ADC_CHANNEL_7=y`, а не `..._ADC_CHANNEL=7`.
+
 :::
 
 ## Версия прошивки {/* #version */}

@@ -59,6 +59,10 @@ flowchart LR
 ```
 ````
 
+Tooltips и click-обработчики на Mermaid-нодах отключены через CSS: текущая
+Mermaid падает на `mouseout` с `tooltipElem.transition is not a function`.
+Если нужна интерактивная схема — делайте SVG, а не Mermaid.
+
 ## Скриншоты и фото {/* #screenshots */}
 
 - Копируйте файл в репозиторий, не вставляйте hotlink.
