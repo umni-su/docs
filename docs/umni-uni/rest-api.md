@@ -621,7 +621,8 @@ Peer-доступ ко всем `/api/automations` запрещён.
       "out1": true,
       "out2": false,
       "oc1": true,
-      "opentherm": {"ch": true, "ch_sp": 21, "dhw": false, "dhw_sp": 45}
+      "const": {"UM_TEMP_COMFORT": 21.5, "UM_NIGHT_MODE": true},
+      "opentherm": {"ch": true, "ch_sp": "UM_TEMP_COMFORT", "dhw": false, "dhw_sp": 45}
     }
   }
 ]
@@ -630,8 +631,11 @@ Peer-доступ ко всем `/api/automations` запрещён.
 - Максимум 16 правил, до 8 действий в каждом.
 - `cron` — минуты, часы, день месяца, месяц, день недели.
 - Действия: `out1…out8`, `oc1`, `oc2` — `true`/`false`/`"toggle"`;
+  `const` — объект «имя константы → значение/флаг»;
   `opentherm.ch`, `opentherm.dhw` — `true`/`false`/`"toggle"`;
-  `opentherm.ch_sp`, `opentherm.dhw_sp` — `0…100`.
+  `opentherm.ch_sp`, `opentherm.dhw_sp` — `0…100` или имя константы.
+- `const`-действия применяются одним пакетом до остальных действий; изменение
+  константы сразу пересчитывает автоматизации.
 - Расписание выполняется только после синхронизации NTP.
 
 Peer-доступ запрещён.
@@ -641,8 +645,8 @@ Peer-доступ запрещён.
 ## Константы {/* #consts */}
 
 Именованные константы (`um_consts`) — числа и флаги, которые пользователь
-задаёт через REST, а автоматизации и cron используют в условиях и действиях.
-Хранятся в `/spiffs/consts.json`.
+задаёт через REST или расписание cron, а автоматизации и cron используют в
+условиях и действиях. Хранятся в `/spiffs/consts.json`.
 
 ### GET /api/consts {/* #get-consts */}
 

@@ -7,9 +7,9 @@ description: "Модуль um_consts: именованные уставки и �
 ---
 
 Именованные константы устройства: уставки, режимы и флаги. Хранятся в
-`/spiffs/consts.json`, меняются пользователем через REST и используются в
-`um_automations` и `um_cron` как значения и пороги. Константы локальные: в
-peer-устройства, syslog и вебхуки не транслируются.
+`/spiffs/consts.json`, меняются пользователем через REST или расписанием
+`um_cron` и используются в `um_automations` и `um_cron` как значения и пороги.
+Константы локальные: в peer-устройства, syslog и вебхуки не транслируются.
 
 Исходники: [`components/um_consts`](https://github.com/umni-su/umni-uni/tree/main/components/um_consts).
 
@@ -92,6 +92,7 @@ void app_main(void)
 | `um_consts_get_value(name, &v)` | Числовое значение (`bool` → 0/1) |
 | `um_consts_get_bool(name, &b)` | Только для `bool` |
 | `um_consts_set_value(name, v)` / `um_consts_set_bool(name, b)` | Изменить значение и сохранить |
+| `um_consts_set_values(items, count)` | Пакетная установка: одна запись файла, события по изменённым |
 | `um_consts_reset(name)` | Вернуть `default` |
 | `um_consts_count()` / `um_consts_get_by_index(i, &out)` | Перебор |
 | `um_consts_get_json()` | JSON-массив, освободить `free()` |
@@ -150,9 +151,10 @@ typedef struct {
   "op": "<", "value": "UM_TEMP_COMFORT" }
 ```
 
-Смена значения через `PUT /api/consts/UM_TEMP_COMFORT` немедленно пересчитывает
-правило. Если константа удалена или ещё не создана, условие считается
-невалидным (`false`), а действие cron пропускается с warning в лог.
+Смена значения через `PUT /api/consts/UM_TEMP_COMFORT` или действием `const`
+в cron немедленно пересчитывает правило. Если константа удалена или ещё не
+создана, условие считается невалидным (`false`), а действие cron пропускается
+с warning в лог.
 
 ## Ограничения {/* #limitations */}
 
