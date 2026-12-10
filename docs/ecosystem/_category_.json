@@ -1,0 +1,8 @@
+{
+  "label": "Экосистема «Умный Сервер»",
+  "position": 5,
+  "link": {
+    "type": "doc",
+    "id": "ecosystem/index"
+  }
+}

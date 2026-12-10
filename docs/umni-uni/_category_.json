@@ -1,0 +1,8 @@
+{
+  "label": "Прошивка UMNI Uni",
+  "position": 3,
+  "link": {
+    "type": "doc",
+    "id": "umni-uni/index"
+  }
+}
