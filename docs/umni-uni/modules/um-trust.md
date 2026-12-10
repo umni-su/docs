@@ -184,6 +184,13 @@ curl -X PUT http://192.168.88.178/api/trust/peer \
 смене прав и реальной смене `last_ip`/`last_port`; на каждое UDP-событие запись
 не выполняется.
 
+`last_ip` — строка до 45 символов (`UM_TRUST_IP_LEN = 46`): IPv4, IPv4-mapped
+(`::ffff:a.b.c.d` приводится к обычному IPv4) или IPv6. При сопряжении адрес
+берётся из `getpeername()` запроса `/api/trust/confirm`. ESP-IDF httpd при
+`CONFIG_LWIP_IPV6` слушает dual-stack сокет `AF_INET6`, поэтому раньше проверка
+только `AF_INET` не срабатывала и `last_ip` оставался пустым (`ip=-` в логе),
+пока peer не пришлёт UDP-событие.
+
 ## Задержка и mDNS {/* #latency */}
 
 `um_trust_call_peer()` сначала берёт `last_ip` из кэша (TTL 5 минут). mDNS-

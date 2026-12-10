@@ -154,8 +154,25 @@ Authorization: Bearer <token>
     "device": "umni-c1",
     "uptime": 123456789,
     "reset_reason": 1,
+    "time": {
+      "unix": 1796891040,
+      "utc": "2026-12-10 03:24:00",
+      "local": "2026-12-10 06:24:00",
+      "tz": "MSK-3",
+      "time_synced": true,
+      "ntp_synced": true
+    },
     "capabilities": ["ethernet", "wifi", "webserver", "opentherm", "ntc1"],
     "automations_enabled": true,
+    "cron": {
+      "rules": 2,
+      "const_refs": 1,
+      "ntp_synced": true,
+      "last_fire_unix": 1796891040,
+      "last_fire": "2026-12-10 06:24:00",
+      "last_actions": 2,
+      "last_error": null
+    },
     "config": true,
     "networks": [
       {
@@ -183,8 +200,10 @@ Authorization: Bearer <token>
 | `device` | Профиль сборки (`UMNI_DEVICE`) |
 | `uptime` | Время работы, мкс |
 | `reset_reason` | `esp_reset_reason()` |
+| `time` | Часы устройства: `unix` (сек), `utc`, `local`, `tz` (POSIX-строка из NVS), `time_synced` (часы выставлены), `ntp_synced` (подтверждено SNTP). Если `TZ` в NVS не задан, применяется и сохраняется `MSK-3` |
 | `capabilities` | Доступные возможности |
 | `automations_enabled` | Автоматизации не отключены |
+| `cron` | Состояние планировщика (только при `CONFIG_UM_FEATURE_CRON`): `rules`, `const_refs`, `ntp_synced`, `last_fire_unix`, `last_fire` (локальное время), `last_actions`, `last_error` (`esp_err_to_name()` или `null`) |
 | `config` | `true`, если режим конфигурации **не** активен |
 | `networks` | Сетевые интерфейсы |
 | `heap` | Память |

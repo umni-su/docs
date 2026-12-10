@@ -81,7 +81,11 @@ OpenTherm:
 ```
 
 Неизвестное имя, неверный тип или выход за диапазон: при загрузке файла
-действие пропускается с warning, `PUT /api/cron` отклоняет конфиг.
+действие пропускается с warning, `PUT /api/cron` отклоняет конфиг. Ошибки
+разбора действий больше не проглатываются: если константа/значение/тип
+некорректны, `PUT` возвращает ошибку и правило не сохраняется частично.
+Действие с возможностью, выключенной в прошивке (например, `out8` в профиле без
+восьми выходов), по-прежнему пропускается с предупреждением.
 
 ## Cron-выражение {/* #syntax */}
 
@@ -102,7 +106,11 @@ OpenTherm:
 
 Время локальное: часовой пояс берётся из NVS (`um_nvs_get_timezone`, по
 умолчанию `MSK-3`) и применяется через `setenv("TZ")`/`tzset()` в
-`um_helpers`.
+`um_helpers`. Если ключ `tz` в NVS отсутствует, `um_helpers_apply_timezone()`
+применяет и сохраняет `MSK-3` — до этого такое устройство жило в UTC и
+расписание сдвигалось на часовой пояс (правило `0 20` срабатывало в 23:00 по
+Москве). Текущее время и `tz` видны в `GET /api/systeminfo` (`time.local`,
+`time.tz`, `time.ntp_synced`).
 
 ## Поведение {/* #behavior */}
 
@@ -119,6 +127,26 @@ OpenTherm:
 - До NTP-синхронизации действий нет. После потери сети флаг синхронизации
   остаётся выставленным: системное время продолжает идти, расписание работает.
 
+## Диагностика {/* #diagnostics */}
+
+Раньше «cron молчит» нельзя было отличить от «cron не сработал»: задача ждала
+NTP без единой записи в журнал, а RAM-журнал `um_log` (64 записи) быстро
+вытесняет старые строки. Теперь:
+
+- раз в минуту при ожидании NTP пишется `W` «Waiting for NTP sync before
+  scheduling (N rule(s), S s)»;
+- при старте после синхронизации — `I` «Cron started after NTP sync»;
+- пропуск минуты после правки конфига — `I` «Minute HH:MM skipped after config
+  reload»;
+- при срабатывании — `I` «Applied N const(s): NAME=value …» (имена и значения)
+  и «Fired N action(s) at HH:MM»;
+- ошибка применения констант — `W` «Failed to apply …» и поле `last_error` в
+  `/api/systeminfo`.
+
+`GET /api/systeminfo` отдаёт блок `cron`: `rules`, `const_refs`, `ntp_synced`,
+`last_fire` (локальное время), `last_actions`, `last_error`. Если `last_fire`
+пусто, а `ntp_synced=false` — задача всё ещё ждёт синхронизацию времени.
+
 ## API {/* #api */}
 
 Заголовок: `include/um_cron.h`.
@@ -130,6 +158,7 @@ OpenTherm:
 | `esp_err_t um_cron_save(void)` | Сохранить текущие правила |
 | `esp_err_t um_cron_set_config(cJSON *root)` | Заменить весь массив правил |
 | `char *um_cron_get_config_json(void)` | JSON для API, освободить `free()` |
+| `esp_err_t um_cron_get_status(um_cron_status_t *out)` | Состояние: число правил/ссылок, NTP, последнее срабатывание и ошибка |
 | `bool um_cron_has_const_ref(const char *name)` | Ссылается ли расписание на константу |
 
 ## REST {/* #rest */}
