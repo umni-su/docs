@@ -772,8 +772,9 @@ OpenTherm. Полное описание схемы и ограничений �
 }
 ```
 
-`src` — `const:<NAME>` или `ot:<field>`; `layout` — `full`, `half`, `third`,
-`quarter`, `half-xs`; `widget` — `auto`, `slider`, `input`, `switch`, `stat`.
+`src` — `const:<NAME>` или `ot:<field>`; `layout` — `full`, `two-thirds`,
+`three-quarters`, `half`, `third`, `quarter`, `half-xs`; `widget` — `auto`,
+`slider`, `input`, `switch`, `stat`.
 
 ### GET /api/dashboard/state {/* #dashboard-state */}
 
@@ -801,9 +802,10 @@ OpenTherm. Полное описание схемы и ограничений �
 ]}
 ```
 
-До 8 элементов. Ответ — `{"items": {"<src>": {"ok": true}}}`; ошибки по
-элементу не отменяют остальные. Диапазоны и типы проверяют `um_consts` и
-`um_opentherm`.
+До 8 элементов. Ответ — `{"items": {"<src>": {...}}}`: при успехе это полный
+элемент состояния (как в `GET /state`), при ошибке — `{"ok": false, "error": ...}`;
+ошибки по элементу не отменяют остальные. Диапазоны и типы проверяют
+`um_consts` и `um_opentherm`.
 
 ### Страницы {/* #dashboard-pages */}
 

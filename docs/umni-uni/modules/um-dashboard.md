@@ -76,7 +76,7 @@ um_consts_init();
 | `title` | До 47 байт UTF-8, обрезается по границе символа |
 | `icon` | `[a-z0-9-]`, до 23 байт, без префикса `mdi-` |
 | `src` | `const:<NAME>` или `ot:<field>` |
-| `layout` | `full` 12/12, `half` 12/6, `third` 12/4, `quarter` 12/3, `half-xs` 6/6 (`cols`/`md`) |
+| `layout` | `full` 12/12, `two-thirds` 12/8, `three-quarters` 12/9, `half` 12/6, `third` 12/4, `quarter` 12/3, `half-xs` 6/6 (`cols`/`md`) |
 | `widget` | `auto`, `slider`, `input`, `switch`, `stat` |
 
 Порядок карточек — порядок массива. Отдельного поля `order` нет.
