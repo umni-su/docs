@@ -772,9 +772,9 @@ OpenTherm. Полное описание схемы и ограничений �
 }
 ```
 
-`src` — `const:<NAME>` или `ot:<field>`; `layout` — `full`, `two-thirds`,
-`three-quarters`, `half`, `third`, `quarter`, `half-xs`; `widget` — `auto`,
-`slider`, `input`, `switch`, `stat`.
+`src` — `const:<NAME>`, `ot:<field>` или `ot:panel`; `layout` — `full`,
+`two-thirds`, `three-quarters`, `half`, `third`, `quarter`, `half-xs`;
+`widget` — `auto`, `slider`, `input`, `switch`, `stat`, `panel`.
 
 ### GET /api/dashboard/state {/* #dashboard-state */}
 
@@ -786,10 +786,27 @@ OpenTherm. Полное описание схемы и ограничений �
     "const:CH_SETPOINT": {"ok": true, "kind": "number", "value": 55,
                           "min": 35, "max": 75, "step": 0.5, "unit": "°C", "ro": false},
     "const:REMOVED": {"ok": false, "error": "not_found"},
-    "ot:boiler_temperature": {"ok": true, "kind": "number", "value": 47.5, "ro": true}
+    "ot:boiler_temperature": {"ok": true, "kind": "number", "value": 47.5, "ro": true},
+    "ot:panel": {"ok": true, "kind": "group", "ro": false, "fields": {
+      "ch_sp": {"value": 55, "min": 20, "max": 80, "step": 1, "ro": false},
+      "dhw_sp": {"value": 50, "min": 35, "max": 60, "step": 1, "ro": false},
+      "ch_en": {"value": true, "ro": false},
+      "dhw_en": {"value": false, "ro": false},
+      "boiler_temperature": {"value": 47.5, "unit": "°C", "ro": true},
+      "flame_on": {"value": true, "ro": true},
+      "dhw_present": {"value": true, "ro": true},
+      "is_fault": {"value": false, "ro": true},
+      "fault_code": {"value": 0, "ro": true},
+      "reset_available": {"value": true, "ro": true},
+      "reset_pending": {"value": false, "ro": true}
+    }}
   }
 }
 ```
+
+`ro: true` — значение только для чтения. `ot:panel` — одна карточка с
+уставками CH/DHW, температурой носителя и переключателями; при ошибке котла
+показывает код и кнопку сброса (`POST /api/opentherm/reset`).
 
 Одинаковые `src` на разных страницах дедуплицируются.
 

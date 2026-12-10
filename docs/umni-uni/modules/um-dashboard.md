@@ -75,9 +75,9 @@ um_consts_init();
 | `id` | Назначает устройство, 1…255, уникален |
 | `title` | До 47 байт UTF-8, обрезается по границе символа |
 | `icon` | `[a-z0-9-]`, до 23 байт, без префикса `mdi-` |
-| `src` | `const:<NAME>` или `ot:<field>` |
+| `src` | `const:<NAME>`, `ot:<field>` или `ot:panel` |
 | `layout` | `full` 12/12, `two-thirds` 12/8, `three-quarters` 12/9, `half` 12/6, `third` 12/4, `quarter` 12/3, `half-xs` 6/6 (`cols`/`md`) |
-| `widget` | `auto`, `slider`, `input`, `switch`, `stat` |
+| `widget` | `auto`, `slider`, `input`, `switch`, `stat`, `panel` |
 
 Порядок карточек — порядок массива. Отдельного поля `order` нет.
 
@@ -102,10 +102,31 @@ um_consts_init();
     "const:NIGHT_MODE": {"ok": true, "kind": "bool", "value": true, "ro": false},
     "const:REMOVED": {"ok": false, "error": "not_found"},
     "ot:ch_sp": {"ok": true, "kind": "number", "value": 55, "min": 20, "max": 80, "step": 1, "ro": false},
-    "ot:boiler_temperature": {"ok": true, "kind": "number", "value": 47.5, "ro": true}
+    "ot:boiler_temperature": {"ok": true, "kind": "number", "value": 47.5, "ro": true},
+    "ot:panel": {
+      "ok": true, "kind": "group", "ro": false,
+      "fields": {
+        "ch_sp": {"value": 55, "min": 20, "max": 80, "step": 1, "ro": false},
+        "dhw_sp": {"value": 50, "min": 35, "max": 60, "step": 1, "ro": false},
+        "ch_en": {"value": true, "ro": false},
+        "dhw_en": {"value": false, "ro": false},
+        "boiler_temperature": {"value": 47.5, "unit": "°C", "ro": true},
+        "flame_on": {"value": true, "ro": true},
+        "dhw_present": {"value": true, "ro": true},
+        "is_fault": {"value": false, "ro": true},
+        "fault_code": {"value": 0, "ro": true},
+        "reset_available": {"value": true, "ro": true},
+        "reset_pending": {"value": false, "ro": true}
+      }
+    }
   }
 }
 ```
+
+`ro: true` — значение только для чтения. `ot:panel` — композитная карточка
+котла: уставка CH, уставка DHW (скрывается при `dhw_present: false`), текущая
+температура носителя и переключатели CH/DHW. При `is_fault: true` показывается
+код ошибки и кнопка сброса (`POST /api/opentherm/reset`).
 
 Метаданные (`min`, `max`, `step`, `unit`, `ro`) отдаются вместе со значением,
 поэтому клиенту не нужен второй запрос к `/api/consts`.
