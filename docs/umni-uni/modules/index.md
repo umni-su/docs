@@ -60,6 +60,7 @@ description: "Справочник по компонентам UMNI Uni: наз�
 | [`um_opentherm`](/docs/umni-uni/modules/um-opentherm) | Управление котлом по OpenTherm/Plus |
 | [`um_automations`](/docs/umni-uni/modules/um-automations) | Правила `if`/`then`/`else` |
 | [`um_cron`](/docs/umni-uni/modules/um-cron) | Расписания после NTP |
+| [`um_dashboard`](/docs/umni-uni/modules/um-dashboard) | Пользовательские страницы с виджетами поверх констант и котла |
 
 ## REST API {/* #rest */}
 

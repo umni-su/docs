@@ -84,7 +84,7 @@ Authorization: Bearer <token>
 | `POST /api/settings` | Только секция `opentherm` при праве `opentherm` |
 | `POST /api/beep` | По праву `buzzer` |
 | `POST /api/rf/scan` | По праву `rf433` |
-| `GET /api/configuration`, `/api/reboot`, `/api/ota/*`, `/api/trust/*`, `/api/automations`, `/api/cron`, `/api/consts`, `/api/log`, `/api/storage/*`, `/api/wifi/scan`, `/api/login` | Запрещён |
+| `GET /api/configuration`, `/api/reboot`, `/api/ota/*`, `/api/trust/*`, `/api/automations`, `/api/cron`, `/api/consts`, `/api/dashboard*`, `/api/log`, `/api/storage/*`, `/api/wifi/scan`, `/api/login` | Запрещён |
 
 ## Все эндпоинты {/* #endpoints */}
 
@@ -121,6 +121,14 @@ Authorization: Bearer <token>
 | `GET` | `/api/consts/{name}` | Прочитать константу |
 | `PUT` | `/api/consts/{name}` | Обновить значение/метаданные |
 | `DELETE` | `/api/consts/{name}` | Удалить константу |
+| `GET` | `/api/dashboard` | Layout дашборда |
+| `POST` | `/api/dashboard/pages` | Создать страницу дашборда |
+| `PUT` | `/api/dashboard/pages/{id}` | Заменить страницу дашборда |
+| `DELETE` | `/api/dashboard/pages/{id}` | Удалить страницу дашборда |
+| `PUT` | `/api/dashboard/order` | Порядок страниц дашборда |
+| `GET` | `/api/dashboard/state` | Значения виджетов дашборда |
+| `POST` | `/api/dashboard/set` | Установить значения виджетов |
+| `POST` | `/api/dashboard/reset` | Удалить все страницы дашборда |
 | `GET` | `/api/trust/pairs` | Список доверенных устройств |
 | `POST` | `/api/trust/pair/generate` | Сгенерировать код сопряжения |
 | `POST` | `/api/trust/pair/consume` | Принять код сопряжения |
@@ -736,6 +744,76 @@ Peer-доступ запрещён.
 
 Peer-доступ ко всем `/api/consts` запрещён. При изменении публикуется
 `UMNI_EVENT_CONST_CHANGED`.
+
+---
+
+## Дашборд {/* #dashboard */}
+
+Пользовательский дашборд (`um_dashboard`) хранит только layout в
+`/spiffs/dashboard.json`; значения виджетов резолвятся на лету из констант и
+OpenTherm. Полное описание схемы и ограничений — на странице
+[`um_dashboard`](/docs/umni-uni/modules/um-dashboard).
+
+### GET /api/dashboard {/* #get-dashboard */}
+
+```json
+{
+  "version": 1,
+  "pages": [
+    {
+      "id": 1,
+      "title": "Котельная",
+      "icon": "thermostat",
+      "cards": [
+        {"src": "const:CH_SETPOINT", "layout": "half", "widget": "auto", "icon": "water-thermometer"}
+      ]
+    }
+  ]
+}
+```
+
+`src` — `const:<NAME>` или `ot:<field>`; `layout` — `full`, `half`, `third`,
+`quarter`, `half-xs`; `widget` — `auto`, `slider`, `input`, `switch`, `stat`.
+
+### GET /api/dashboard/state {/* #dashboard-state */}
+
+```json
+{
+  "version": 1,
+  "ts": 123456789,
+  "items": {
+    "const:CH_SETPOINT": {"ok": true, "kind": "number", "value": 55,
+                          "min": 35, "max": 75, "step": 0.5, "unit": "°C", "ro": false},
+    "const:REMOVED": {"ok": false, "error": "not_found"},
+    "ot:boiler_temperature": {"ok": true, "kind": "number", "value": 47.5, "ro": true}
+  }
+}
+```
+
+Одинаковые `src` на разных страницах дедуплицируются.
+
+### POST /api/dashboard/set {/* #dashboard-set */}
+
+```json
+{"items": [
+  {"src": "const:CH_SETPOINT", "value": 55},
+  {"src": "ot:ch_en", "value": true}
+]}
+```
+
+До 8 элементов. Ответ — `{"items": {"<src>": {"ok": true}}}`; ошибки по
+элементу не отменяют остальные. Диапазоны и типы проверяют `um_consts` и
+`um_opentherm`.
+
+### Страницы {/* #dashboard-pages */}
+
+`POST /api/dashboard/pages` создаёт страницу и возвращает её `id`;
+`PUT /api/dashboard/pages/{id}` заменяет страницу целиком;
+`DELETE /api/dashboard/pages/{id}` удаляет; `PUT /api/dashboard/order` с
+`{"ids": [2, 1, 3]}` меняет порядок; `POST /api/dashboard/reset` удаляет все
+страницы. Страница сохраняется отдельным запросом из-за лимита тела 2048 байт.
+
+Требует `DASHBOARD`. Peer-доступ ко всем `/api/dashboard*` запрещён.
 
 ---
 
