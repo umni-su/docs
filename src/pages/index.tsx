@@ -67,15 +67,15 @@ const enCards: Card[] = [
 function HomepageHeader({isEnglish}: {isEnglish: boolean}) {
   return (
     <header className={clsx('hero', styles.heroBanner)}>
+      <img
+        className={styles.heroImage}
+        src={useBaseUrl(brand.header)}
+        alt="UMNI: контроллеры автоматизации, умные устройства, видеонаблюдение, биометрия и контроль доступа"
+        width={1920}
+        height={768}
+        loading="eager"
+      />
       <div className="container">
-        <img
-          className={styles.heroImage}
-          src={useBaseUrl(brand.header)}
-          alt="UMNI: контроллеры автоматизации, умные устройства, видеонаблюдение, биометрия и контроль доступа"
-          width={1920}
-          height={768}
-          loading="eager"
-        />
         <Heading as="h1" className="hero__title">
           {isEnglish ? 'UMNI documentation' : 'Документация UMNI'}
         </Heading>
