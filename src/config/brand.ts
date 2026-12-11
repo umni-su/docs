@@ -7,6 +7,7 @@ export const brand = {
   docsRepo: 'https://github.com/umni-su/docs',
   site: 'https://umni.su',
   favicon: 'img/brand/favicon.png',
+  header: 'img/brand/header.png',
   logo: {
     light: 'img/brand/logo-light.svg',
     dark: 'img/brand/logo-dark.svg',
