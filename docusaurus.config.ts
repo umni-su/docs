@@ -3,6 +3,13 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import {brand} from './src/config/brand';
 
+// Deployment target: the custom domain, so baseUrl stays "/". GitHub project
+// pages (umni-su.github.io/docs) are not supported: docs use absolute routes
+// (`/docs/...`) which Docusaurus does not prefix with baseUrl.
+// For a temporary subdomain, set DOCS_URL and DOCS_BASE_URL in the build env.
+const siteUrl = process.env.DOCS_URL || brand.url;
+const siteBaseUrl = process.env.DOCS_BASE_URL || '/';
+
 const config: Config = {
   title: brand.title,
   tagline: brand.tagline,
@@ -12,8 +19,8 @@ const config: Config = {
     v4: true,
   },
 
-  url: brand.url,
-  baseUrl: '/',
+  url: siteUrl,
+  baseUrl: siteBaseUrl,
 
   organizationName: 'umni-su',
   projectName: 'docs',
