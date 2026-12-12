@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress';
+import type { Plugin } from 'vite';
 import { brand } from './brand';
 import { buildRewrites } from './routes';
 import { enSidebar, ruSidebar } from './sidebar';
@@ -8,6 +9,27 @@ import { enSidebar, ruSidebar } from './sidebar';
 const siteUrl = (process.env.DOCS_URL || brand.url).replace(/\/$/, '');
 const rawBase = process.env.DOCS_BASE_URL || '/';
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+/**
+ * Старые адреса BookStack (`/books/...`) обслуживаются статическими
+ * заглушками в `docs/public/books/.../index.html`. GitHub Pages отдаёт
+ * `index.html` для адреса каталога сам, а dev-сервер Vite — нет: он
+ * возвращает оболочку приложения и человек видит 404. Плагин подставляет
+ * путь к файлу, чтобы локально работало так же, как на проде.
+ */
+function bookStackRedirects(): Plugin {
+  return {
+    name: 'umni-bookstack-redirects',
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const url = (req.url ?? '').split('?')[0];
+        if (!url.startsWith('/books/') || url.endsWith('.html')) return next();
+        req.url = `${url.replace(/\/$/, '')}/index.html`;
+        next();
+      });
+    },
+  };
+}
 
 const searchTranslations = {
   button: {
@@ -61,6 +83,7 @@ export default defineConfig({
   },
 
   vite: {
+    plugins: [bookStackRedirects()],
     server: { port: 3000 },
   },
 

@@ -100,11 +100,13 @@ docs/public/img/
   umni-uni-tool/<page-slug>/
   ecosystem/<page-slug>/
   devices/umni-c1/
+  devices/umni-ot-01/
 
 media-src/
   fonts/
   umni-uni/<page-slug>/          # .drawio, .excalidraw, source SVG
   umni-uni-tool/<page-slug>/
+  devices/<device>/              # EasyEDA extractor, layout JSON, SVG generators
 ```
 
 - Names: `diagram-<topic>.svg`, `screenshot-<screen>.png`,
@@ -121,6 +123,50 @@ media-src/
   asset into the repo, compress it, add alt text and a caption.
 - Every image needs a light/dark check if it has a transparent or dark
   background.
+
+### Board and wiring diagrams
+
+Board views and wiring diagrams are generated from source data, not drawn by
+hand.
+
+- Board geometry comes from the EasyEDA Standard project (read-only, outside the
+  repo). Keep the chain: `media-src/devices/<device>/extract-easyeda.py` →
+  `board-layout.json` → `make-board-svg.mjs` →
+  `docs/public/img/devices/<device>/diagram-board.svg`. Wiring diagrams use the
+  same pattern (`make-wiring-svg.mjs`).
+- EasyEDA stores coordinates in 1/10 mil (0.254 mm). Convert to millimetres so
+  `viewBox` equals the real board size: 1 unit = 1 mm, Y grows downwards.
+- Draw the board as it sits in the case: control terminals on top, boiler
+  terminals at the bottom. Take the outline, pad positions, rotations and
+  silkscreen text from the project. Never invent parts, values or labels, and do
+  not enlarge or redraw the logo.
+- Base elements, calibrated on UM-OT-1, reuse them for other boards:
+
+  | Element | How to draw |
+  | --- | --- |
+  | Outline | rect from the board outline (layer 10), corner `rx` 0.8, lighter rim 0.35 |
+  | 5.08 terminal (KLS2-103) | body 10.35 mm deep from the edge, screws Ø3.24 at pad centres, wire slot at the outer edge, dividers halfway between screws — sort pad X before drawing them |
+  | SOT-223 | three legs 1.2 mm, body 6.5 × 3.5, tab 2.5 × 1.4, pin-1 dot |
+  | SOT-23 | body 1.3 × 2.9, the long side runs along the lead row |
+  | 0805 resistor | body 1.6 × 1.2, dark `#262626` |
+  | 0805 capacitor / LED | body 1.6 × 1.2, beige `#D8CBAE` |
+  | MELF LL-34 | body 1.44 × 3.5, `rx` 0.35 |
+  | Optocoupler SMD-4 | body 4.6 × 6.5, pads 1.5 × 3.0 |
+  | MBS bridge | body 3.9 × 4.6 |
+  | 2.54 pin header | round pads Ø1.57 with a 0.76 hole |
+  | Silkscreen | centred on the pin, 1.2 mm at terminals, 0.8 mm at the header |
+
+- Palette: board `#1E7B4A`, rim `#57B985`, terminal body `#37A26C`, metal
+  `#C9D3CE`, dark body `#222222`, silk `#EAF6EE`.
+- Wiring diagrams are blocks, not a board render: controller on top, adapter in
+  the middle, boiler and power below. Terminal meaning (UM-OT-1 manual plus the
+  silkscreen): `IN` is RX and takes the controller `TX`; `OUT` is TX and feeds
+  the controller `RX`; `GND` is the power minus and must be common with the
+  controller; `VIN` is 3.3–12 V DC; `OT1`/`OT2` are the boiler bus and polarity
+  does not matter.
+- Before committing, render the SVG to a PNG with headless Edge and look at it
+  (`msedge --headless=new --screenshot=<png> file:///<svg>`). The drawing must
+  stay readable at 800 px.
 
 ## Branding
 
