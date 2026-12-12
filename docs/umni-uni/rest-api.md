@@ -47,8 +47,7 @@ HTTP-статус чаще всего `200` даже при `success: false`. И
 
 ### Авторизация {/* #auth */}
 
-- `POST /api/login` — без авторизации (legacy-заглушка, см. ниже).
-- Остальные `/api/*` — Bearer-токен:
+- Все `/api/*` — Bearer-токен:
 
 ```http
 Authorization: Bearer <token>
@@ -84,7 +83,7 @@ Authorization: Bearer <token>
 | `POST /api/settings` | Только секция `opentherm` при праве `opentherm` |
 | `POST /api/beep` | По праву `buzzer` |
 | `POST /api/rf/scan` | По праву `rf433` |
-| `GET /api/configuration`, `/api/reboot`, `/api/ota/*`, `/api/trust/*`, `/api/automations`, `/api/cron`, `/api/consts`, `/api/dashboard*`, `/api/log`, `/api/storage/*`, `/api/wifi/scan`, `/api/login` | Запрещён |
+| `GET /api/configuration`, `/api/reboot`, `/api/ota/*`, `/api/trust/*`, `/api/automations`, `/api/cron`, `/api/consts`, `/api/dashboard*`, `/api/log`, `/api/storage/*`, `/api/wifi/scan` | Запрещён |
 
 ## Все эндпоинты {/* #endpoints */}
 
@@ -93,7 +92,6 @@ Authorization: Bearer <token>
 | `GET` | `/api/systeminfo` | Системная информация, capabilities, сеть, память |
 | `GET` | `/api/conf?section=` | Конфигурация секции |
 | `GET` | `/api/reboot` | Перезагрузка |
-| `POST` | `/api/login` | Legacy-вход |
 | `POST` | `/api/switch` | Переключить выход или открытый коллектор |
 | `POST` | `/api/beep` | Писк бузером |
 | `POST` | `/api/opentherm/reset` | Сброс ошибки котла |
@@ -351,7 +349,7 @@ disabled`; если `section` не передан — `Invalid arguments`.
     "wifi_sta_netmask": "255.255.255.0",
     "wifi_sta_gateway": "192.168.1.1",
     "wifi_sta_dns": "8.8.8.8",
-    "wifi_ap_ssid": "HomeWiFi",
+    "wifi_ap_ssid": "umni-838a74",
     "wifi_ap_password": null,
     "eth_ip_type": 1,
     "eth_ip": "192.168.1.200",
@@ -394,8 +392,21 @@ disabled`; если `section` не передан — `Invalid arguments`.
 | `socket_port` | 1…65534, порт syslog |
 | `network_mode` | `1` — Ethernet, `2` — Wi-Fi AP, `3` — Wi-Fi STA |
 | `wifi_sta_*` | SSID, пароль, тип IP (`1` DHCP, `2` static), адреса |
-| `wifi_ap_ssid`, `wifi_ap_password` | AP использует те же NVS-ключи, что STA |
+| `wifi_ap_ssid`, `wifi_ap_password` | Не сохраняются: SSID AP равен hostname, пароль AP — паролю STA |
 | `eth_*` | Тип IP (`1` DHCP, `2` static), адреса |
+
+Сетевые поля валидируются до записи в NVS:
+
+- любой переданный адрес (`*_ip`, `*_netmask`, `*_gateway`, `*_dns`) должен быть
+  корректным IPv4; пустая строка допустима и означает «не менять»;
+- при `*_ip_type: 2` должны быть заданы (в запросе или уже в NVS) валидные
+  `ip`, `netmask` и `gateway`, иначе ответ — ошибка, конфиг не меняется;
+- `wifi_sta_ssid` — не длиннее 32 байт; `wifi_sta_password` — либо пустой
+  (открытая сеть), либо 8…63 символа.
+
+Изменения применяются после перезагрузки (`need_reboot: true`). SSID точки
+доступа и имя в DHCP-аренде берутся из hostname (`umni-XXXXXX`), а не из
+`wifi_ap_ssid`.
 
 :::warning[Смена токена]
 
@@ -1029,37 +1040,6 @@ Content-Type: application/octet-stream
 ```bash
 idf.py -p COM29 erase-otadata
 ```
-
----
-
-## Legacy: POST /api/login {/* #login */}
-
-:::danger[Legacy-заглушка]
-
-В текущем коде `/api/login` принимает только `admin` / `1234` и возвращает
-фиксированный `secret_token_12345`. Не используйте этот эндпоинт для реальной
-аутентификации. Рабочий токен задаётся через `POST /api/configuration` с
-`set_token: true`.
-
-:::
-
-```json
-{"username": "admin", "password": "1234"}
-```
-
-Ответ:
-
-```json
-{
-  "success": true,
-  "data": {
-    "token": "secret_token_12345",
-    "expires_in": 3600
-  }
-}
-```
-
-Эндпоинт не используется текущим UMNI UNI TOOL и оставлен для совместимости.
 
 ---
 
