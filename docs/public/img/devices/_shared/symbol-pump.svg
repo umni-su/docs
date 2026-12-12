@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Насос">
+<title>Насос</title>
+<g fill="#F4F8F6" stroke="#3F5A4E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="32" cy="32" r="13"/>
+  <path d="M32 24l6 12H26z" fill="#CFE8F5" stroke="#008DD2"/>
+  <path d="M6 26h13v12H6z"/>
+  <path d="M45 26h13v12H45z"/>
+</g>
+</svg>

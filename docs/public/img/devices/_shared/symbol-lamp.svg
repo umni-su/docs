@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Лампа">
+<title>Лампа</title>
+<g fill="#F4F8F6" stroke="#3F5A4E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M24 40a12 12 0 1 1 16 0v6H24z"/>
+  <rect x="25" y="46" width="14" height="5" rx="1.5"/>
+  <path d="M28 51v5h8v-5"/>
+  <path d="M32 20v12M28 24l8 8M36 24l-8 8" stroke="#008DD2" fill="none"/>
+</g>
+</svg>

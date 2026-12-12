@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Котёл">
+<title>Котёл</title>
+<g fill="#F4F8F6" stroke="#3F5A4E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="16" y="20" width="32" height="28" rx="5"/>
+  <path d="M27 20V12h10v8"/>
+  <circle cx="32" cy="34" r="5" fill="#CFE8F5" stroke="none"/>
+  <path d="M32 29c2.6 2.4 3.6 4 3.6 5.4a3.6 3.6 0 0 1-7.2 0c0-1.4 1-3 3.6-5.4z" fill="#008DD2" stroke="none"/>
+  <path d="M24 48v10M40 48v10"/>
+</g>
+</svg>
