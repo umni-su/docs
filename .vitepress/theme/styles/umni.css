@@ -81,6 +81,45 @@
   background: var(--vp-c-brand-2);
 }
 
+/* Карточка устройства: общий вид платы слева, вводный текст справа. */
+.umni-device-intro {
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+  margin: 1.5rem 0 2rem;
+}
+
+.umni-device-intro img {
+  flex: 0 0 130px;
+  width: 130px;
+  height: auto;
+}
+
+.umni-device-intro__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.umni-device-intro__text > p {
+  margin-top: 0;
+}
+
+.umni-device-intro__text > p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .umni-device-intro {
+    gap: 0.9rem;
+    align-items: flex-start;
+  }
+
+  .umni-device-intro img {
+    flex: 0 0 88px;
+    width: 88px;
+  }
+}
+
 /* Плашка о неполном переводе (`.vitepress/theme/index.ts`). */
 .umni-notice {
   margin: 0 0 1.5rem;

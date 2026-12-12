@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="1010" viewBox="0 0 190 202" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Схема подключения адаптера UMNI UM-OT-1: IN, OUT и GND к контроллеру, OT1 и OT2 к котлу, VIN и GND к питанию 3.3–12 В">
+<title>Схема подключения адаптера UMNI UM-OT-1 к газовому котлу</title>
+<defs>
+<marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#008DD2"/></marker>
+</defs>
+<text x="8" y="11" font-size="5" font-weight="700" text-anchor="start" fill="#006AA1" xml:space="preserve">Подключение к газовому котлу по OpenTherm</text>
+<rect x="52" y="24" width="90" height="24" rx="2" fill="#E8F3FA" stroke="#8FC7E4" stroke-width="0.5"/>
+<text x="97" y="36" font-size="4.2" font-weight="600" text-anchor="middle" fill="#0F2A3A" xml:space="preserve">Контроллер</text>
+<text x="97" y="43" font-size="3" font-weight="400" text-anchor="middle" fill="#345B72" xml:space="preserve">OpenTherm, отдельные TX и RX</text>
+<text x="86" y="46.5" font-size="3.2" font-weight="600" text-anchor="middle" fill="#345B72" xml:space="preserve">TX</text>
+<text x="100" y="46.5" font-size="3.2" font-weight="600" text-anchor="middle" fill="#345B72" xml:space="preserve">RX</text>
+<text x="114" y="46.5" font-size="3.2" font-weight="600" text-anchor="middle" fill="#345B72" xml:space="preserve">GND</text>
+<rect x="78" y="58" width="44" height="96" rx="2.5" fill="#1E7B4A" stroke="#145C38" stroke-width="0.5"/>
+<text x="100" y="102" font-size="4.2" font-weight="700" text-anchor="middle" fill="#EAF6EE" xml:space="preserve">UMNI UM-OT-1</text>
+<text x="100" y="109" font-size="3" font-weight="400" text-anchor="middle" fill="#CBE9D8" xml:space="preserve">адаптер OpenTherm</text>
+<text x="86" y="66" font-size="3.4" font-weight="700" text-anchor="middle" fill="#EAF6EE" xml:space="preserve">IN</text>
+<text x="100" y="66" font-size="3.4" font-weight="700" text-anchor="middle" fill="#EAF6EE" xml:space="preserve">OUT</text>
+<text x="114" y="66" font-size="3.4" font-weight="700" text-anchor="middle" fill="#EAF6EE" xml:space="preserve">GND</text>
+<text x="86" y="146" font-size="3.4" font-weight="700" text-anchor="middle" fill="#EAF6EE" xml:space="preserve">OT1</text>
+<text x="100" y="146" font-size="3.4" font-weight="700" text-anchor="middle" fill="#EAF6EE" xml:space="preserve">OT2</text>
+<text x="114" y="146" font-size="3.4" font-weight="700" text-anchor="middle" fill="#EAF6EE" xml:space="preserve">VIN</text>
+<rect x="10" y="163" width="56" height="27" rx="2" fill="#FBEDEB" stroke="#DFA6A1" stroke-width="0.5"/>
+<text x="38" y="176" font-size="4.2" font-weight="600" text-anchor="middle" fill="#0F2A3A" xml:space="preserve">Газовый котёл</text>
+<text x="38" y="183" font-size="3" font-weight="400" text-anchor="middle" fill="#7B4A45" xml:space="preserve">шина OpenTherm</text>
+<text x="61" y="169" font-size="3" font-weight="600" text-anchor="middle" fill="#7B4A45" xml:space="preserve">OT</text>
+<text x="61" y="186" font-size="3" font-weight="600" text-anchor="middle" fill="#7B4A45" xml:space="preserve">OT</text>
+<rect x="145" y="166" width="43" height="30" rx="2" fill="#F2F4F3" stroke="#BEC8C3" stroke-width="0.5"/>
+<text x="152" y="173.5" font-size="4" font-weight="700" text-anchor="middle" fill="#5F6F68" xml:space="preserve">+</text>
+<text x="181" y="173.5" font-size="4" font-weight="700" text-anchor="middle" fill="#5F6F68" xml:space="preserve">−</text>
+<text x="166.5" y="184" font-size="4" font-weight="600" text-anchor="middle" fill="#0F2A3A" xml:space="preserve">Питание</text>
+<text x="166.5" y="190.5" font-size="3" font-weight="400" text-anchor="middle" fill="#4A5A54" xml:space="preserve">3.3–12 В DC</text>
+<path d="M 86 48 L 86 58" fill="none" stroke="#008DD2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 100 58 L 100 48" fill="none" stroke="#008DD2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 114 48 L 114 58" fill="none" stroke="#008DD2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 86 154 L 86 171 L 66 171" fill="none" stroke="#C6312B" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 100 154 L 100 181 L 66 181" fill="none" stroke="#C6312B" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 152 166 L 152 160 L 114 160 L 114 154" fill="none" stroke="#5F6F68" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 181 166 L 181 53 L 114 53" fill="none" stroke="#5F6F68" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="114" cy="53" r="1.3" fill="#5F6F68"/>
+</svg>

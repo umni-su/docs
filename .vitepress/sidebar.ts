@@ -82,15 +82,24 @@ function collectItems(
     const childRel = rel ? `${rel}/${entry.name}` : entry.name;
 
     if (entry.isDirectory()) {
-      const children = collectItems(path.join(dir, entry.name), childRel);
-      if (!children.length) continue;
-
       const category = readCategory(path.join(dir, entry.name));
       const indexFile = path.join(dir, entry.name, 'index.md');
       const hasIndex = fs.existsSync(indexFile);
+      const children = collectItems(path.join(dir, entry.name), childRel);
       const label =
         category.label ||
         (hasIndex ? pageLabel(childRel, indexFile) : entry.name);
+
+      // Папка только с `index.md` — это раздел из одной страницы. Без детей
+      // его нельзя выводить группой, но и терять нельзя: показываем ссылкой.
+      if (!children.length) {
+        if (!hasIndex) continue;
+        entries.push({
+          order: category.position,
+          item: { text: label, link: routeFor(`${childRel}/index.md`) },
+        });
+        continue;
+      }
 
       entries.push({
         order: category.position,
