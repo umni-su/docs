@@ -2,7 +2,6 @@
 title: um_backup
 sidebar_label: Резервное копирование
 sidebar_position: 7
-slug: /umni-uni/modules/um-backup
 description: "Модуль um_backup: выгрузка и восстановление файлов /spiffs по REST, admin-only."
 ---
 
@@ -12,7 +11,7 @@ description: "Модуль um_backup: выгрузка и восстановле
 
 Исходники: [`components/um_backup`](https://github.com/umni-su/umni-uni/tree/main/components/um_backup).
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_backup.h"
@@ -26,7 +25,7 @@ um_webserver_register_static_fallback();   /* catch-all GET — последни
 переподключении сети веб-сервер останавливается и стартует заново, а контексты
 хендлеров освобождаются. Повторная регистрация идемпотентна.
 
-## REST {/* #rest */}
+## REST {#rest}
 
 | Метод | URI | Назначение |
 | --- | --- | --- |
@@ -35,7 +34,7 @@ um_webserver_register_static_fallback();   /* catch-all GET — последни
 | `PUT` | `/api/storage/file?name=<file>` | Загрузить/заменить файл |
 | `POST` | `/api/storage/format?confirm=FORMAT` | Отформатировать раздел |
 
-### Авторизация {/* #auth */}
+### Авторизация {#auth}
 
 Только локальный администратор: `Authorization: Bearer <token>` или
 `?token=<token>` (как у остальных `/api/*`). Peer-устройства по HMAC к
@@ -44,7 +43,7 @@ um_webserver_register_static_fallback();   /* catch-all GET — последни
 
 Содержимое файлов в лог не пишется — только имя, размер и результат.
 
-### Список файлов {/* #list */}
+### Список файлов {#list}
 
 ```json
 {
@@ -66,7 +65,7 @@ um_webserver_register_static_fallback();   /* catch-all GET — последни
 Служебные `*.bak` и `*.new` по умолчанию скрыты; показывать их можно через
 `?all=1`. Скрытые имена, `*.tmp` и невалидные имена пропускаются.
 
-### Скачивание {/* #download */}
+### Скачивание {#download}
 
 ```bash
 curl -s -H "Authorization: Bearer $TOKEN" \
@@ -76,7 +75,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 Файл отдаётся как `application/octet-stream` с
 `Content-Disposition: attachment`, чанками по 512 байт.
 
-### Загрузка {/* #upload */}
+### Загрузка {#upload}
 
 ```bash
 curl -s -X PUT -H "Authorization: Bearer $TOKEN" \
@@ -99,7 +98,7 @@ curl -s -X PUT -H "Authorization: Bearer $TOKEN" \
 }
 ```
 
-### Форматирование {/* #format */}
+### Форматирование {#format}
 
 Требует явного подтверждения: `?confirm=FORMAT` или заголовок
 `X-UMNI-Confirm: FORMAT`. Без подтверждения возвращает `400`.
@@ -114,7 +113,7 @@ web-токен, настройки OpenTherm) не затрагивается. �
 (раздел не смонтирован) формат выполняет `esp_spiffs_format()` и монтирует ФС
 заново; ответ содержит `need_reboot: true`.
 
-:::caution[Перед форматированием]
+::: warning Перед форматированием
 
 Сначала выгрузите конфиги. `trust.json` содержит PSK локальных пар — это
 единственная копия секретов; после форматирования peer-устройства придётся
@@ -122,7 +121,7 @@ web-токен, настройки OpenTherm) не затрагивается. �
 
 :::
 
-## Сценарий бэкапа {/* #scenario */}
+## Сценарий бэкапа {#scenario}
 
 ```bash
 TOKEN=...; HOST=http://192.168.88.179; OUT=backup-$(date +%Y%m%d)

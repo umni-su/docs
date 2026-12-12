@@ -2,7 +2,6 @@
 title: um_dashboard
 sidebar_label: Дашборд
 sidebar_position: 27
-slug: /umni-uni/modules/um-dashboard
 description: "Модуль um_dashboard: до 4 пользовательских страниц с карточками-виджетами поверх констант и OpenTherm, layout в dashboard.json."
 ---
 
@@ -16,7 +15,7 @@ description: "Модуль um_dashboard: до 4 пользовательских
 
 Исходники: [`components/um_dashboard`](https://github.com/umni-su/umni-uni/tree/main/components/um_dashboard).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_DASHBOARD=y
@@ -28,7 +27,7 @@ CONFIG_UM_CFG_DASHBOARD_CARDS_MAX=12
 фиче маршруты `/api/dashboard*` не регистрируются, а `dashboard` отсутствует
 в `capabilities` из `/api/systeminfo`.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 После `um_storage_init()` и `um_consts_init()`, до старта веб-сервера:
 
@@ -41,7 +40,7 @@ um_consts_init();
 
 Если файла нет, дашборд стартует пустым.
 
-## Формат layout {/* #layout */}
+## Формат layout {#layout}
 
 ```json
 {
@@ -85,7 +84,7 @@ um_consts_init();
 Карточка с несуществующим источником отдаётся в состоянии как `ok: false` и
 оживает, если константу создадут снова.
 
-## Значения {/* #state */}
+## Значения {#state}
 
 `GET /api/dashboard/state` возвращает плоскую карту по `src` (одинаковые
 источники на разных страницах дедуплицируются):
@@ -134,7 +133,7 @@ um_consts_init();
 Записываемые поля OpenTherm: `en`, `ch_en`, `ch2_en`, `dhw_en`, `otc_en`,
 `ch_sp`, `dhw_sp`, `mod`, `hcr`. Остальные — только чтение (`ro: true`).
 
-## Изменение значений {/* #set */}
+## Изменение значений {#set}
 
 ```json
 POST /api/dashboard/set
@@ -160,7 +159,7 @@ POST /api/dashboard/set
 Диапазоны и типы проверяют владельцы: `um_consts_set_value()` и сеттеры
 `um_ot_set_*()`. Дашборд их не дублирует.
 
-## CRUD страниц {/* #pages */}
+## CRUD страниц {#pages}
 
 | Метод | URI | Тело |
 | --- | --- | --- |
@@ -174,13 +173,13 @@ POST /api/dashboard/set
 Страница сохраняется отдельным запросом (12 карточек ≈ 800 байт), потому что
 `um_webserver` ограничивает тело POST/PUT 2048 байтами.
 
-## Доступ {/* #access */}
+## Доступ {#access}
 
 Только локальный администратор (Bearer-токен или Admin-HMAC). Peer-устройствам
 `/api/dashboard*` запрещены: `um_trust_enforce()` по умолчанию отклоняет
 неизвестные peer-маршруты, отдельная запись в правах не нужна.
 
-## Ограничения {/* #limits */}
+## Ограничения {#limits}
 
 - layout — ~1–3 КБ на 4 страницы; запись атомарная
   (`um_storage_write_json`: `.tmp → .new → rename`, с `.bak`);
@@ -190,8 +189,8 @@ POST /api/dashboard/set
   низком heap отправка пропускается;
 - фоновых задач нет, `/api/dashboard/state` считается по запросу.
 
-## Связанные страницы {/* #see-also */}
+## Связанные страницы {#see-also}
 
-- [REST API: дашборд](/docs/umni-uni/rest-api#dashboard)
-- [`um_consts`](/docs/umni-uni/modules/um-consts)
-- [`um_opentherm`](/docs/umni-uni/modules/um-opentherm)
+- [REST API: дашборд](/docs/umni-uni/rest-api/#dashboard)
+- [`um_consts`](/docs/umni-uni/modules/um-consts/)
+- [`um_opentherm`](/docs/umni-uni/modules/um-opentherm/)

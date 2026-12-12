@@ -2,7 +2,6 @@
 title: um_sockets
 sidebar_label: UDP и syslog
 sidebar_position: 12
-slug: /umni-uni/modules/um-sockets
 description: "Модуль um_sockets: UDP syslog, HMAC-подпись, поиск сервера и mDNS-резолв устройств."
 ---
 
@@ -12,12 +11,12 @@ UDP-транспорт для событий устройства. Отправ�
 
 Исходники: [`components/um_sockets`](https://github.com/umni-su/umni-uni/tree/main/components/um_sockets).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 Отдельного `UM_FEATURE_*` нет: компонент собирается всегда. Порт syslog хранится
 в NVS (`sockp`, по умолчанию `514`) и передаётся в `um_sockets_init()`.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 uint16_t port = 514;
@@ -30,7 +29,7 @@ ESP_ERROR_CHECK(um_sockets_init(port));
 запускает фоновый поиск серверов через mDNS (`_umni_srv._udp`, до 5 адресов,
 повтор раз в 5 минут).
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_sockets.h`.
 
@@ -44,7 +43,7 @@ ESP_ERROR_CHECK(um_sockets_init(port));
 | `void um_sockets_set_syslog_token(const char *token)` | Включить/выключить подпись |
 | `esp_err_t um_sockets_resolve(device_id, ip_out, len, &port)` | Найти устройство через `_umni_api._tcp` |
 
-## Формат syslog {/* #syslog */}
+## Формат syslog {#syslog}
 
 Без токена отправляется обычный syslog:
 
@@ -81,7 +80,7 @@ ESP_ERROR_CHECK(um_sockets_init(port));
 Приёмник обязан проверить `v/alg/ctx`, окно времени (рекомендуется ±120 с),
 повтор nonce и HMAC. Без токена принимается обычный syslog.
 
-## Приёмник для проверки {/* #receiver */}
+## Приёмник для проверки {#receiver}
 
 В компоненте есть `tools/syslog_hmac_receiver.py`:
 
@@ -94,14 +93,14 @@ python components/um_sockets/tools/syslog_hmac_receiver.py --port 514 \
 Без `--token` принимаются незашифрованные события, с `--token` — только
 корректные подписанные. Строки начинаются с `OK` или `DROP`.
 
-## mDNS {/* #mdns */}
+## mDNS {#mdns}
 
 `um_sockets_resolve()` ищет сервис `_umni_api._tcp` и сверяет `device_id` с
 TXT-записями `unique_id`/`id`/`hostname` или именем instance. Это нужно, когда
 IP peer-а изменился. Обычные HTTP-вызовы `um_trust` сначала используют кэш
 `last_ip` и обращаются к mDNS только при промахе.
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **UDP без гарантий доставки.** Потеря пакета не приводит к повтору.
 - **Broadcast, если сервер не найден.** В сегменте с несколькими получателями

@@ -1,25 +1,22 @@
 # UMNI Docs
 
-Документация UMNI на Docusaurus: прошивка [UMNI Uni](https://github.com/umni-su/umni-uni),
+Документация UMNI на VitePress: прошивка [UMNI Uni](https://github.com/umni-su/umni-uni),
 приложение [UMNI UNI TOOL](https://github.com/umni-su/umni-uni-tool) и экосистема
 «Умный Сервер».
 
 - Сайт: <https://docs.umni.su>
 - Русская документация: `docs/`
-- Английская версия: `i18n/en/` (частичный перевод с fallback на русский)
+- Английская версия: `docs/en/` (только переведённые страницы)
 
 ## Локальный запуск
 
 ```powershell
 npm.cmd ci
-npm.cmd run start -- --locale ru
+npm.cmd run start
 ```
 
-Английская версия:
-
-```powershell
-npm.cmd run start -- --locale en
-```
+Один dev-сервер отдаёт обе локали: русская — на `/`, английская — на `/en/`.
+Сайт открывается на <http://localhost:3000/>.
 
 ## Проверки
 
@@ -28,12 +25,12 @@ npm.cmd run typecheck
 npm.cmd run build
 ```
 
-`npm run build` собирает обе локали и падает на битых ссылках и якорях.
+`npm run build` собирает обе локали и падает на битых ссылках.
 
 ## Как помочь
 
 См. [CONTRIBUTING.md](./CONTRIBUTING.md) и раздел
-[«Разработчикам»](https://docs.umni.su/docs/contributing). Коротко:
+[«Разработчикам»](https://docs.umni.su/docs/contributing/). Коротко:
 
 1. Форкните репозиторий и создайте ветку.
 2. Исправьте или допишите страницу в `docs/`.
@@ -46,10 +43,9 @@ npm.cmd run build
 
 ```text
 docs/                 русская документация
-i18n/en/              английские переводы
-src/config/brand.ts   бренд: название, ссылки, логотипы, цвета
-src/css/custom.css    CSS-переменные
-static/img/           опубликованные картинки и схемы
+docs/en/              английские переводы
+docs/public/img/      опубликованные картинки и схемы
+.vitepress/           конфиг, сайдбар, тема и бренд
 media-src/            редактируемые исходники схем
 ```
 

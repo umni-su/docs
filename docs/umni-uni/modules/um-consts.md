@@ -2,7 +2,6 @@
 title: um_consts
 sidebar_label: Константы
 sidebar_position: 8
-slug: /umni-uni/modules/um-consts
 description: "Модуль um_consts: именованные уставки и флаги в consts.json, REST API и события."
 ---
 
@@ -13,7 +12,7 @@ description: "Модуль um_consts: именованные уставки и �
 
 Исходники: [`components/um_consts`](https://github.com/umni-su/umni-uni/tree/main/components/um_consts).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 Компонент собирается всегда, отдельного `UM_FEATURE_*` нет. Количество констант
 задаёт `CONFIG_UM_CFG_CONSTS_MAX` (по умолчанию 20, диапазон 4…64).
@@ -22,7 +21,7 @@ description: "Модуль um_consts: именованные уставки и �
 CONFIG_UM_CFG_CONSTS_MAX=20
 ```
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_consts.h"
@@ -41,7 +40,7 @@ void app_main(void)
 
 Порядок важен: автоматизации разрешают имена констант при загрузке правил.
 
-## Формат файла {/* #file */}
+## Формат файла {#file}
 
 ```json
 [
@@ -80,7 +79,7 @@ void app_main(void)
 смена типа запрещены. Удаление константы, на которую ссылаются автоматизации
 или cron, отклоняется.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_consts.h`.
 
@@ -99,7 +98,7 @@ void app_main(void)
 | `um_consts_to_json(&c)` | JSON-объект, освободить `cJSON_Delete()` |
 | `um_consts_add(item)` / `um_consts_update(name, item)` / `um_consts_remove(name)` | CRUD из JSON |
 
-## REST API {/* #rest */}
+## REST API {#rest}
 
 | Метод | URI | Описание |
 | --- | --- | --- |
@@ -121,10 +120,10 @@ curl -X PUT http://<IP>/api/consts/UM_TEMP_COMFORT \
 ```
 
 Полные форматы ответов — в
-[REST API](/docs/umni-uni/rest-api#consts). Peer-устройства получают `403`:
+[REST API](/docs/umni-uni/rest-api/#consts). Peer-устройства получают `403`:
 `/api/consts` закрыт default-deny в `um_trust`.
 
-## Событие {/* #event */}
+## Событие {#event}
 
 При изменении, создании, удалении и сбросе публикуется
 `UMNI_EVENT_CONST_CHANGED`:
@@ -141,7 +140,7 @@ typedef struct {
 `um_automations` пересчитывает зависящие от константы правила сразу, не ожидая
 следующего события датчика.
 
-## Использование в правилах {/* #rules */}
+## Использование в правилах {#rules}
 
 Вместо числа в условии автоматизации или в действии cron можно указать имя
 константы:
@@ -156,7 +155,7 @@ typedef struct {
 создана, условие считается невалидным (`false`), а действие cron пропускается
 с warning в лог.
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Не замена NVS.** Константы — пользовательские уставки, а не внутренние
   настройки прошивки.

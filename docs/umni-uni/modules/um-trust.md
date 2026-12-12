@@ -2,7 +2,6 @@
 title: um_trust
 sidebar_label: Доверенные устройства
 sidebar_position: 14
-slug: /umni-uni/modules/um-trust
 description: "Модуль um_trust: сопряжение устройств, HMAC-SHA256, права по capability и REST API."
 ---
 
@@ -12,7 +11,7 @@ HMAC-SHA256. Права выдаются отдельно и ограничен�
 
 Исходники: [`components/um_trust`](https://github.com/umni-su/umni-uni/tree/main/components/um_trust).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_TRUST=y
@@ -27,7 +26,7 @@ CONFIG_UM_FEATURE_TRUST=y
 #endif
 ```
 
-## Модели авторизации {/* #auth */}
+## Модели авторизации {#auth}
 
 | Режим | Как получается | Права |
 | --- | --- | --- |
@@ -39,7 +38,7 @@ Admin-HMAC использует веб-серверный токен из NVS (`
 UDP-события `um_peer_events` подписываются тем же секретом пары, но с
 canonical string `method="UDP"`, `path="/event"`.
 
-## Схема подписи {/* #signature */}
+## Схема подписи {#signature}
 
 Каноническая строка, каждое поле с новой строки:
 
@@ -62,7 +61,7 @@ SHA256(body)_HEX
 
 Для подписи нужно синхронизированное время. Без NTP запросы отклоняются.
 
-## Сопряжение {/* #pairing */}
+## Сопряжение {#pairing}
 
 Устройства **A и B добавляют друг друга одновременно**. После сопряжения у
 обоих есть запись о второй стороне, но список прав пуст.
@@ -85,7 +84,7 @@ curl -X POST http://192.168.88.179/api/trust/pair/consume \
   -d '{"pair":"umni-a:JBSWY3DP...","ip":"192.168.88.178","port":80}'
 ```
 
-## Права {/* #permissions */}
+## Права {#permissions}
 
 Право — имя capability. Права выдаёт локальный администратор устройства-
 владельца ресурса. Автоматической выдачи при сопряжении нет.
@@ -112,7 +111,7 @@ curl -X PUT http://192.168.88.178/api/trust/peer \
 Максимум — 8 peer-ов и 24 права на каждого (до 24 символов каждое). Строки
 `in`, `out`, `adc`, `oc` больше не принимаются: используйте конкретные каналы.
 
-## REST API {/* #rest */}
+## REST API {#rest}
 
 | Метод | Путь | Доступ | Описание |
 | --- | --- | --- | --- |
@@ -142,7 +141,7 @@ curl -X PUT http://192.168.88.178/api/trust/peer \
 
 `index` в `peer/switch` — 1-based.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_trust.h`.
 
@@ -158,7 +157,7 @@ curl -X PUT http://192.168.88.178/api/trust/peer \
 | `um_trust_call_peer`, `um_trust_call_peer_addr` | Подписанный HTTP к peer |
 | `um_trust_peer_execute_action`, `um_trust_peer_read_sensor` | Действия и чтение датчиков |
 
-## Хранение {/* #storage */}
+## Хранение {#storage}
 
 `/spiffs/trust.json`, версия 1:
 
@@ -191,14 +190,14 @@ curl -X PUT http://192.168.88.178/api/trust/peer \
 только `AF_INET` не срабатывала и `last_ip` оставался пустым (`ip=-` в логе),
 пока peer не пришлёт UDP-событие.
 
-## Задержка и mDNS {/* #latency */}
+## Задержка и mDNS {#latency}
 
 `um_trust_call_peer()` сначала берёт `last_ip` из кэша (TTL 5 минут). mDNS-
 запрос `_umni_api._tcp` выполняется только при отсутствии/устаревании кэша или
 после ошибки первой попытки, максимум один повтор. Кэш обновляется входящими
 UDP-событиями и при резолве через REST.
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Удаление одностороннее.** `DELETE /api/trust/peer` убирает запись только на
   этой стороне; для полного разрыва удалите друг друга на обоих устройствах.

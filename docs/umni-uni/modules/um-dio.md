@@ -2,7 +2,6 @@
 title: um_dio
 sidebar_label: Дискретные входы/выходы
 sidebar_position: 17
-slug: /umni-uni/modules/um-dio
 description: "Модуль um_dio: 6 входов и 8 выходов на PCF8574, прерывания, NVS и REST."
 ---
 
@@ -12,7 +11,7 @@ description: "Модуль um_dio: 6 входов и 8 выходов на PCF85
 
 Исходники: [`components/um_dio`](https://github.com/umni-su/umni-uni/tree/main/components/um_dio).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_INPUTS=y
@@ -36,7 +35,7 @@ CONFIG_UM_CFG_PCF_INT=16
 соответствует биту PCF8574; `DO_1`…`DO_8` — это сконфигурированные индексы, а не
 номера 1…8.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_dio.h"
@@ -53,7 +52,7 @@ void app_main(void)
 `um_dio_init()` настраивает I²C, читает маску выходов из NVS (`outputs`),
 создаёт задачу мониторинга входов и подписывается на прерывания.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_dio.h`.
 
@@ -79,14 +78,14 @@ if (um_dio_get_input(1, &closed) == ESP_OK && closed) {
 um_dio_toggle_output(DO_3);
 ```
 
-## События {/* #events */}
+## События {#events}
 
 После стабильного изменения входа или выхода публикуется
 `UMNI_EVENT_SENSOR_CHANGED` с capability `inpN` / `outN`. Событие использует
 `um_event_sensor_payload_t`. Автоматизации и peer-события реагируют на него без
 опроса.
 
-## Конфигурация каналов {/* #config */}
+## Конфигурация каналов {#config}
 
 Файл `/spiffs/dio.json` создаётся автоматически и содержит человекочитаемые
 имена, активность и состояние выхода по умолчанию.
@@ -109,7 +108,7 @@ um_dio_config_save();
 отличие от `um_dio_set_output()`/`get_output()`, где используется 0-based
 индекс порта.
 
-## REST {/* #rest */}
+## REST {#rest}
 
 | Метод | URI | Описание |
 | --- | --- | --- |
@@ -119,9 +118,9 @@ um_dio_config_save();
 | GET | `/api/conf?section=outputs` | Конфигурация выходов |
 | POST | `/api/configuration` | Изменить подписи и активность |
 
-Формат запросов — в [REST API](/docs/umni-uni/rest-api#switch).
+Формат запросов — в [REST API](/docs/umni-uni/rest-api/#switch).
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Выходы активны низким уровнем.** По умолчанию все биты PCF8574 равны 1
   (нагрузка выключена). В коде логика инвертирована: `DO_HIGH` очищает бит, а

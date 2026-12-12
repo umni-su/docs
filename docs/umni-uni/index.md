@@ -2,7 +2,6 @@
 title: Прошивка UMNI Uni
 sidebar_label: Обзор
 sidebar_position: 1
-slug: /umni-uni
 description: "Единая прошивка UMNI Uni для контроллеров UMNI на ESP32 — возможности, профили и карта документации."
 ---
 
@@ -14,7 +13,7 @@ description: "Единая прошивка UMNI Uni для контроллер
 - Точка входа: `main/main.c`, настройки — `main/Kconfig.projbuild`.
 - Исходники: [github.com/umni-su/umni-uni](https://github.com/umni-su/umni-uni).
 
-## Что умеет прошивка {/* #features */}
+## Что умеет прошивка {#features}
 
 Состав функций зависит от профиля устройства. В полной конфигурации `umni-c1` есть:
 
@@ -27,7 +26,7 @@ description: "Единая прошивка UMNI Uni для контроллер
 - RF433, автоматизации, cron и журнал событий;
 - доверенное управление `um_trust` с HMAC и вебхуки.
 
-## Профили устройств {/* #profiles */}
+## Профили устройств {#profiles}
 
 | Профиль | Назначение | Состояние |
 | --- | --- | --- |
@@ -36,22 +35,22 @@ description: "Единая прошивка UMNI Uni для контроллер
 | `umni-c1-v2` | Ревизия C1: другой I2C/SPI, 1 OC | Собирается |
 
 Подробности, распиновка и матрица функций — в разделе
-[Профили устройств](/docs/umni-uni/profiles). Статусы проверены на ESP-IDF 6.1.1;
+[Профили устройств](/docs/umni-uni/profiles/). Статусы проверены на ESP-IDF 6.1.1;
 если сомневаетесь, соберите профиль сами и сверьтесь с `configs/`.
 
-## Карта раздела {/* #map */}
+## Карта раздела {#map}
 
-- [Требования](/docs/umni-uni/requirements) — что установить до первой сборки.
-- [Сборка](/docs/umni-uni/build) — `set-target`, dev/prod, `release.py`.
-- [Прошивка и OTA](/docs/umni-uni/flashing) — USB, полное стирание, обновление по воздуху.
-- [Профили устройств](/docs/umni-uni/profiles) — функции, пины, размеры образов.
-- [Конфигурация](/docs/umni-uni/configuration) — `Kconfig`, порядок defaults, разметка flash.
-- [Устройство прошивки](/docs/umni-uni/architecture) — компоненты и порядок инициализации.
-- [REST API](/docs/umni-uni/rest-api) — авторизация, формат ответов и все эндпоинты.
-- [Модули прошивки](/docs/umni-uni/modules) — справочник по всем компонентам `um_*`.
-- [Известные проблемы](/docs/umni-uni/troubleshooting) — проверенные грабли.
+- [Требования](/docs/umni-uni/requirements/) — что установить до первой сборки.
+- [Сборка](/docs/umni-uni/build/) — `set-target`, dev/prod, `release.py`.
+- [Прошивка и OTA](/docs/umni-uni/flashing/) — USB, полное стирание, обновление по воздуху.
+- [Профили устройств](/docs/umni-uni/profiles/) — функции, пины, размеры образов.
+- [Конфигурация](/docs/umni-uni/configuration/) — `Kconfig`, порядок defaults, разметка flash.
+- [Устройство прошивки](/docs/umni-uni/architecture/) — компоненты и порядок инициализации.
+- [REST API](/docs/umni-uni/rest-api/) — авторизация, формат ответов и все эндпоинты.
+- [Модули прошивки](/docs/umni-uni/modules/) — справочник по всем компонентам `um_*`.
+- [Известные проблемы](/docs/umni-uni/troubleshooting/) — проверенные грабли.
 
-:::warning[Документация и код]
+::: warning Документация и код
 
 README прошивки может отставать от `configs/` и `AGENTS.md`. Для этой документации
 источник истины — актуальные `sdkconfig.defaults`, `configs/sdkconfig.defaults.*`,

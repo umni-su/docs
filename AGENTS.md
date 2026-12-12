@@ -1,76 +1,78 @@
 # AGENTS.md — UMNI Docs
 
-Docusaurus 3.10.2 site for UMNI documentation. This repo contains docs, not
+VitePress 1.6.4 site for UMNI documentation. This repo contains docs, not
 firmware or server code. Russian is the source language; English is a partial
-translation with fallback to Russian.
+translation that contains only translated pages (no fallback to Russian).
 
 ## Commands
 
 ```powershell
 npm.cmd ci
-npm.cmd run start -- --locale ru
-npm.cmd run start -- --locale en
+npm.cmd run start
 npm.cmd run typecheck
 npm.cmd run build
+npm.cmd run serve
 npm.cmd run clear
-npm.cmd run write-translations -- --locale en
 ```
 
 - `npm run build` is the main verification: it builds `ru` and `en` and fails on
-  broken links/anchors.
+  dead links between pages.
 - There is no test runner or linter. Do not invent one.
 - On this Windows machine `npm.ps1` is blocked by ExecutionPolicy. Use
   `npm.cmd` in PowerShell.
-- Do not run `npm run build` while `npm run start` is running: both use
-  `.docusaurus`. A build leaves the EN locale config (`baseUrl: /en/`) in that
-  folder, and the running dev server then returns 404 for `/docs/...` and shows
-  the EN shell. Stop the dev server before building, or use a separate worktree.
-- The dev server runs one locale at a time. The locale dropdown only works in a
-  production build (`npm run build` + `npm run serve`); in dev, `/en/` is not
-  served by a RU `npm start`.
-- Keep `mermaid` pinned to `11.17.2` for reproducibility. Mermaid 11 and 12 both
-  crash on diagram hover with `tooltipElem.transition is not a function`; this
-  is why `src/css/custom.css` disables pointer events on
-  `.docusaurus-mermaid-container svg g.node`. Do not remove that rule unless
-  you replace the Mermaid tooltip handling.
+- One dev server serves both locales: `/` is Russian, `/en/` is English. There
+  is no `--locale` flag.
+- `npm run build` and `npm run start` share `.vitepress/cache`. If the dev
+  server starts showing a stale structure, stop it, run `npm.cmd run clear`, and
+  start again.
 - Files are UTF-8. PowerShell 5.1 `Get-Content` without `-Encoding UTF8` garbles
   Cyrillic; prefer the Read tool or pass the encoding explicitly.
 
 ## Layout
 
 ```text
-docs/                 canonical Russian content
-i18n/en/              English translations only, not a full copy of docs/
-src/config/brand.ts   name, URLs, logo paths, brand colors
-src/css/custom.css    Infima variables and small global styles
-src/pages/index.tsx   landing page (RU/EN copy selected by current locale)
-static/img/           published images and diagrams
-media-src/            editable diagram sources; never published
-.github/              CI and PR template
+.vitepress/config.ts          site config: base, rewrites, locales, nav, search
+.vitepress/sidebar.ts         sidebar builder (front matter + _category_.json)
+.vitepress/routes.ts          URL/rewrite map for docs and docs/en
+.vitepress/brand.ts           name, URLs, logo paths, brand colors
+.vitepress/theme/             theme entry, landing components, global styles
+docs/                         canonical Russian content
+docs/en/                      English translations only, not a copy of docs/
+docs/public/img/              published images and diagrams
+media-src/                    editable diagram sources; never published
+scripts/                      small maintenance scripts
+.github/                      CI, Pages deploy, PR template
 ```
 
-Generated/ignored: `node_modules/`, `build/`, `.docusaurus/`, `.cache-loader/`.
+Generated/ignored: `node_modules/`, `.vitepress/dist/`, `.vitepress/cache/`.
 Never edit or commit them. Do not reintroduce `mkdocs.yml` or `site/`.
 
 ## Writing docs
 
 - `docs/` is the source of truth for facts and wording. Fix Russian first, then
-  update `i18n/en/...` if the translation exists.
-- Use stable English file names and `slug`s. Titles and body are Russian.
-- Every heading needs an explicit ID in MDX comment form:
+  update `docs/en/...` if the translation exists.
+- Use stable English file names: the URL is derived from the file path. There is
+  no `slug` front matter. `docs/umni-uni/build.md` is served at
+  `/docs/umni-uni/build/`, so renaming a file changes its URL.
+- Every heading needs an explicit ID in VitePress form:
 
   ```md
-  ## Сборка {/* #build */}
+  ## Сборка {#build}
   ```
 
-  The old `{#build}` form is not valid MDX here and fails the build.
-- Admonitions use the Docusaurus v3 title form `:::warning[Заголовок]` and need
-  blank lines after the opening and before the closing `:::`. The old
-  `:::warning Заголовок` form renders as literal text.
-- Internal doc links must be absolute routes (`/docs/umni-uni/build`), not
-  relative `./build.md`. Relative links break in the English build when only
-  part of the pages are translated.
-- Images: `![alt](/img/<section>/<page>/file.png)`.
+  The Docusaurus comment form `{/* #build */}` is rendered as plain text here
+  and breaks anchor links.
+- Admonitions use `::: warning Заголовок` with blank lines after the opening and
+  before the closing `:::`. Types: `info`, `tip`, `warning`, `danger`,
+  `details`. There is no `note` type; use `info`.
+- Internal doc links must be absolute routes with a trailing slash
+  (`/docs/umni-uni/build/`), not relative `./build.md`. VitePress appends
+  `.html` to internal links without a trailing slash, which breaks them. Do not
+  disable `ignoreDeadLinks`.
+- Images: `![alt](/img/<section>/<page>/file.png)`, files live in
+  `docs/public/img/...`.
+- The build checks links between pages but does not validate `#anchors`. Keep
+  explicit heading IDs and check anchor targets manually when you move content.
 - Do not invent pins, API fields, versions, or build statuses. Verify against
   `C:\Develop\UMNI\Firmwares\umni-uni` (`README.md`, `AGENTS.md`, `configs/`,
   `main/Kconfig.projbuild`, `partitions.csv`).
@@ -88,10 +90,10 @@ Never edit or commit them. Do not reintroduce `mkdocs.yml` or `site/`.
 
 ## Media and diagrams
 
-Do not dump files into `static/img/`. One page — one folder:
+Do not dump files into `docs/public/img/`. One page — one folder:
 
 ```text
-static/img/
+docs/public/img/
   brand/                         # logo-light.svg, logo-dark.svg, favicon
   umni-uni/<page-slug>/
   umni-uni/_shared/              # only for files used by 2+ pages
@@ -107,9 +109,10 @@ media-src/
 
 - Names: `diagram-<topic>.svg`, `screenshot-<screen>.png`,
   `photo-<subject>.jpg`. Latin, kebab-case, no spaces or Cyrillic.
-- Final diagrams are SVG in `static/img/...`; editable sources live in
+- Final diagrams are SVG in `docs/public/img/...`; editable sources live in
   `media-src/...`. `media-src/` is not published.
-- Complex/branded diagrams: SVG. Mermaid is only for simple flowcharts.
+- Diagrams are SVG only. Mermaid is not installed; do not add it back for a
+  single flowchart.
 - SVG: `viewBox` required, text stays text, readable at 800 px. Brand accents:
   `#008DD2`, `#006AA1`, `#109EE3`.
 - If using GardensC in a diagram, copy the font to `media-src/fonts/` and embed
@@ -121,23 +124,27 @@ media-src/
 
 ## Branding
 
-- Change the logo, name, URLs, and colors in `src/config/brand.ts` first.
-- CSS variables live in `src/css/custom.css`; keep them in sync with
-  `brand.colors`.
-- Navbar uses `logo-light.svg` for light mode and `logo-dark.svg` for dark mode.
-  The source logo is white, so the light variant is recolored to `#008DD2`.
+- Change the logo, name, URLs, and colors in `.vitepress/brand.ts` first.
+- CSS variables live in `.vitepress/theme/styles/umni.css`
+  (`--vp-c-brand-*`); keep them in sync with `brand.colors`.
+- `themeConfig.logo` sets `logo-light.svg` for light mode and `logo-dark.svg`
+  for dark mode. The source logo is white, so the light variant is recolored to
+  `#008DD2`.
 
 ## i18n
 
-- `defaultLocale` is `ru`; `en` is built under `/en/`.
-- Only translated pages live in
-  `i18n/en/docusaurus-plugin-content-docs/current/`. Missing pages fall back to
-  Russian automatically.
-- Keep the same `slug` and heading IDs in both locales.
-- Navbar/footer strings: `i18n/en/docusaurus-theme-classic/*.json`.
-- After changing navbar/footer/docs categories:
-  `npm.cmd run write-translations -- --locale en`, then translate only
-  `message` fields.
+- Root locale is `ru`; `en` is built under `/en/`.
+- Only translated pages live in `docs/en/`. There is no fallback: a page that is
+  missing from `docs/en/` is not built and its `/en/...` URL returns 404.
+- Links in English pages to untranslated sections must point to `/docs/...`
+  (Russian). VitePress does not add the locale prefix to absolute links, so this
+  works as written.
+- Nav and sidebar labels for `en` are in `.vitepress/config.ts`
+  (`locales.en.themeConfig`) and in `docs/en/**/_category_.json`. There is no
+  translation-file generation step.
+- Every English page shows a banner that the translation is incomplete
+  (`.vitepress/theme/index.ts`, `doc-top` slot).
+- Keep the same relative path and heading IDs in both locales.
 - Do not machine-translate whole pages without editing. Do not translate code,
   API names, JSON fields, or commands.
 
@@ -146,7 +153,13 @@ media-src/
 - `C:\Develop\UMNI\Firmwares\umni-uni` — firmware. Read `README.md`,
   `AGENTS.md`, `configs/`, `components/um_*/README.md`.
 - `C:\Develop\UMNI\Firmwares\umni-uni-frontend` — public name **umni-uni-tool**
-  (Tauri + Vue 3 + Vuetify).
+  (Tauri + Vue 3 + Vuetify). Version source: `package.json`;
+  `src-tauri/tauri.conf.json` reads it via `"version": "../package.json"`.
+  Android release: `npm run android:apk` (split), `npm run android:apk:universal`,
+  `npm run android:aab`. Artifacts land in
+  `src-tauri/target/release/bundle/android/` as
+  `umni-uni-tool_<version>_android_<abi>.(apk|aab)`. `arm64-v8a` and
+  `armeabi-v7a` are released; do not document `x86`/`x86_64`.
 - `C:\Develop\UMNI\Ecosystem\umni-ecosystem-backend` — FastAPI + SQLModel +
   PostgreSQL; read its `AGENTS.md`.
 - `C:\Develop\UMNI\Ecosystem\umni-ecosystem-frontend` — Vue 3 + Vuetify.
@@ -165,6 +178,6 @@ Do not run builds or modify files in the source repos without a separate request
   refactoring.
 - Before committing: `git status --short`, `npm.cmd run typecheck`,
   `npm.cmd run build`.
-- CI runs `npm ci`, `npm run typecheck`, `npm run build` on Ubuntu.
-  Deployment is not configured yet.
-- Do not add a blog, Algolia, analytics, or a deploy workflow unless asked.
+- CI runs `npm ci`, `npm run typecheck`, `npm run build` on Ubuntu. Pushes to
+  `main` are deployed to GitHub Pages by `.github/workflows/deploy-pages.yml`.
+- Do not add a blog, Algolia, or analytics unless asked.

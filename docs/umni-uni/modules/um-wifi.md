@@ -2,7 +2,6 @@
 title: um_wifi
 sidebar_label: Wi-Fi
 sidebar_position: 10
-slug: /umni-uni/modules/um-wifi
 description: "Модуль um_wifi: режимы STA, AP и AP+STA, DHCP и статический IP, события подключения."
 ---
 
@@ -12,7 +11,7 @@ description: "Модуль um_wifi: режимы STA, AP и AP+STA, DHCP и ст
 
 Исходники: [`components/um_wifi`](https://github.com/umni-su/umni-uni/tree/main/components/um_wifi).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_WIFI=y
@@ -21,7 +20,7 @@ CONFIG_UM_FEATURE_WIFI=y
 Пины и параметры точки доступа задаются профилем устройства и NVS; отдельных
 GPIO-настроек у компонента нет.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_wifi.h"
@@ -31,6 +30,7 @@ static void wifi_start(void)
     um_wifi_config_t config = {
         .mode = UM_WIFI_MODE_STA,
         .ip_mode = UM_WIFI_IP_DHCP,
+        .hostname = "umni-c1-a1b2c3",
         .sta = {
             .ssid = "HomeNetwork",
             .password = "SecurePass123",
@@ -42,11 +42,21 @@ static void wifi_start(void)
 }
 ```
 
-`UM_WIFI_MODE_NULL` (или `NULL` в аргументе) отключает Wi-Fi. Поля `ip`,
-`netmask`, `gateway` и `dns` используются только при
+`UM_WIFI_MODE_NULL` (или `NULL` в аргументе) отключает Wi-Fi: при повторном
+вызове компонент снимает обработчики событий, останавливает драйвер и удаляет
+`esp_netif`. Поля `ip`, `netmask`, `gateway` и `dns` используются только при
 `UM_WIFI_IP_STATIC`.
 
-## Режимы {/* #modes */}
+`hostname` применяется к STA-интерфейсу до старта DHCP-клиента и уходит в
+DHCP-опцию 12 (имя в аренде роутера) и в mDNS. Максимум 32 байта. Если не
+задавать поле, останется `CONFIG_LWIP_LOCAL_HOSTNAME` (в прошивке —
+`umni-uni`).
+
+При `UM_WIFI_IP_STATIC` компонент проверяет адреса и применяет DNS. Если
+ip/netmask/gateway пустые или невалидные, пишется предупреждение и интерфейс
+поднимается по DHCP — устройство не остаётся без сети.
+
+## Режимы {#modes}
 
 | Режим | Что делает |
 | --- | --- |
@@ -75,7 +85,12 @@ um_wifi_config_t ap = {
 um_wifi_init(&ap);
 ```
 
-## API {/* #api */}
+AP всегда работает на `192.168.4.1`: поля `ip`, `netmask`, `gateway` и
+`dns` для AP-интерфейса **не применяются**. SSID точки доступа в прошивке
+берётся из hostname устройства (см. `um_network`), а пароль — из пароля STA
+(пустой пароль = открытая сеть). В режиме конфигурации AP открыта.
+
+## API {#api}
 
 Заголовок: `include/um_wifi.h`.
 
@@ -98,7 +113,7 @@ if (um_wifi_is_sta_connected()) {
 }
 ```
 
-## События {/* #events */}
+## События {#events}
 
 | Событие | Когда |
 | --- | --- |
@@ -109,13 +124,13 @@ if (um_wifi_is_sta_connected()) {
 переподключение не требует внешнего кода. События публикуются и при старте AP,
 и при подключении клиента к AP.
 
-## REST {/* #rest */}
+## REST {#rest}
 
 Список сетей отдаёт `GET /api/wifi/scan` (см.
-[REST API](/docs/umni-uni/rest-api#wifi-scan)). Настройки сети сохраняются через
+[REST API](/docs/umni-uni/rest-api/#wifi-scan)). Настройки сети сохраняются через
 `POST /api/settings` и `POST /api/configuration`.
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **`um_wifi_init()` блокирует задачу на ~2 секунды.** Не вызывайте его из
   обработчиков событий и таймеров.
@@ -123,7 +138,9 @@ if (um_wifi_is_sta_connected()) {
   остаётся прежним.
 - **`timeout_s` не используется.** Поле хранится в конфиге, но текущая
   реализация не ограничивает им ожидание подключения.
-- **Повторная инициализация.** `um_wifi_reinit()` рассчитан на смену конфигурации
-  без перезагрузки, но обработчики событий при этом не снимаются; при частых
-  переключениях надёжнее перезагрузить устройство.
+- **Повторная инициализация.** `um_wifi_reinit()` останавливает драйвер, снимает
+  обработчики событий, удаляет `esp_netif` и поднимает Wi-Fi заново. Это заметная
+  пауза; при штатной смене настроек через REST прошивка всё равно перезагружается.
+- **AP только на 192.168.4.1.** Адрес точки доступа не конфигурируется; статические
+  поля конфига для AP игнорируются.
 - **Секреты в открытом виде.** SSID и пароль лежат в NVS без шифрования.

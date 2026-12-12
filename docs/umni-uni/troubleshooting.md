@@ -20,7 +20,7 @@ description: "Проверенные проблемы UMNI Uni и способы
 | `.vscode/settings.json` указывает на ESP-IDF 5.5.2 | Локальный файл, не источник истины. Проект требует 6.0+ |
 | Coredump не создаётся | В действующей `partitions.csv` нет раздела `coredump`, а `CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH` выключен. Нужна `partitions-coredump.csv` и перепрошивка с `erase-flash` |
 
-## Если документация расходится с кодом {/* #docs-vs-code */}
+## Если документация расходится с кодом {#docs-vs-code}
 
 Проверяйте в таком порядке:
 

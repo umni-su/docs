@@ -5,7 +5,7 @@ sidebar_position: 2
 description: "Что нужно для сборки прошивки UMNI Uni: ESP-IDF 6.0+, ESP32, 4 МБ flash и USB-UART."
 ---
 
-## Железо {/* #hardware */}
+## Железо {#hardware}
 
 | Компонент | Требование |
 | --- | --- |
@@ -16,7 +16,7 @@ description: "Что нужно для сборки прошивки UMNI Uni: E
 Прошивка рассчитана на ESP32 classic. Для другого чипа нужно пересматривать
 распиновку и настройки ADC.
 
-## Программное обеспечение {/* #software */}
+## Программное обеспечение {#software}
 
 | Компонент | Требование |
 | --- | --- |
@@ -28,12 +28,12 @@ description: "Что нужно для сборки прошивки UMNI Uni: E
 Компоненты `um_automations` и `um_network` требуют ESP-IDF `>= 6.0`. С ESP-IDF
 5.5.x сборка завершится ошибкой component manager.
 
-## Активация ESP-IDF {/* #activate */}
+## Активация ESP-IDF {#activate}
 
 Все команды `idf.py` выполняются в окружении ESP-IDF. Без него будет
 `idf.py: command not found` или ошибка про Python venv.
 
-### Windows: ESP-IDF Installation Manager {/* #windows-eim */}
+### Windows: ESP-IDF Installation Manager {#windows-eim}
 
 После установки EIM активируйте профиль в новом окне PowerShell. Точный путь
 зависит от версии и каталога установки:
@@ -51,7 +51,7 @@ echo $env:IDF_PATH
 
 `idf.py --version` должен показать 6.0 или новее.
 
-### Windows: классический установщик {/* #windows-classic */}
+### Windows: классический установщик {#windows-classic}
 
 ```bat
 C:\Espressif\frameworks\esp-idf-v6.1\export.bat
@@ -61,13 +61,13 @@ C:\Espressif\frameworks\esp-idf-v6.1\export.bat
 . C:\Espressif\frameworks\esp-idf-v6.1\export.ps1
 ```
 
-### Linux и macOS {/* #linux-macos */}
+### Linux и macOS {#linux-macos}
 
 ```bash
 . $HOME/esp/esp-idf/export.sh
 ```
 
-## Проверка окружения {/* #check */}
+## Проверка окружения {#check}
 
 ```bash
 idf.py --version
@@ -76,4 +76,4 @@ idf.py --version
 Если версия ниже 6.0, обновите ESP-IDF. Локальный `.vscode/settings.json` может
 указывать на старую версию — это не источник истины.
 
-Дальше: [сборка прошивки](/docs/umni-uni/build).
+Дальше: [сборка прошивки](/docs/umni-uni/build/).

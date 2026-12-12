@@ -5,12 +5,12 @@ sidebar_position: 4
 description: "Как прошить UMNI Uni по USB, стереть flash и обновить прошивку по воздуху."
 ---
 
-## Найти порт {/* #port */}
+## Найти порт {#port}
 
 На Windows порт виден в диспетчере устройств как `COMx`. На Linux — `/dev/ttyUSB0`
 или `/dev/ttyACM0`. Порт можно задать флагом `-p` или переменной `ESPPORT`.
 
-## Прошить по USB {/* #usb */}
+## Прошить по USB {#usb}
 
 ```powershell
 # прошить и открыть монитор
@@ -29,7 +29,7 @@ idf.py -p COM29 monitor
 Скорость и режим flash (`dio`, 40 МГц, 4 МБ) заданы в образе и применяются
 автоматически.
 
-## Полное стирание {/* #erase */}
+## Полное стирание {#erase}
 
 ```powershell
 idf.py -p COM29 erase-flash
@@ -44,7 +44,7 @@ idf.py -p COM29 erase-flash
 idf.py -p COM29 erase-otadata
 ```
 
-## OTA {/* #ota */}
+## OTA {#ota}
 
 В прошивке две OTA-секции: `ota_0` и `ota_1`. Обновление идёт через
 `POST /api/ota/update` компонента `um_webserver`.
@@ -59,7 +59,7 @@ idf.py -p COM29 erase-otadata
 Подробности авторизации — в
 [`components/um_trust/README.md`](https://github.com/umni-su/umni-uni/blob/main/components/um_trust/README.md).
 
-## Ручная прошивка через esptool {/* #esptool */}
+## Ручная прошивка через esptool {#esptool}
 
 Если `idf.py` недоступен, можно прошить собранные файлы напрямую. Команда
 соответствует `build/flash_args`:
@@ -76,9 +76,9 @@ python -m esptool --chip esp32 -b 460800 --before default-reset --after hard-res
 Адрес `0x40000` соответствует текущей таблице `partitions.csv`. Если таблица
 разделов менялась, сверьтесь с `build/flash_args`.
 
-## После прошивки {/* #after-flash */}
+## После прошивки {#after-flash}
 
 Контроллер поднимает сеть и веб-сервер согласно профилю. Дальше его можно найти
-через [UMNI UNI TOOL](/docs/umni-uni-tool) или открыть веб-интерфейс по
+через [UMNI UNI TOOL](/docs/umni-uni-tool/) или открыть веб-интерфейс по
 адресу, который выдал DHCP. Настройки сети зависят от профиля и выбранного
 способа подключения.

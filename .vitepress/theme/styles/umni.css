@@ -1,0 +1,93 @@
+/**
+ * Глобальные стили UMNI Docs.
+ *
+ * Брендовые цвета и логотипы задаются в `.vitepress/brand.ts`.
+ * Здесь — переменные темы VitePress и небольшие визуальные правки.
+ */
+
+:root {
+  --vp-c-brand-1: #006aa1;
+  --vp-c-brand-2: #008dd2;
+  --vp-c-brand-3: #008dd2;
+  --vp-c-brand-soft: rgba(0, 141, 210, 0.14);
+  --umni-brand-gradient: linear-gradient(135deg, #006aa1 0%, #008dd2 55%, #109ee3 100%);
+}
+
+.dark {
+  --vp-c-brand-1: #3bb4ec;
+  --vp-c-brand-2: #109ee3;
+  --vp-c-brand-3: #109ee3;
+  --vp-c-brand-soft: rgba(16, 158, 227, 0.16);
+}
+
+.VPNavBarTitle .logo {
+  height: 2rem;
+}
+
+.VPNavBarTitle .title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.vp-doc img {
+  max-width: 100%;
+  height: auto;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+/* Кнопки лендинга (используются в HomeHero.vue и HomeCards.vue). */
+.umni-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #006aa1;
+  background: #fff;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.umni-button:hover {
+  background: #e8f4fb;
+}
+
+.umni-button--ghost {
+  color: #fff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.umni-button--ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.umni-button--small {
+  align-self: flex-start;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+  color: #fff;
+  background: var(--vp-c-brand-3);
+}
+
+.umni-button--small:hover {
+  color: #fff;
+  background: var(--vp-c-brand-2);
+}
+
+/* Плашка о неполном переводе (`.vitepress/theme/index.ts`). */
+.umni-notice {
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--vp-c-brand-2);
+  border-radius: 6px;
+  background: var(--vp-c-brand-soft);
+  font-size: 0.925rem;
+  line-height: 1.5;
+}

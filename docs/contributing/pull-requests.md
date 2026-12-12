@@ -5,7 +5,7 @@ sidebar_position: 6
 description: "Как подготовить и отправить pull request в документацию UMNI."
 ---
 
-## Ветка и коммит {/* #branch */}
+## Ветка и коммит {#branch}
 
 ```powershell
 git checkout -b docs/umni-uni-flashing
@@ -29,7 +29,7 @@ fix(devices): исправить схему клемм
 Один PR — одна логическая правка. Не смешивайте перевод, новую страницу и
 рефакторинг сайта.
 
-## Перед отправкой {/* #before */}
+## Перед отправкой {#before}
 
 ```powershell
 git status --short
@@ -39,16 +39,16 @@ npm.cmd run build
 
 Проверьте:
 
-- [ ] Нет случайных `build/`, `.docusaurus/`, `node_modules/`.
+- [ ] Нет случайных `.vitepress/dist/`, `.vitepress/cache/`, `node_modules/`.
 - [ ] Нет файлов из `D:\UMNI\Posts` или других внешних каталогов.
-- [ ] Все картинки лежат в `static/img/<section>/<page>/`.
-- [ ] Ссылки и якоря не битые.
+- [ ] Все картинки лежат в `docs/public/img/<section>/<page>/`.
+- [ ] Ссылки ведут на существующие страницы и заканчиваются слешем.
 - [ ] У заголовков есть явные ID.
 - [ ] Факты сверены с `configs/`, `main/Kconfig.projbuild` или README компонента.
 - [ ] Если меняли русскую страницу, подумали, нужен ли перевод.
 - [ ] `npm.cmd run build` проходит.
 
-## Что написать в PR {/* #description */}
+## Что написать в PR {#description}
 
 - Что изменилось и зачем.
 - Какие источники использовали.
@@ -58,7 +58,7 @@ npm.cmd run build
 
 Шаблон PR находится в `.github/PULL_REQUEST_TEMPLATE.md`.
 
-## Ревью {/* #review */}
+## Ревью {#review}
 
 Ревьюер проверяет:
 
@@ -71,8 +71,8 @@ npm.cmd run build
 Замечания можно исправлять новыми коммитами в той же ветке. После мержа ветку
 можно удалить.
 
-## CI {/* #ci */}
+## CI {#ci}
 
 GitHub Actions запускает `npm ci`, `npm run typecheck` и `npm run build` на
-каждый push и pull request. Красный CI — блокер для мержа. Деплой сайта пока
-не автоматизирован.
+каждый push и pull request. Красный CI — блокер для мержа. После мержа в `main`
+workflow `Docs Pages` собирает сайт и публикует его на GitHub Pages.

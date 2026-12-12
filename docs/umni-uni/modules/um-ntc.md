@@ -2,7 +2,6 @@
 title: um_ntc
 sidebar_label: NTC-термисторы
 sidebar_position: 22
-slug: /umni-uni/modules/um-ntc
 description: "Модуль um_ntc: два NTC-канала, температура, история и статистика, конфигурация."
 ---
 
@@ -12,7 +11,7 @@ description: "Модуль um_ntc: два NTC-канала, температур
 
 Исходники: [`components/um_ntc`](https://github.com/umni-su/umni-uni/tree/main/components/um_ntc).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_NTC=y
@@ -24,7 +23,7 @@ CONFIG_UM_CFG_NTC2_ADC_CHANNEL=3
 
 Допустимые каналы ADC1: `0`, `3`, `6`, `7`. В `umni-c1` используются 0 и 3.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_ntc.h"
@@ -45,7 +44,7 @@ void app_main(void)
 хранилища `ntc1`/`ntc2` в `um_store`; без него `um_ntc_get_history_json()`
 возвращает ошибку.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_ntc.h`.
 
@@ -69,7 +68,7 @@ if (um_ntc_read_temperature(UM_NTC_CHANNEL_1, &t) == ESP_OK) {
 }
 ```
 
-## Параметры расчёта {/* #math */}
+## Параметры расчёта {#math}
 
 В текущей реализации зашиты:
 
@@ -84,7 +83,7 @@ if (um_ntc_read_temperature(UM_NTC_CHANNEL_1, &t) == ESP_OK) {
 Если на плате другой номинал или B-коэффициент, показания будут смещены;
 изменить параметры через Kconfig нельзя.
 
-## Конфигурация {/* #config */}
+## Конфигурация {#config}
 
 Файл `/spiffs/ntc.json`:
 
@@ -118,16 +117,16 @@ um_ntc_config_apply();
 `offset` хранится и отдаётся в конфиге, но `um_ntc_read_temperature()` её
 не прибавляет: смещение должен учитывать потребитель.
 
-## REST {/* #rest */}
+## REST {#rest}
 
 - `POST /api/state` с `{"capability":"ntc1"}` возвращает
   `data.state.value` и `data.history`.
 - `GET /api/conf?section=ntc` — конфигурация каналов.
 - `POST /api/configuration` — подпись, активность, калибровка.
 
-См. [REST API](/docs/umni-uni/rest-api#state).
+См. [REST API](/docs/umni-uni/rest-api/#state).
 
-## История {/* #history */}
+## История {#history}
 
 ```json
 {
@@ -141,7 +140,7 @@ um_ntc_config_apply();
 История хранится только в ОЗУ (`um_store_save()` — заглушка) и сбрасывается
 после перезагрузки. Глубина — 20 последних измерений.
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Калибровка не применяется автоматически.** Значение в конфиге —
   справочное; чтобы учесть смещение, добавьте его вручную.

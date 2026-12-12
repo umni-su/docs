@@ -2,7 +2,6 @@
 title: um_onewire
 sidebar_label: 1-Wire
 sidebar_position: 23
-slug: /umni-uni/modules/um-onewire
 description: "Модуль um_onewire: шина DS18B20, поиск датчиков, калибровка, история и REST."
 ---
 
@@ -12,7 +11,7 @@ description: "Модуль um_onewire: шина DS18B20, поиск датчик
 
 Исходники: [`components/um_onewire`](https://github.com/umni-su/umni-uni/tree/main/components/um_onewire).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_ONEWIRE=y
@@ -21,7 +20,7 @@ CONFIG_UM_CFG_ONEWIRE_GPIO=17
 
 Максимум датчиков — `ONEWIRE_MAX_SENSORS = 16`.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_onewire.h"
@@ -46,7 +45,7 @@ void app_main(void)
 `um_onewire_scan()` можно вызывать повторно, но новые датчики на горячую
 подхватываются не автоматически.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_onewire.h`.
 
@@ -74,7 +73,7 @@ if (s) {
 }
 ```
 
-## Конфигурация {/* #config */}
+## Конфигурация {#config}
 
 Файл `/spiffs/onewire.json`:
 
@@ -103,7 +102,7 @@ if (s) {
 `um_onewire_config_apply()` применяет конфиг к найденным датчикам и создаёт
 записи для новых. `um_onewire_config_save()` записывает файл.
 
-## Калибровка {/* #calibration */}
+## Калибровка {#calibration}
 
 `um_onewire_read_temperature()` и `read_all_temperatures()` возвращают сырую
 температуру. Смещение применяет только
@@ -116,7 +115,7 @@ float t = um_onewire_get_calibrated_temperature(sensor);
 REST `/api/state` отдаёт `temp` и `calibration` отдельными полями; автоматизации
 получают `sensor->temperature` без поправки.
 
-## История и REST {/* #history */}
+## История и REST {#history}
 
 Каждый датчик пишет измерения в `um_store` под именем своего серийного номера.
 `POST /api/state` с `{"capability":"onewire"}` возвращает массив датчиков с
@@ -140,9 +139,9 @@ REST `/api/state` отдаёт `temp` и `calibration` отдельными по
 ```
 
 История хранится только в ОЗУ. Полный формат — в
-[REST API](/docs/umni-uni/rest-api#state).
+[REST API](/docs/umni-uni/rest-api/#state).
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Сканирование при старте.** Датчик, подключённый после загрузки, появится
   только после повторного `um_onewire_scan()`.

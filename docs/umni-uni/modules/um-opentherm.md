@@ -2,7 +2,6 @@
 title: um_opentherm
 sidebar_label: OpenTherm
 sidebar_position: 2
-slug: /umni-uni/modules/um-opentherm
 description: "Модуль um_opentherm: управление котлом по OpenTherm/Plus, состояние, уставки, API и ограничения."
 ---
 
@@ -20,7 +19,7 @@ ESP32 выступает **мастером**, котёл — **слейвом**
 
 Исходники: [`components/um_opentherm`](https://github.com/umni-su/umni-uni/tree/main/components/um_opentherm).
 
-## Включение и настройка {/* #enable */}
+## Включение и настройка {#enable}
 
 В профиле устройства:
 
@@ -44,7 +43,7 @@ Kconfig-параметры:
 содержимое обёрнуто в `#if UM_FEATURE_ENABLED(OPENTHERM)`. Публичные функции не
 определены — вызывающий код обязан сам использовать этот guard.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_opentherm.h"
@@ -72,7 +71,7 @@ void app_main(void)
 5. Публикует стартовые состояния `ch` / `dhw`.
 6. Создаёт задачу `um_opentherm_control_task_handler`.
 
-:::note[Двойной `esp_ot_init()`]
+::: info Двойной `esp_ot_init()`
 
 В текущей реализации `esp_ot_init()` вызывается ещё раз внутри задачи
 управления. Это историческая особенность; при рефакторинге двойной вызов лучше
@@ -80,7 +79,7 @@ void app_main(void)
 
 :::
 
-### Режим «OT выключен» {/* #disabled */}
+### Режим «OT выключен» {#disabled}
 
 Если `otEnabled == false`, задача не управляет котлом: цикл уходит в
 `vTaskDelay(4000)` и **не выходит на шину**.
@@ -90,7 +89,7 @@ void app_main(void)
 привести к запросу тепла. Выключайте OT осознанно — только если управление
 котлом действительно передаётся ему самому или внешнему термостату.
 
-## Цикл управления {/* #loop */}
+## Цикл управления {#loop}
 
 Упрощённо:
 
@@ -122,7 +121,7 @@ void app_main(void)
 - `ot_data.ready` фактически означает «OT включён» (`otEnabled`), а не
   «котёл готов». Для проверки связи используйте `ot_data.adapter_success`.
 
-## Протокол: минимум {/* #protocol */}
+## Протокол: минимум {#protocol}
 
 - Обмен идёт 32-битными кадрами: старт-бит, 32 бита данных, стоп-бит.
 - В кадре: parity, 3 бита типа сообщения, 8 бит Data-ID, 16 бит Data-Value.
@@ -147,7 +146,7 @@ void app_main(void)
 статуса прошло больше `OT_KEEPALIVE_INTERVAL_MS` (500 мс), а основной цикл
 крутится с `OT_MAIN_LOOP_DELAY_MS` (500 мс) вместо 1 с.
 
-### ID 0 — статус мастера и слейва {/* #id0 */}
+### ID 0 — статус мастера и слейва {#id0}
 
 ```text
 READ-DATA (id=0, MasterStatus, 00)
@@ -183,7 +182,7 @@ READ-ACK  (id=0, MasterStatus, SlaveStatus)
 Бит CH enable имеет приоритет над уставкой CH: при `CH enable = 0` котёл не
 должен греть, даже если Control Setpoint больше нуля.
 
-## Data-ID {/* #data-ids */}
+## Data-ID {#data-ids}
 
 Обязательные по v2.2 §5.2:
 
@@ -226,14 +225,14 @@ READ-ACK  (id=0, MasterStatus, SlaveStatus)
 | 124/125 | Версия OpenTherm мастера/слейва | W/R |
 | 127 | Версия продукта слейва | R |
 
-:::note[ID 50 и 58]
+::: info ID 50 и 58
 
 В v2.2 они ещё помечены как reserved; в v2.3+ это OTC heat curve bounds/ratio.
 Поддержка «кривой нагрева» зависит от версии протокола котла.
 
 :::
 
-## Detection поддерживаемых свойств {/* #detection */}
+## Detection поддерживаемых свойств {#detection}
 
 `um_ot_detect_supported_features()` отправляет READ-запросы и заполняет
 `ot_data.supported`:
@@ -254,9 +253,9 @@ Detection запускается только после успешного об
 Ограничение: READ-проверка write-only ID (например, 14) может дать
 `UNKNOWN-DATAID`, даже если котёл принимает запись.
 
-## Модель данных {/* #data-model */}
+## Модель данных {#data-model}
 
-### `um_ot_supported_t` {/* #supported */}
+### `um_ot_supported_t` {#supported}
 
 | Поле | Что означает |
 | --- | --- |
@@ -275,7 +274,7 @@ Detection запускается только после успешного об
 обязателен), `dhw_setpoint` — при наличии контура ГВС и успешной READ-проверке
 ID 56.
 
-### `um_ot_data_t` {/* #data */}
+### `um_ot_data_t` {#data}
 
 | Группа | Поля |
 | --- | --- |
@@ -293,11 +292,11 @@ ID 56.
 обновлять `ot_data` параллельно с чтением из другой задачи — снимка структуры
 нет.
 
-## Публичный API {/* #api */}
+## Публичный API {#api}
 
 Заголовок: `include/um_opentherm.h`.
 
-### Инициализация и состояние {/* #api-state */}
+### Инициализация и состояние {#api-state}
 
 | Функция | Описание |
 | --- | --- |
@@ -307,7 +306,7 @@ ID 56.
 | `void um_ot_set_active(bool state)` | Включить/выключить управление котлом, сохранить в NVS |
 | `void um_ot_update_state_from_nvs(void)` | Перечитать уставки и флаги из NVS |
 
-### Управление котлом {/* #api-control */}
+### Управление котлом {#api-control}
 
 | Функция | Описание |
 | --- | --- |
@@ -337,7 +336,7 @@ ID 56.
 а команду `ot_reset()` (ID 4) отправляет задача OT после очередного успешного
 обмена. Повторный сброс — не чаще раза в 10 секунд (`OT_RESET_COOLDOWN_MS`).
 
-### Диагностика {/* #api-diagnostics */}
+### Диагностика {#api-diagnostics}
 
 | Функция | Описание |
 | --- | --- |
@@ -365,7 +364,7 @@ ID 56.
 Ответ любого обмена проверяется по Data-ID: ID 0 принимается как статус только
 при `data-id == 0`, иначе «опоздавший» кадр другого запроса давал ложный fault.
 
-## JSON состояния {/* #json */}
+## JSON состояния {#json}
 
 `POST /api/state` с `{"capability":"opentherm"}` возвращает:
 
@@ -471,9 +470,9 @@ ID 56.
 совместимости. `properties` — расширенное представление для UI: `supported`,
 `read`, `write`, `value`, `min`, `max`, `unit`.
 
-## REST-примеры {/* #rest */}
+## REST-примеры {#rest}
 
-### Состояние {/* #rest-state */}
+### Состояние {#rest-state}
 
 ```bash
 curl -s -X POST http://<IP>/api/state \
@@ -482,7 +481,7 @@ curl -s -X POST http://<IP>/api/state \
   -d '{"capability":"opentherm"}'
 ```
 
-### Уставки {/* #rest-settings */}
+### Уставки {#rest-settings}
 
 ```bash
 curl -s -X POST http://<IP>/api/settings \
@@ -493,7 +492,7 @@ curl -s -X POST http://<IP>/api/settings \
 
 Можно передавать не все поля: обработчик меняет только те, что пришли.
 
-### Сброс ошибки {/* #rest-reset */}
+### Сброс ошибки {#rest-reset}
 
 Только для локального клиента; peer-доступ запрещён.
 
@@ -526,7 +525,7 @@ curl -s -X POST http://<IP>/api/opentherm/reset \
 прошёл cooldown, endpoint возвращает `success: false` с
 `error: "Invalid state"`.
 
-## NVS {/* #nvs */}
+## NVS {#nvs}
 
 | Ключ | Значение | По умолчанию |
 | --- | --- | --- |
@@ -543,7 +542,7 @@ curl -s -X POST http://<IP>/api/opentherm/reset \
 
 `um_ot_set_active()` и большинство setter-ов сразу пишут значение в NVS.
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Detection выполняется в рабочем цикле.** После первого успешного обмена;
   при ошибке повторяется не чаще раза в 30 с.
@@ -572,7 +571,7 @@ curl -s -X POST http://<IP>/api/opentherm/reset \
 - **`um_ot.c` / `um_otrm_*`** — legacy-слой, в текущей логике не используется.
   Не добавляйте новый код на `um_otrm_*` без необходимости.
 
-## Проверка на устройстве {/* #check */}
+## Проверка на устройстве {#check}
 
 ```bash
 curl -s -X POST http://<IP>/api/state \

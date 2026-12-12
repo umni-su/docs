@@ -2,7 +2,6 @@
 title: um_store
 sidebar_label: Кольцевой буфер
 sidebar_position: 7
-slug: /umni-uni/modules/um-store
 description: "Модуль um_store: кольцевой буфер последних значений с метками времени для графиков и статистики."
 ---
 
@@ -12,14 +11,14 @@ description: "Модуль um_store: кольцевой буфер послед�
 
 Исходники: [`components/um_store`](https://github.com/umni-su/umni-uni/tree/main/components/um_store).
 
-:::note[Имя файла README]
+::: info Имя файла README
 
 В репозитории прошивки файл называется `components/um_store/REDME.md` — это
 опечатка, содержимое соответствует README.
 
 :::
 
-## Возможности {/* #features */}
+## Возможности {#features}
 
 - до 10 независимых хранилищ;
 - до 20 значений в каждом;
@@ -28,7 +27,7 @@ description: "Модуль um_store: кольцевой буфер послед�
 - JSON для ECharts и других графиков;
 - хранение только в ОЗУ.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_store.h`.
 
@@ -45,7 +44,7 @@ description: "Модуль um_store: кольцевой буфер послед�
 | `void um_store_clear(store)` | Очистить буфер |
 | `esp_err_t um_store_save(store)` / `um_store_load(store)` | Заглушки, см. ограничения |
 
-## Структуры {/* #structs */}
+## Структуры {#structs}
 
 ```c
 typedef struct {
@@ -62,7 +61,7 @@ typedef struct {
 } um_store_t;
 ```
 
-## Пример {/* #example */}
+## Пример {#example}
 
 ```c
 #include "um_store.h"
@@ -88,7 +87,7 @@ void history_add(float temperature)
 }
 ```
 
-## JSON {/* #json */}
+## JSON {#json}
 
 ```json
 {
@@ -105,10 +104,10 @@ void history_add(float temperature)
 
 В `/api/state` история NTC и 1-Wire приходит вложенным объектом `history` рядом
 с текущим значением. Формат описан в
-[REST API](/docs/umni-uni/rest-api#state) и в разделе
-[1-Wire](/docs/umni-uni/modules/um-onewire#history).
+[REST API](/docs/umni-uni/rest-api/#state) и в разделе
+[1-Wire](/docs/umni-uni/modules/um-onewire/#history).
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **История не переживает перезагрузку.** `um_store_save()` и `um_store_load()`
   сейчас заглушки: `save` пишет в лог «not implemented» и возвращает `ESP_OK`,

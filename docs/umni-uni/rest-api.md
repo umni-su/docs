@@ -8,16 +8,16 @@ description: "Полный справочник REST API UMNI Uni: все энд
 REST API отдаёт компонент `um_webserver`. Все маршруты зарегистрированы в
 [`components/um_webserver/um_webserver.c`](https://github.com/umni-su/umni-uni/blob/main/components/um_webserver/um_webserver.c).
 
-:::warning[Не публикуйте контроллер в интернет]
+::: warning Не публикуйте контроллер в интернет
 
 API рассчитан на локальную сеть или выделенную подсеть. Для внешнего доступа
 используйте обратный прокси с HTTPS и ограничением по IP.
 
 :::
 
-## Общие правила {/* #common */}
+## Общие правила {#common}
 
-### Формат ответа {/* #response-format */}
+### Формат ответа {#response-format}
 
 Успех:
 
@@ -45,7 +45,7 @@ API рассчитан на локальную сеть или выделенн�
 HTTP-статус чаще всего `200` даже при `success: false`. Исключения — `401`,
 `403` и ошибки OTA.
 
-### Авторизация {/* #auth */}
+### Авторизация {#auth}
 
 - Все `/api/*` — Bearer-токен:
 
@@ -66,13 +66,13 @@ Authorization: Bearer <token>
   `X-UMNI-Timestamp`, `X-UMNI-Nonce`, `X-UMNI-Signature`). Права проверяет
   `um_trust_enforce`.
 
-### Ограничения тела {/* #body-limits */}
+### Ограничения тела {#body-limits}
 
 - JSON-запросы `POST`/`PUT`: не более **2048 байт**.
 - OTA: не более **5 МБ**, тело — сырой бинарный образ.
 - Пустое тело у JSON-эндпоинтов даёт `400 Empty request`.
 
-### Доступ peer-устройств {/* #peer-access */}
+### Доступ peer-устройств {#peer-access}
 
 | Эндпоинт | Peer-доступ |
 | --- | --- |
@@ -85,7 +85,7 @@ Authorization: Bearer <token>
 | `POST /api/rf/scan` | По праву `rf433` |
 | `GET /api/configuration`, `/api/reboot`, `/api/ota/*`, `/api/trust/*`, `/api/automations`, `/api/cron`, `/api/consts`, `/api/dashboard*`, `/api/log`, `/api/storage/*`, `/api/wifi/scan` | Запрещён |
 
-## Все эндпоинты {/* #endpoints */}
+## Все эндпоинты {#endpoints}
 
 | Метод | Путь | Назначение |
 | --- | --- | --- |
@@ -144,9 +144,9 @@ Authorization: Bearer <token>
 
 ---
 
-## Система и сеть {/* #system */}
+## Система и сеть {#system}
 
-### GET /api/systeminfo {/* #systeminfo */}
+### GET /api/systeminfo {#systeminfo}
 
 Возвращает:
 
@@ -217,7 +217,7 @@ Authorization: Bearer <token>
 
 `GET /api/systeminfo` разрешён peer-устройствам без прав.
 
-### `GET /api/conf?section=…` {/* #conf */}
+### `GET /api/conf?section=…` {#conf}
 
 Возвращает JSON конфигурации секции. Обязательный query-параметр `section`.
 
@@ -287,20 +287,20 @@ disabled`; если `section` не передан — `Invalid arguments`.
 Форма `adc`/`ntc`/`rf433` зависит от компонента; используйте ответ устройства
 как источник истины.
 
-:::note[Старый `section=dio`]
+::: info Старый `section=dio`
 
 В старых статьях был `GET /api/conf?section=dio`. Текущий код отдаёт `inputs` и
 `outputs` отдельно. `dio` вернёт `Not found`.
 
 :::
 
-### GET /api/reboot {/* #reboot */}
+### GET /api/reboot {#reboot}
 
 Планирует перезагрузку через отдельную задачу. Ответ может прийти с
 `success: false` или оборваться — это нормально, устройство уже перезагружается.
 Не используйте этот эндпоинт для проверки доступности.
 
-### GET /api/wifi/scan {/* #wifi-scan */}
+### GET /api/wifi/scan {#wifi-scan}
 
 Сканирует Wi-Fi и возвращает массив:
 
@@ -324,9 +324,9 @@ disabled`; если `section` не передан — `Invalid arguments`.
 
 ---
 
-## Конфигурация {/* #configuration */}
+## Конфигурация {#configuration}
 
-### GET /api/configuration {/* #get-configuration */}
+### GET /api/configuration {#get-configuration}
 
 Возвращает системные и сетевые настройки:
 
@@ -363,7 +363,7 @@ disabled`; если `section` не передан — `Invalid arguments`.
 Пароли всегда `null`. **Токен возвращается открытым текстом** — считайте ответ
 секретом.
 
-### POST /api/configuration {/* #post-configuration */}
+### POST /api/configuration {#post-configuration}
 
 Сохраняет переданные поля. Можно передавать только нужные ключи.
 
@@ -408,7 +408,7 @@ disabled`; если `section` не передан — `Invalid arguments`.
 доступа и имя в DHCP-аренде берутся из hostname (`umni-XXXXXX`), а не из
 `wifi_ap_ssid`.
 
-:::warning[Смена токена]
+::: warning Смена токена
 
 При `"set_token": true` и пустом/коротком `token` сохранённый токен удаляется.
 После этого API снова доступен без авторизации, пока не задан новый токен.
@@ -432,9 +432,9 @@ disabled`; если `section` не передан — `Invalid arguments`.
 
 ---
 
-## Настройки секций {/* #settings */}
+## Настройки секций {#settings}
 
-### POST /api/settings {/* #post-settings */}
+### POST /api/settings {#post-settings}
 
 Тело:
 
@@ -457,7 +457,7 @@ disabled`; если `section` не передан — `Invalid arguments`.
 Особенности:
 
 - `opentherm` меняет только переданные поля. Полный список полей и ограничений —
-  в [документации `um_opentherm`](/docs/umni-uni/modules/um-opentherm).
+  в [документации `um_opentherm`](/docs/umni-uni/modules/um-opentherm/).
 - `automations` сохраняет флаг «автоматизации выключены» и возвращает
   `{"reboot_required": true}`.
 - `rf433` при `{"mode":"delete","serial":...}` удаляет устройство. В остальных
@@ -470,9 +470,9 @@ disabled`; если `section` не передан — `Invalid arguments`.
 
 ---
 
-## Входы, выходы и датчики {/* #io */}
+## Входы, выходы и датчики {#io}
 
-### POST /api/switch {/* #switch */}
+### POST /api/switch {#switch}
 
 ```json
 {"mode": "outputs", "index": 1, "level": true}
@@ -490,7 +490,7 @@ disabled`; если `section` не передан — `Invalid arguments`.
 Если функция выключена, обработчик может вернуть `success: true`, не выполнив
 действие. Проверяйте `capabilities` в `/api/systeminfo`.
 
-### POST /api/beep {/* #beep */}
+### POST /api/beep {#beep}
 
 ```json
 {"count": 3, "on_ms": 60, "off_ms": 60}
@@ -504,7 +504,7 @@ disabled`; если `section` не передан — `Invalid arguments`.
 
 Требует `BUZZER`. Peer-доступ — по праву `buzzer`.
 
-### POST /api/state {/* #state */}
+### POST /api/state {#state}
 
 ```json
 {"capability": "ntc1"}
@@ -512,7 +512,7 @@ disabled`; если `section` не передан — `Invalid arguments`.
 
 | `capability` | Ответ `data.state` |
 | --- | --- |
-| `opentherm` | Объект состояния котла, см. [um_opentherm](/docs/umni-uni/modules/um-opentherm) |
+| `opentherm` | Объект состояния котла, см. [um_opentherm](/docs/umni-uni/modules/um-opentherm/) |
 | `ntc1`, `ntc2` | `{"value": 27.6}` |
 | `ai1`, `ai2` | `{"value": 1234}` — сырое значение ADC |
 | `inp1`…`inp6` | `{"value": true}` |
@@ -541,7 +541,7 @@ OpenTherm история пока не пишется.
 
 Peer-доступ — по праву, совпадающему с `capability`.
 
-### POST /api/rf/scan {/* #rf-scan */}
+### POST /api/rf/scan {#rf-scan}
 
 ```json
 {"mode": true}
@@ -551,7 +551,7 @@ Peer-доступ — по праву, совпадающему с `capability`.
 `GET /api/conf?section=rf433` и события RF433. Требует `RF433`; peer-доступ — по
 праву `rf433`.
 
-### POST /api/opentherm/reset {/* #ot-reset */}
+### POST /api/opentherm/reset {#ot-reset}
 
 Сбрасывает ошибку котла. Только локальный админ; peer-доступ запрещён.
 
@@ -568,17 +568,17 @@ Peer-доступ — по праву, совпадающему с `capability`.
 }
 ```
 
-Подробности — в [um_opentherm](/docs/umni-uni/modules/um-opentherm#rest-reset).
+Подробности — в [um_opentherm](/docs/umni-uni/modules/um-opentherm/#rest-reset).
 
 ---
 
-## Автоматизации {/* #automations */}
+## Автоматизации {#automations}
 
-### GET /api/automations {/* #get-automations */}
+### GET /api/automations {#get-automations}
 
 Возвращает массив правил. Если файла нет — пустой массив.
 
-### POST /api/automations {/* #post-automations */}
+### POST /api/automations {#post-automations}
 
 Создаёт правило. Текущий формат:
 
@@ -607,7 +607,7 @@ Peer-доступ — по праву, совпадающему с `capability`.
 - Действие: `capability`, `action` (`0`/`1`), опционально `subtype`, `peer`.
 - `active` опционален; сервер сам назначает `id`.
 
-:::warning[Старый формат не подходит]
+::: warning Старый формат не подходит
 
 В REST API v1.0 было `if: {"capability": ..., "op": ..., "value": ...}`.
 Текущий `um_webserver` требует `if.type` и `if.rules`; старый формат вернёт
@@ -618,12 +618,12 @@ Peer-доступ — по праву, совпадающему с `capability`.
 Полная схема — в
 [`components/um_automations/README.md`](https://github.com/umni-su/umni-uni/blob/main/components/um_automations/README.md).
 
-### `PUT /api/automations/{id}` {/* #put-automations */}
+### `PUT /api/automations/{id}` {#put-automations}
 
 Обновляет правило по ID. Тело — та же структура, что у `POST`. Если `active` не
 передан, сохраняется текущее значение.
 
-### `POST /api/automations/{id}/active` {/* #active-automations */}
+### `POST /api/automations/{id}/active` {#active-automations}
 
 ```json
 {"active": false}
@@ -631,7 +631,7 @@ Peer-доступ — по праву, совпадающему с `capability`.
 
 Включает или выключает правило без перезаписи файла.
 
-### `DELETE /api/automations/{id}` {/* #delete-automations */}
+### `DELETE /api/automations/{id}` {#delete-automations}
 
 Удаляет правило по ID.
 
@@ -639,13 +639,13 @@ Peer-доступ ко всем `/api/automations` запрещён.
 
 ---
 
-## Расписания {/* #cron */}
+## Расписания {#cron}
 
-### GET /api/cron {/* #get-cron */}
+### GET /api/cron {#get-cron}
 
 Возвращает массив правил. Если файла нет — пустой массив.
 
-### PUT /api/cron {/* #put-cron */}
+### PUT /api/cron {#put-cron}
 
 Заменяет **весь** массив правил.
 
@@ -680,13 +680,13 @@ Peer-доступ запрещён.
 
 ---
 
-## Константы {/* #consts */}
+## Константы {#consts}
 
 Именованные константы (`um_consts`) — числа и флаги, которые пользователь
 задаёт через REST или расписание cron, а автоматизации и cron используют в
 условиях и действиях. Хранятся в `/spiffs/consts.json`.
 
-### GET /api/consts {/* #get-consts */}
+### GET /api/consts {#get-consts}
 
 Возвращает массив:
 
@@ -706,11 +706,11 @@ Peer-доступ запрещён.
 ]
 ```
 
-### `GET /api/consts/{name}` {/* #get-const */}
+### `GET /api/consts/{name}` {#get-const}
 
 Возвращает одну константу. Неизвестное имя — `Not found`.
 
-### POST /api/consts {/* #post-consts */}
+### POST /api/consts {#post-consts}
 
 Создаёт константу:
 
@@ -740,7 +740,7 @@ Peer-доступ запрещён.
 
 Максимум констант — `CONFIG_UM_CFG_CONSTS_MAX` (по умолчанию 20).
 
-### `PUT /api/consts/{name}` {/* #put-const */}
+### `PUT /api/consts/{name}` {#put-const}
 
 Меняет `value` и/или метаданные. Тип менять нельзя. Пример:
 
@@ -748,7 +748,7 @@ Peer-доступ запрещён.
 {"value": 23.5}
 ```
 
-### `DELETE /api/consts/{name}` {/* #delete-const */}
+### `DELETE /api/consts/{name}` {#delete-const}
 
 Удаляет константу. Если она используется в автоматизации или cron, вернётся
 `Invalid state`.
@@ -758,14 +758,14 @@ Peer-доступ ко всем `/api/consts` запрещён. При изме�
 
 ---
 
-## Дашборд {/* #dashboard */}
+## Дашборд {#dashboard}
 
 Пользовательский дашборд (`um_dashboard`) хранит только layout в
 `/spiffs/dashboard.json`; значения виджетов резолвятся на лету из констант и
 OpenTherm. Полное описание схемы и ограничений — на странице
-[`um_dashboard`](/docs/umni-uni/modules/um-dashboard).
+[`um_dashboard`](/docs/umni-uni/modules/um-dashboard/).
 
-### GET /api/dashboard {/* #get-dashboard */}
+### GET /api/dashboard {#get-dashboard}
 
 ```json
 {
@@ -787,7 +787,7 @@ OpenTherm. Полное описание схемы и ограничений �
 `two-thirds`, `three-quarters`, `half`, `third`, `quarter`, `half-xs`;
 `widget` — `auto`, `slider`, `input`, `switch`, `stat`, `panel`.
 
-### GET /api/dashboard/state {/* #dashboard-state */}
+### GET /api/dashboard/state {#dashboard-state}
 
 ```json
 {
@@ -821,7 +821,7 @@ OpenTherm. Полное описание схемы и ограничений �
 
 Одинаковые `src` на разных страницах дедуплицируются.
 
-### POST /api/dashboard/set {/* #dashboard-set */}
+### POST /api/dashboard/set {#dashboard-set}
 
 ```json
 {"items": [
@@ -835,7 +835,7 @@ OpenTherm. Полное описание схемы и ограничений �
 ошибки по элементу не отменяют остальные. Диапазоны и типы проверяют
 `um_consts` и `um_opentherm`.
 
-### Страницы {/* #dashboard-pages */}
+### Страницы {#dashboard-pages}
 
 `POST /api/dashboard/pages` создаёт страницу и возвращает её `id`;
 `PUT /api/dashboard/pages/{id}` заменяет страницу целиком;
@@ -847,9 +847,9 @@ OpenTherm. Полное описание схемы и ограничений �
 
 ---
 
-## Журнал {/* #log */}
+## Журнал {#log}
 
-### GET /api/log?lines=50&level=I {/* #get-log */}
+### GET /api/log?lines=50&level=I {#get-log}
 
 | Параметр | Значение |
 | --- | --- |
@@ -882,16 +882,16 @@ OpenTherm. Полное описание схемы и ограничений �
 
 Требует `LOG`. Peer-доступ запрещён.
 
-### DELETE /api/log {/* #delete-log */}
+### DELETE /api/log {#delete-log}
 
 Очищает журнал. Ответ: `{"success": true, "data": {"cleared": true}}`.
 
 ---
 
-## Резервное копирование {/* #backup */}
+## Резервное копирование {#backup}
 
 Доступно только локальному администратору (Bearer/`?token=`); peer-HMAC
-отклоняется. Подробности — в [`um_backup`](/docs/umni-uni/modules/um-backup).
+отклоняется. Подробности — в [`um_backup`](/docs/umni-uni/modules/um-backup/).
 
 | Метод | Путь | Назначение |
 | --- | --- | --- |
@@ -923,7 +923,7 @@ OpenTherm. Полное описание схемы и ограничений �
 
 ---
 
-## Доверенные устройства {/* #trust */}
+## Доверенные устройства {#trust}
 
 Все эндпоинты `/api/trust/*`, кроме `confirm`, доступны только локальному
 админу. Подробная модель прав и сопряжения — в
@@ -956,7 +956,7 @@ OpenTherm. Полное описание схемы и ограничений �
 Строки `in`, `out`, `adc`, `oc` не являются валидными правами; используйте
 `inpN`, `outN`, `aiN`/`adcN`, `ocN`.
 
-### POST /api/trust/peer/state {/* #peer-state */}
+### POST /api/trust/peer/state {#peer-state}
 
 ```json
 {"id": "umni-b", "capability": "ntc1"}
@@ -965,7 +965,7 @@ OpenTherm. Полное описание схемы и ограничений �
 Инициатор должен иметь право `ntc1` на целевом устройстве. Ответ пробрасывается
 от `/api/state` целевого устройства.
 
-### POST /api/trust/peer/switch {/* #peer-switch */}
+### POST /api/trust/peer/switch {#peer-switch}
 
 ```json
 {"id": "umni-b", "mode": "outputs", "index": 1, "level": true}
@@ -974,7 +974,7 @@ OpenTherm. Полное описание схемы и ограничений �
 Для `mode: "outputs"` нужно право `outN`; для `mode: "opencollectors"` — `ocN`.
 Индекс передаётся в `/api/switch` без изменений.
 
-### POST /api/trust/peer/opentherm {/* #peer-opentherm */}
+### POST /api/trust/peer/opentherm {#peer-opentherm}
 
 ```json
 {"id": "umni-b", "ch_en": true, "ch_sp": 60, "dhw_en": false, "dhw_sp": 45}
@@ -984,7 +984,7 @@ OpenTherm. Полное описание схемы и ограничений �
 `POST /api/settings` с `setting: "opentherm"`. Можно передать и
 `{"id":"umni-b","values":{...}}`.
 
-### POST /api/trust/peer/rf/scan {/* #peer-rf-scan */}
+### POST /api/trust/peer/rf/scan {#peer-rf-scan}
 
 ```json
 {"id": "umni-b", "mode": true}
@@ -994,9 +994,9 @@ OpenTherm. Полное описание схемы и ограничений �
 
 ---
 
-## OTA {/* #ota */}
+## OTA {#ota}
 
-### POST /api/ota/update {/* #ota-update */}
+### POST /api/ota/update {#ota-update}
 
 Принимает **сырой бинарный образ** прошивки, не JSON.
 
@@ -1043,7 +1043,7 @@ idf.py -p COM29 erase-otadata
 
 ---
 
-## Что ещё учесть {/* #notes */}
+## Что ещё учесть {#notes}
 
 - Все JSON-эндпоинты требуют `Content-Type: application/json`.
 - Тело больше 2048 байт отклоняется до разбора JSON.

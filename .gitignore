@@ -1,12 +1,10 @@
 # Dependencies
 /node_modules
 
-# Production
-/build
-
-# Generated files
-.docusaurus
-.cache-loader
+# Build output and cache
+/.vitepress/dist
+/.vitepress/cache
+/.vitepress/.temp
 
 # Local media sources that must not be published
 # (kept in repo, but never copied to the site)

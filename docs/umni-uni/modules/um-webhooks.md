@@ -2,7 +2,6 @@
 title: um_webhooks
 sidebar_label: Вебхуки
 sidebar_position: 13
-slug: /umni-uni/modules/um-webhooks
 description: "Модуль um_webhooks: HTTP и HTTPS POST/GET, URL из NVS, таймауты и проверка сертификатов."
 ---
 
@@ -12,7 +11,7 @@ JSON-строка или объект `cJSON`, HTTP и HTTPS. URL и призн�
 
 Исходники: [`components/um_webhooks`](https://github.com/umni-su/umni-uni/tree/main/components/um_webhooks).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_WEBHOOKS=y
@@ -28,7 +27,7 @@ CONFIG_UM_FEATURE_WEBHOOKS=y
 Изменить их можно через `POST /api/settings` (секция `webhooks`) или напрямую
 через `um_nvs_set_webhooks_enabled()` / `um_nvs_set_webhooks_url()`.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_webhooks.h`.
 
@@ -58,7 +57,7 @@ if (um_webhooks_is_enabled()) {
 `um_webhooks_post_json()` не освобождает объект — это делает вызывающий.
 `timeout_ms = 0` означает значение по умолчанию.
 
-## HTTPS и сертификаты {/* #https */}
+## HTTPS и сертификаты {#https}
 
 Для `https://`-URL в `esp_http_client` подставляется
 `.crt_bundle_attach = esp_crt_bundle_attach`. В проекте выбран публичный набор
@@ -78,7 +77,7 @@ Sectigo/Comodo, GlobalSign, Google Trust и другие публичные CA.
 подмену сертификата не разрешает: цепочка всё равно должна сходиться к CA из
 бандла.
 
-## Поведение в прошивке {/* #runtime */}
+## Поведение в прошивке {#runtime}
 
 - При выключенных вебхуках POST/GET сразу возвращают `ESP_OK` без сети.
 - Пустой URL — ошибка `ESP_ERR_INVALID_STATE` с записью в лог.
@@ -86,7 +85,7 @@ Sectigo/Comodo, GlobalSign, Google Trust и другие публичные CA.
   датчиков для событий с `use_webhooks`: событие отправляется с таймаутом 2 с.
 - HTTP-клиент блокирующий: вызов занимает задачу до ответа или таймаута.
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Нет очереди и повторов.** Неудачная отправка не ставится в очередь.
 - **Нет подписи.** В отличие от syslog и `um_trust`, тело вебхука не

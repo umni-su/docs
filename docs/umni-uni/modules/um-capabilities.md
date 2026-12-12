@@ -2,7 +2,6 @@
 title: um_capabilities
 sidebar_label: Возможности
 sidebar_position: 4
-slug: /umni-uni/modules/um-capabilities
 description: "Модуль um_capabilities: реестр включённых возможностей устройства, имена, маски и JSON для UI."
 ---
 
@@ -13,14 +12,14 @@ API, `um_trust` и `um_automations`.
 
 Исходники: [`components/um_capabilities`](https://github.com/umni-su/umni-uni/tree/main/components/um_capabilities).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 Отдельного `UM_FEATURE_*` нет. Содержимое реестра определяется другими
 опциями: `CONFIG_UM_FEATURE_WIFI`, `CONFIG_UM_FEATURE_NTC1`,
 `CONFIG_UM_FEATURE_OUT1` и т. д. Если функция выключена, её имя не попадает ни в
 маску, ни в JSON.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_capabilities.h"
@@ -37,7 +36,7 @@ void app_main(void)
 освобождается и строится заново. Делайте это после изменения конфигурации,
 если она меняется без перезагрузки.
 
-## Имена возможностей {/* #names */}
+## Имена возможностей {#names}
 
 | Группа | Имена |
 | --- | --- |
@@ -54,7 +53,7 @@ void app_main(void)
 внутреннем коде, второе — в правах `um_trust` и REST API. Оба имени попадают в
 список, поэтому `um_capabilities_get_count()` считает их раздельно.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_capabilities.h`.
 
@@ -81,7 +80,7 @@ if (um_capabilities_has_by_name("ntc1")) {
 }
 ```
 
-## Маски {/* #masks */}
+## Маски {#masks}
 
 Публичного макроса `CAP_MASK()` в заголовке нет — он определён только внутри
 `um_capabilities.c`. Для групповых проверок используйте сдвиг:
@@ -98,7 +97,7 @@ if (um_capabilities_has_any(sensors)) {
 Диапазон `uint64_t` ограничивает реестр 64 возможностями; текущее перечисление
 `UM_CAP_COUNT` заметно меньше.
 
-## JSON {/* #json */}
+## JSON {#json}
 
 ```c
 char *array = um_capabilities_get_json_array();
@@ -111,9 +110,9 @@ free(object);
 ```
 
 Список возможностей отдаётся в `GET /api/systeminfo`; формат ответа описан в
-[REST API](/docs/umni-uni/rest-api#systeminfo).
+[REST API](/docs/umni-uni/rest-api/#systeminfo).
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Реестр статичен во время работы.** Он отражает `CONFIG_UM_FEATURE_*` на
   момент сборки, а не фактическое состояние железа. Если датчик не отвечает,
