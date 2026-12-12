@@ -236,4 +236,7 @@ Do not run builds or modify files in the source repos without a separate request
   `npm.cmd run build`.
 - CI runs `npm ci`, `npm run typecheck`, `npm run build` on Ubuntu. Pushes to
   `main` are deployed to GitHub Pages by `.github/workflows/deploy-pages.yml`.
+- GitHub Pages source must stay **GitHub Actions**. The legacy "Deploy from a
+  branch" mode runs a Jekyll build that finishes after ours and overwrites the
+  site with a blank page. See `docs/contributing/deploy-pages.md`.
 - Do not add a blog, Algolia, or analytics unless asked.
