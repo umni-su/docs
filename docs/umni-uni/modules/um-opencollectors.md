@@ -2,7 +2,6 @@
 title: um_opencollectors
 sidebar_label: Открытые коллекторы
 sidebar_position: 18
-slug: /umni-uni/modules/um-opencollectors
 description: "Модуль um_opencollectors: выходы OC1/OC2 на GPIO, NVS, защита от частых переключений."
 ---
 
@@ -12,7 +11,7 @@ description: "Модуль um_opencollectors: выходы OC1/OC2 на GPIO, NV
 
 Исходники: [`components/um_opencollectors`](https://github.com/umni-su/umni-uni/tree/main/components/um_opencollectors).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_OPENCOLLECTORS=y
@@ -25,7 +24,7 @@ CONFIG_UM_CFG_OC2_GPIO=12
 В `umni-c1-mini` оба канала выключены, в `umni-c1-v2` доступен только OC1
 (GPIO 31).
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_opencollectors.h"
@@ -41,7 +40,7 @@ void app_main(void)
 `um_opencollectors_init()` загружает `/spiffs/opencollectors.json`, читает
 состояния из NVS (`ocols`) и применяет их к GPIO.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_opencollectors.h`.
 
@@ -64,12 +63,12 @@ if (um_opencollectors_get(UM_OC_CHANNEL_1, &state) == ESP_OK) {
 }
 ```
 
-## События {/* #events */}
+## События {#events}
 
 При изменении публикуется `UMNI_EVENT_SENSOR_CHANGED` с capability `oc1`/`oc2`.
 Это позволяет автоматизациям и peer-событиям видеть состояние OC без опроса.
 
-## Конфигурация {/* #config */}
+## Конфигурация {#config}
 
 Файл `/spiffs/opencollectors.json`:
 
@@ -96,14 +95,14 @@ um_oc_config_save();
 `channel` в конфиге — 0 или 1 (не 1/2). `um_oc_config_update_channel()` с
 `label = NULL` меняет только активность.
 
-## REST {/* #rest */}
+## REST {#rest}
 
 Переключение — `POST /api/switch` с `{"mode":"opencollectors","index":1,
 "level":true}`. Состояние отдаёт `POST /api/state` (`oc1`/`oc2`), конфигурацию —
 `GET /api/conf?section=opencollectors`. См.
-[REST API](/docs/umni-uni/rest-api#switch).
+[REST API](/docs/umni-uni/rest-api/#switch).
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Guard по времени.** Переключение чаще `CONFIG_UM_CFG_SWITCH_MIN_GAP_MS`
   отклоняется с `ESP_ERR_INVALID_STATE`.

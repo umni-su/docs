@@ -2,7 +2,6 @@
 title: um_storage
 sidebar_label: SPIFFS
 sidebar_position: 6
-slug: /umni-uni/modules/um-storage
 description: "Модуль um_storage: монтирование SPIFFS, JSON-конфиги, .bak-протокол записи и восстановление после сбоев."
 ---
 
@@ -15,7 +14,7 @@ description: "Модуль um_storage: монтирование SPIFFS, JSON-к�
 
 Исходники: [`components/um_storage`](https://github.com/umni-su/umni-uni/tree/main/components/um_storage).
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_storage.h"
@@ -56,7 +55,7 @@ void app_main(void)
 Вызывайте `um_storage_init()` до `um_consts_init()`, `um_trust_init()`,
 `um_automations_init()` и `um_cron_init()`.
 
-## Протокол записи {/* #write */}
+## Протокол записи {#write}
 
 `um_storage_write_file()` и `um_storage_write_json()` пишут через три шага:
 
@@ -82,7 +81,7 @@ path.tmp  -> fsync -> path.new -> path.bak (старая версия) -> path
 возвращает первый **валидный JSON**. Это даёт прозрачный fallback всем
 компонентам без изменения их кода.
 
-:::warning[SPIFFS не даёт атомарности уровня ФС]
+::: warning SPIFFS не даёт атомарности уровня ФС
 
 Протокол ограничивает потерю одной последней записью на файл. Если раздел
 целиком перестал монтироваться, нужен внешний бэкап (`um_backup`) или
@@ -90,7 +89,7 @@ path.tmp  -> fsync -> path.new -> path.bak (старая версия) -> path
 
 :::
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_storage.h`.
 
@@ -118,7 +117,7 @@ path.tmp  -> fsync -> path.new -> path.bak (старая версия) -> path
 `CONFIG_UM_CFG_FS_SHUTDOWN_TIMEOUT_MS` (по умолчанию 1500 мс): если мьютекс
 занят, unmount пропускается, а целостность обеспечивает boot check.
 
-## JSON-конфиги {/* #json */}
+## JSON-конфиги {#json}
 
 ```c
 char *json = um_storage_read_json_string("/spiffs/consts.json");
@@ -136,7 +135,7 @@ um_storage_write_json("/spiffs/my.json", "{\"enabled\":true}");
 Результат нужно освобождать через `free()`. Если основной файл повреждён,
 функция вернёт содержимое `.bak` (и напишет warning в UART).
 
-## Соглашения по файлам {/* #conventions */}
+## Соглашения по файлам {#conventions}
 
 - Один модуль — один файл в `/spiffs`, имя в нижнем регистре.
 - Конфиг читается при инициализации модуля и перезаписывается при изменении.
@@ -145,7 +144,7 @@ um_storage_write_json("/spiffs/my.json", "{\"enabled\":true}");
 - Не храните в SPIFFS часто меняющиеся данные без нужды: ресурс flash ограничен,
   а запись блокирует вызывающую задачу.
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Нет каталогов.** Пути плоские: `/spiffs/<file>`.
 - **Нет атомарного rename.** SPIFFS не поддерживает переименование поверх

@@ -1,15 +1,14 @@
 ---
 title: Экосистема «Умный Сервер»
-sidebar_label: Обзор
+sidebar_label: Экосистема «Умный Сервер»
 sidebar_position: 1
-slug: /ecosystem
 description: "Серверная часть UMNI: контроллеры, автоматизации, уведомления и веб-интерфейс."
 ---
 
 «Умный Сервер» — серверная часть UMNI. Он объединяет контроллеры, датчики и
 сценарии автоматизации в одну систему.
 
-## Из чего состоит {/* #components */}
+## Из чего состоит {#components}
 
 | Часть | Стек | Репозиторий |
 | --- | --- | --- |
@@ -17,10 +16,10 @@ description: "Серверная часть UMNI: контроллеры, авт
 | Frontend | Vue 3, Vuetify, Vuex, Vite | [umni-ecosystem-frontend](https://github.com/umni-su/umni-ecosystem-frontend) |
 
 Backend — самостоятельный сервис. Frontend — отдельный репозиторий, не подмодуль
-backend. Не путайте его с [UMNI UNI TOOL](/docs/umni-uni-tool): это разные
+backend. Не путайте его с [UMNI UNI TOOL](/docs/umni-uni-tool/): это разные
 приложения.
 
-## Что делает сервер {/* #features */}
+## Что делает сервер {#features}
 
 - Подключает контроллеры UMNI и получает их состояние.
 - Хранит настройки, события и историю.
@@ -33,7 +32,7 @@ backend. Не путайте его с [UMNI UNI TOOL](/docs/umni-uni-tool): э�
 и отдельные сервисы. Проверяйте статус в README backend и frontend, а не в
 старых статьях.
 
-## Как устроен backend {/* #backend */}
+## Как устроен backend {#backend}
 
 - Точка входа — `main.py`.
 - API отдаётся под `/api`; настройки — в `env_config/.env`
@@ -46,7 +45,7 @@ backend. Не путайте его с [UMNI UNI TOOL](/docs/umni-uni-tool): э�
 Эти детали важны при развёртывании и отладке. Подробности — в
 [AGENTS.md backend](https://github.com/umni-su/umni-ecosystem-backend/blob/main/AGENTS.md).
 
-## Развёртывание {/* #deploy */}
+## Развёртывание {#deploy}
 
 Готовые Docker-образы и инструкции по запуску публикуются в репозиториях
 backend и frontend. Для production нужны:
@@ -56,14 +55,14 @@ backend и frontend. Для production нужны:
 - доступ контроллеров до сервера по HTTP;
 - reverse proxy, если сервер опубликован в интернет.
 
-:::warning[Не используйте root-доступ без необходимости]
+::: warning Не используйте root-доступ без необходимости
 
 Сервер хранит токены и настройки устройств. Ограничьте доступ к API, используйте
 HTTPS на внешнем контуре и не публикуйте PostgreSQL наружу.
 
 :::
 
-## Документация по API {/* #api */}
+## Документация по API {#api}
 
 REST API контроллера (не сервера) описан в разделе прошивки. Авторизация —
 Bearer-токен или доверенное управление `um_trust`. Для серверного API смотрите

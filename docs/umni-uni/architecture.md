@@ -8,29 +8,29 @@ description: "Компоненты UMNI Uni, шина событий, хране
 Материал для тех, кто меняет прошивку. Пользовательские инструкции — в соседних
 разделах.
 
-## Компоненты {/* #components */}
+## Компоненты {#components}
 
 Каждый модуль — отдельный компонент `components/um_*` со своим `CMakeLists.txt`,
 `idf_component.yml`, `include/` и README.
 
 | Компонент | Роль |
 | --- | --- |
-| [`um_events`](/docs/umni-uni/modules/um-events) | Шина событий ESP-IDF (`UMNI_EVENT_*`) |
-| [`um_capabilities`](/docs/umni-uni/modules/um-capabilities) | Реестр включённых возможностей устройства |
-| [`um_nvs`](/docs/umni-uni/modules/um-nvs), [`um_storage`](/docs/umni-uni/modules/um-storage), [`um_store`](/docs/umni-uni/modules/um-store) | NVS, SPIFFS (`/spiffs`), JSON-хранилище |
-| [`um_log`](/docs/umni-uni/modules/um-log) | Журнал: RAM-кольцо, опциональный syslog, REST `/api/log` |
-| `um_network`, [`um_wifi`](/docs/umni-uni/modules/um-wifi), [`um_ethernet`](/docs/umni-uni/modules/um-ethernet) | Сеть: Wi-Fi и W5500 по SPI |
-| [`um_sockets`](/docs/umni-uni/modules/um-sockets), [`um_webserver`](/docs/umni-uni/modules/um-webserver) | TCP-сокеты, syslog, REST API и OTA |
-| [`um_webhooks`](/docs/umni-uni/modules/um-webhooks), [`um_trust`](/docs/umni-uni/modules/um-trust) | Вебхуки и доверенное управление по HMAC |
-| [`um_dio`](/docs/umni-uni/modules/um-dio), [`um_opencollectors`](/docs/umni-uni/modules/um-opencollectors), [`um_buzzer`](/docs/umni-uni/modules/um-buzzer), [`um_alarm`](/docs/umni-uni/modules/um-alarm) | Входы/выходы PCF8574, OC, зуммер, тревога |
-| `um_adc_common`, [`um_adc`](/docs/umni-uni/modules/um-adc), [`um_ntc`](/docs/umni-uni/modules/um-ntc) | Аналоговые входы и NTC |
-| [`um_onewire`](/docs/umni-uni/modules/um-onewire), [`um_opentherm`](/docs/umni-uni/modules/um-opentherm), [`um_rf433`](/docs/umni-uni/modules/um-rf433) | 1-Wire, OpenTherm, RF433 |
-| [`um_automations`](/docs/umni-uni/modules/um-automations) | Автоматизации |
-| [`um_consts`](/docs/umni-uni/modules/um-consts) | Именованные константы для правил и cron |
-| [`um_cron`](/docs/umni-uni/modules/um-cron), `um_helpers` | Расписание после NTP, SNTP, mDNS, время |
-| [`um_peer_events`](/docs/umni-uni/modules/um-peer-events) | Подписанные UDP-события датчиков между peer-ами |
+| [`um_events`](/docs/umni-uni/modules/um-events/) | Шина событий ESP-IDF (`UMNI_EVENT_*`) |
+| [`um_capabilities`](/docs/umni-uni/modules/um-capabilities/) | Реестр включённых возможностей устройства |
+| [`um_nvs`](/docs/umni-uni/modules/um-nvs/), [`um_storage`](/docs/umni-uni/modules/um-storage/), [`um_store`](/docs/umni-uni/modules/um-store/) | NVS, SPIFFS (`/spiffs`), JSON-хранилище |
+| [`um_log`](/docs/umni-uni/modules/um-log/) | Журнал: RAM-кольцо, опциональный syslog, REST `/api/log` |
+| `um_network`, [`um_wifi`](/docs/umni-uni/modules/um-wifi/), [`um_ethernet`](/docs/umni-uni/modules/um-ethernet/) | Сеть: Wi-Fi и W5500 по SPI |
+| [`um_sockets`](/docs/umni-uni/modules/um-sockets/), [`um_webserver`](/docs/umni-uni/modules/um-webserver/) | TCP-сокеты, syslog, REST API и OTA |
+| [`um_webhooks`](/docs/umni-uni/modules/um-webhooks/), [`um_trust`](/docs/umni-uni/modules/um-trust/) | Вебхуки и доверенное управление по HMAC |
+| [`um_dio`](/docs/umni-uni/modules/um-dio/), [`um_opencollectors`](/docs/umni-uni/modules/um-opencollectors/), [`um_buzzer`](/docs/umni-uni/modules/um-buzzer/), [`um_alarm`](/docs/umni-uni/modules/um-alarm/) | Входы/выходы PCF8574, OC, зуммер, тревога |
+| `um_adc_common`, [`um_adc`](/docs/umni-uni/modules/um-adc/), [`um_ntc`](/docs/umni-uni/modules/um-ntc/) | Аналоговые входы и NTC |
+| [`um_onewire`](/docs/umni-uni/modules/um-onewire/), [`um_opentherm`](/docs/umni-uni/modules/um-opentherm/), [`um_rf433`](/docs/umni-uni/modules/um-rf433/) | 1-Wire, OpenTherm, RF433 |
+| [`um_automations`](/docs/umni-uni/modules/um-automations/) | Автоматизации |
+| [`um_consts`](/docs/umni-uni/modules/um-consts/) | Именованные константы для правил и cron |
+| [`um_cron`](/docs/umni-uni/modules/um-cron/), `um_helpers` | Расписание после NTP, SNTP, mDNS, время |
+| [`um_peer_events`](/docs/umni-uni/modules/um-peer-events/) | Подписанные UDP-события датчиков между peer-ами |
 
-## Порядок инициализации {/* #init-order */}
+## Порядок инициализации {#init-order}
 
 `app_main()` в `main/main.c`:
 
@@ -50,24 +50,11 @@ description: "Компоненты UMNI Uni, шина событий, хране
 Порядок важен: сеть и веб-сервер должны иметь доступ к NVS/SPIFFS, а периферия —
 к шине событий.
 
-## Схема взаимодействия {/* #diagram */}
+## Схема взаимодействия {#diagram}
 
-```mermaid
-flowchart LR
-  WEB[um_webserver] --> EVT[um_events]
-  NET[um_network] --> EVT
-  DIO[um_dio] --> EVT
-  ADC[um_adc / um_ntc] --> EVT
-  OT[um_opentherm] --> EVT
-  EVT --> AUTO[um_automations]
-  EVT --> LOG[um_log]
-  EVT --> HOOK[um_webhooks]
-  NVS[(um_nvs)] --> WEB
-  FS[(SPIFFS / um_storage)] --> WEB
-  TRUST[um_trust] --> WEB
-```
+![Схема взаимодействия компонентов UMNI Uni](/img/umni-uni/architecture/diagram-events.svg)
 
-## Взаимодействие {/* #interaction */}
+## Взаимодействие {#interaction}
 
 - Компоненты общаются через шину событий `um_events` (`UMNI_EVENT_BASE`).
 - Набор возможностей — `um_capabilities` (битовая маска и имена).
@@ -76,7 +63,7 @@ flowchart LR
   (Bearer-токен / Admin-HMAC / peer-HMAC).
 - Сетевые события: `UMNI_EVENT_ETH_*`, `UMNI_EVENT_WIFI_*`.
 
-## Соглашения {/* #conventions */}
+## Соглашения {#conventions}
 
 - Новый компонент: `components/um_<name>/` с `CMakeLists.txt`, `idf_component.yml`,
   `include/um_<name>.h`, `um_<name>.c` и README на русском.
@@ -91,7 +78,7 @@ flowchart LR
   `um_trust_enforce`.
 - Не логируйте токены, пароли и HMAC-ключи.
 
-:::warning[Все компоненты собираются всегда]
+::: warning Все компоненты собираются всегда
 
 Фильтрация компонентов по `UM_FEATURE_*` в `CMakeLists.txt` не работает:
 `COMPONENTS_BASE_DIR` не задан, а признаки фич ещё не загружены. Отключение

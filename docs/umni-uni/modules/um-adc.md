@@ -2,7 +2,6 @@
 title: um_adc
 sidebar_label: Аналоговые входы
 sidebar_position: 21
-slug: /umni-uni/modules/um-adc
 description: "Модуль um_adc: два аналоговых входа ADC1, сырые значения, конфигурация и REST."
 ---
 
@@ -12,7 +11,7 @@ description: "Модуль um_adc: два аналоговых входа ADC1, 
 
 Исходники: [`components/um_adc`](https://github.com/umni-su/umni-uni/tree/main/components/um_adc).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_AI=y
@@ -25,7 +24,7 @@ CONFIG_UM_CFG_AI2_ADC_CHANNEL=7
 Допустимые каналы ADC1: `0`, `3`, `6`, `7`. В `umni-c1` используются 6 и 7; в
 `umni-c1-mini` и `umni-c1-v2` аналоговые входы выключены.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_adc.h"
@@ -45,7 +44,7 @@ void app_main(void)
 `um_adc_common`. Если передать `NULL` или неинициализированный handle,
 вернётся `ESP_ERR_INVALID_STATE`.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_adc.h`.
 
@@ -72,7 +71,7 @@ if (ok & 0x01) { /* AI1 ok */ }
 if (ok & 0x02) { /* AI2 ok */ }
 ```
 
-## Конфигурация {/* #config */}
+## Конфигурация {#config}
 
 Файл `/spiffs/adc.json` хранит подпись, активность и коэффициенты:
 
@@ -90,16 +89,16 @@ um_adc_config_apply();
 `scale_factor` и `offset` сохраняются в конфиге, но `um_adc_read_raw()` их не
 применяет: наружу отдаётся сырое значение ADC.
 
-## REST {/* #rest */}
+## REST {#rest}
 
 - `POST /api/state` с `{"capability":"ai1"}` (или `adc1`) возвращает
   `data.state.value` — сырое число.
 - `GET /api/conf?section=ai` / `adc1` — конфигурация канала.
 - `POST /api/configuration` — изменение подписи, активности и коэффициентов.
 
-См. [REST API](/docs/umni-uni/rest-api#state).
+См. [REST API](/docs/umni-uni/rest-api/#state).
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Только сырые значения.** Пересчёт в вольты и калибровка — на стороне
   потребителя (UI, автоматизация).

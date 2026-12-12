@@ -2,7 +2,6 @@
 title: um_automations
 sidebar_label: Автоматизации
 sidebar_position: 25
-slug: /umni-uni/modules/um-automations
 description: "Модуль um_automations: правила if/then/else, датчики, константы, peer-устройства и REST."
 ---
 
@@ -13,7 +12,7 @@ description: "Модуль um_automations: правила if/then/else, датч
 
 Исходники: [`components/um_automations`](https://github.com/umni-su/umni-uni/tree/main/components/um_automations).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_AUTOMATIONS=y
@@ -30,7 +29,7 @@ ESP_ERROR_CHECK(um_automations_init());
 um_automations_apply_initial();
 ```
 
-## Формат правила {/* #rule */}
+## Формат правила {#rule}
 
 ```json
 {
@@ -63,7 +62,7 @@ um_automations_apply_initial();
 `type` в `if` — `"any"` (ИЛИ) или `"all"` (И). `rules` содержит от 1 до 4
 условий.
 
-## Условия {/* #conditions */}
+## Условия {#conditions}
 
 | Поле | Обязательно | Описание |
 | --- | --- | --- |
@@ -89,7 +88,7 @@ um_automations_apply_initial();
 Условие может опираться только на константу, без датчика. `const` несовместим
 с `capability` и `peer`.
 
-## Действия {/* #actions */}
+## Действия {#actions}
 
 | Поле | Обязательно | Описание |
 | --- | --- | --- |
@@ -114,7 +113,7 @@ um_automations_apply_initial();
 | `oc1..2` | `POST /api/switch` (`mode=opencollectors`) |
 | `opentherm` + `ch`/`dhw` | `POST /api/settings`, секция `opentherm` |
 
-## Константы {/* #consts */}
+## Константы {#consts}
 
 В `value` можно указать имя локальной константы — порог берётся из
 `/spiffs/consts.json` в момент вычисления:
@@ -133,7 +132,7 @@ um_automations_apply_initial();
 пересчитывает правило. Неизвестное имя при создании правила отклоняется (`400`).
 Если константа удалена, условие считается невалидным (`false`).
 
-## Поведение {/* #behavior */}
+## Поведение {#behavior}
 
 - После старта, пересохранения или активации первое достоверное событие сразу
   применяет текущий результат (`then` или `else`), даже если он не изменился.
@@ -154,7 +153,7 @@ um_automations_apply_initial();
 - Неактивные правила не обновляют состояния, не участвуют в пересчёте и не
   передаются в peer/watchdog.
 
-## REST {/* #rest */}
+## REST {#rest}
 
 | Метод | URI | Описание |
 | --- | --- | --- |
@@ -171,9 +170,9 @@ curl -X POST http://<IP>/api/automations/2/active \
   -d '{"active":false}'
 ```
 
-Формат ответов — в [REST API](/docs/umni-uni/rest-api#automations).
+Формат ответов — в [REST API](/docs/umni-uni/rest-api/#automations).
 
-## Централизованное управление {/* #central */}
+## Централизованное управление {#central}
 
 Если устройство добавлено в «Умный Сервер», локальные автоматизации
 отключаются флагом NVS `autdis`:
@@ -193,7 +192,7 @@ curl -X PUT http://<IP>/api/settings \
 Текущее состояние — `automations_enabled` в `GET /api/systeminfo`. Peer не
 может менять этот флаг.
 
-## Ограничения и память {/* #limits */}
+## Ограничения и память {#limits}
 
 | Константа | Значение |
 | --- | --- |

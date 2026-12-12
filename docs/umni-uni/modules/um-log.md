@@ -2,7 +2,6 @@
 title: um_log
 sidebar_label: Журнал событий
 sidebar_position: 9
-slug: /umni-uni/modules/um-log
 description: "Модуль um_log: RAM-кольцо ESP_LOG, REST /api/log и опциональное зеркало в syslog без записи на SPIFFS."
 ---
 
@@ -13,7 +12,7 @@ description: "Модуль um_log: RAM-кольцо ESP_LOG, REST /api/log и о
 
 Исходники: [`components/um_log`](https://github.com/umni-su/umni-uni/tree/main/components/um_log).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_LOG=y
@@ -34,7 +33,7 @@ CONFIG_UM_FEATURE_LOG=y
 
 Файловых опций (`FILE_LIMIT`, `FLUSH_MS`, `TASK_STACK`) больше нет.
 
-## Как работает {/* #how */}
+## Как работает {#how}
 
 1. `um_log_init()` подменяет `vprintf` и вызывает оригинал дальше.
 2. Строка `ESP_LOGx` проходит фильтры (уровень, ignore-теги, per-tag уровни)
@@ -54,7 +53,7 @@ E (1240) wifi: STA disconnected
 
 Время в скобках — миллисекунды с момента загрузки (uptime), а не Unix-время.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 um_storage_init("/spiffs", NULL, 8, false); /* для конфигов, не для журнала */
@@ -65,7 +64,7 @@ ESP_LOGI("boot", "Firmware %s, reset=%d",
 
 При выключенной `UM_FEATURE_LOG` функция ничего не делает и возвращает `ESP_OK`.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_log.h`.
 
@@ -80,7 +79,7 @@ ESP_LOGI("boot", "Firmware %s, reset=%d",
 `limit = 0` или значение больше числа слотов означает «все записи». Уровень
 задаётся константами `ESP_LOG_ERROR`, `ESP_LOG_WARN`, `ESP_LOG_INFO`.
 
-## REST {/* #rest */}
+## REST {#rest}
 
 ```http
 GET /api/log?lines=50&level=I
@@ -109,9 +108,9 @@ DELETE /api/log
 
 `level` — `E`, `W` или `I`. `write_errors` и `flushes` оставлены для
 совместимости и всегда 0. Эндпоинты защищены обычной авторизацией веб-сервера;
-подробности — в [REST API](/docs/umni-uni/rest-api#log).
+подробности — в [REST API](/docs/umni-uni/rest-api/#log).
 
-## Надёжность {/* #reliability */}
+## Надёжность {#reliability}
 
 - Producer не делает файловый ввод-вывод, `malloc` и не вызывает `ESP_LOGx`:
   только `vsnprintf` в стековый буфер и короткая критическая секция.
@@ -122,7 +121,7 @@ DELETE /api/log
 - Одинаковые подряд идущие строки в окне `DEDUP_MS` сворачиваются в
   `! (repeated N times)`.
 
-## Что не попадает в журнал {/* #not-logged */}
+## Что не попадает в журнал {#not-logged}
 
 - теги из `CONFIG_UM_CFG_LOG_IGNORE_TAGS` — в первую очередь спам веб-сервера и
   мониторинга стеков;
@@ -132,7 +131,7 @@ DELETE /api/log
   `esp_rom_printf` мимо перехватчика. Для диагностики используйте
   `esp_reset_reason()` и coredump.
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **История теряется при перезагрузке.** На устройстве видны только строки с
   момента старта. Для post-mortem включите syslog-зеркало и держите приёмник.

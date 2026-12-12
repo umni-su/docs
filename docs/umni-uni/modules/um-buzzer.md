@@ -2,7 +2,6 @@
 title: um_buzzer
 sidebar_label: Зуммер
 sidebar_position: 19
-slug: /umni-uni/modules/um-buzzer
 description: "Модуль um_buzzer: простой GPIO-зуммер, одиночные бипы и шаблоны, REST /api/beep."
 ---
 
@@ -12,7 +11,7 @@ description: "Модуль um_buzzer: простой GPIO-зуммер, один
 
 Исходники: [`components/um_buzzer`](https://github.com/umni-su/umni-uni/tree/main/components/um_buzzer).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_BUZZER=y
@@ -27,7 +26,7 @@ CONFIG_UM_CFG_BUZZER_GPIO=15
 
 Выход активен высоким уровнем: `UM_BUZZER_ON` выставляет GPIO в 1.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_buzzer.h"
@@ -42,7 +41,7 @@ void app_main(void)
 `um_buzzer_init()` настраивает GPIO и оставляет зуммер выключенным. Повторный
 вызов возвращает `ESP_OK` с warning в лог.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_buzzer.h`.
 
@@ -65,7 +64,7 @@ um_buzzer_beep_in_task(3, 100, 50); // не блокирует вызывающ�
 `um_buzzer_beep_in_task()` запускает отдельную задачу; пока шаблон играет,
 повторный вызов вернёт `ESP_ERR_INVALID_STATE`.
 
-## REST {/* #rest */}
+## REST {#rest}
 
 ```http
 POST /api/beep
@@ -79,9 +78,9 @@ POST /api/beep
 | `off_ms` | 0…1000 | станет `100` |
 
 Требует capability `buzzer`; peer-доступ — по праву `buzzer`. См.
-[REST API](/docs/umni-uni/rest-api#beep).
+[REST API](/docs/umni-uni/rest-api/#beep).
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Нет мелодий и частоты.** Компонент управляет только уровнем GPIO; тон
   задаёт сама схема зуммера.

@@ -2,7 +2,6 @@
 title: um_rf433
 sidebar_label: RF433
 sidebar_position: 24
-slug: /umni-uni/modules/um-rf433
 description: "Модуль um_rf433: приёмник 433 МГц, датчики, поиск, конфигурация и события."
 ---
 
@@ -12,7 +11,7 @@ description: "Модуль um_rf433: приёмник 433 МГц, датчики
 
 Исходники: [`components/um_rf433`](https://github.com/umni-su/umni-uni/tree/main/components/um_rf433).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_RF433=y
@@ -21,7 +20,7 @@ CONFIG_UM_CFG_RF433_DATA_GPIO=27
 
 Максимум датчиков — `UM_RF433_MAX_SENSORS = 32`, одновременно в поиске — 5.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_rf433.h"
@@ -39,7 +38,7 @@ void app_main(void)
 um_rf433_config_load();
 ```
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_rf433.h`.
 
@@ -53,7 +52,7 @@ um_rf433_config_load();
 
 Имя `um_rf433_activale_search()` — историческая опечатка в публичном API.
 
-## Конфигурация {/* #config */}
+## Конфигурация {#config}
 
 Заголовок `include/um_rf433_config.h`, файл `/spiffs/rf433.json`:
 
@@ -87,7 +86,7 @@ um_rf433_config_remove_device(0x123456);
 
 Все три функции сразу меняют runtime-массив и сохраняют файл.
 
-## Поиск новых датчиков {/* #search */}
+## Поиск новых датчиков {#search}
 
 ```c
 um_rf433_activale_search();
@@ -102,7 +101,7 @@ um_rf433_clear_search();
 `rf_scanned_devices[]`. После добавления датчик начинает обрабатываться как
 обычный.
 
-## События {/* #events */}
+## События {#events}
 
 | Событие | Когда |
 | --- | --- |
@@ -112,16 +111,16 @@ um_rf433_clear_search();
 Для срабатывания используется дебаунсинг: изменение состояния принимается,
 если с прошлого пакета прошло больше ~200 мс.
 
-## REST {/* #rest */}
+## REST {#rest}
 
 - `POST /api/rf/scan` с `{"mode":true|false}` — включить/выключить поиск.
 - `GET /api/conf?section=rf433` — список датчиков и их состояние.
 - `POST /api/configuration` — добавить, изменить или удалить датчик.
 
 Peer-доступ к сканированию — по праву `rf433`. См.
-[REST API](/docs/umni-uni/rest-api#rf-scan).
+[REST API](/docs/umni-uni/rest-api/#rf-scan).
 
-## Особенность приёмника {/* #receiver */}
+## Особенность приёмника {#receiver}
 
 В `managed_components/sazanof__rf433_receiver` локально исправлен ISR: вместо
 создания задачи на каждый фронт он кладёт метку времени в очередь
@@ -131,7 +130,7 @@ Peer-доступ к сканированию — по праву `rf433`. См.
 `managed_components/` не версионируется. После переустановки зависимостей
 правку нужно перенести в upstream или завендорить компонент.
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Только приём.** Передатчик и отправка команд не поддерживаются.
 - **Один GPIO.** Помехи и потеря пакетов возможны; состояние подтверждается

@@ -2,7 +2,6 @@
 title: um_peer_events
 sidebar_label: События peer-ов
 sidebar_position: 16
-slug: /umni-uni/modules/um-peer-events
 description: "Модуль um_peer_events: подписанные UDP-события датчиков между доверенными устройствами."
 ---
 
@@ -12,13 +11,13 @@ description: "Модуль um_peer_events: подписанные UDP-событ
 
 Исходники: [`components/um_peer_events`](https://github.com/umni-su/umni-uni/tree/main/components/um_peer_events).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 Отдельного `UM_FEATURE_*` нет. Компонент работает при наличии `um_trust`:
 используются общий секрет пары, права peer-а и nonce ring. Порт —
 `UM_PEER_EVENT_PORT = 5140`, отдельный от syslog.
 
-## Сеть {/* #network */}
+## Сеть {#network}
 
 - Протокол UDP, unicast на сохранённый `last_ip` доверенного устройства из
   `trust.json`.
@@ -32,7 +31,7 @@ description: "Модуль um_peer_events: подписанные UDP-событ
 только кладут элемент в очередь, поэтому стеки `sys_evt` и `Tmr Svc` не
 переполняются.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 Вызывать **после `um_network_init()`**: `socket()` требует готового TCP/IP стека.
 `um_automations_init()` вызывается раньше и уже подписан на
@@ -45,7 +44,7 @@ um_network_init();
 um_peer_events_init();
 ```
 
-## Фильтрация прав {/* #filtering */}
+## Фильтрация прав {#filtering}
 
 Отправитель обходит `um_trust_list()` и отправляет событие только тем peer-ам,
 у которых `um_trust_peer_has(peer_id, cap_name)` истинно. Если на `.179` для
@@ -56,7 +55,7 @@ um_peer_events_init();
 `um_peer_events_init()`). Дальше кэш обновляется из
 `UMNI_EVENT_SENSOR_CHANGED`.
 
-## Формат датаграммы {/* #datagram */}
+## Формат датаграммы {#datagram}
 
 ```json
 {
@@ -86,7 +85,7 @@ HMAC считается общим секретом пары из `/spiffs/trust
 После успешной проверки приёмник обновляет `last_ip` отправителя и публикует
 `UMNI_EVENT_PEER_SENSOR_CHANGED` с `um_event_peer_sensor_payload_t`.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_peer_events.h`.
 
@@ -96,7 +95,7 @@ HMAC считается общим секретом пары из `/spiffs/trust
 | `UM_PEER_EVENT_PORT` | UDP-порт 5140 |
 | `UM_PEER_EVENT_HEARTBEAT_MS` | Период heartbeat 60 000 мс |
 
-## События {/* #events */}
+## События {#events}
 
 | Событие | Откуда |
 | --- | --- |
@@ -106,7 +105,7 @@ HMAC считается общим секретом пары из `/spiffs/trust
 Payload содержит `peer_id`, `capability`, `subtype`, `value`, `is_bool` и
 `age_ms`.
 
-## Диагностика {/* #logs */}
+## Диагностика {#logs}
 
 ```text
 I (...) um_peer_events: Peer events initialized on UDP port 5140
@@ -116,7 +115,7 @@ W (...) um_peer_events: Rejected UDP event from 192.168.88.179 (umni-8aa578): ES
 `ESP_ERR_INVALID_RESPONSE` — не совпал HMAC; `ESP_ERR_INVALID_STATE` —
 просроченный `ts` или повтор nonce.
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **UDP без гарантий.** Потеря пакета компенсируется повтором и heartbeat, но
   доставка не гарантирована.

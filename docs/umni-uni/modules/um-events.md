@@ -2,7 +2,6 @@
 title: um_events
 sidebar_label: Шина событий
 sidebar_position: 3
-slug: /umni-uni/modules/um-events
 description: "Модуль um_events: шина событий UMNI_EVENT_*, публикация, подписка и полезная нагрузка."
 ---
 
@@ -12,13 +11,13 @@ description: "Модуль um_events: шина событий UMNI_EVENT_*, пу
 
 Исходники: [`components/um_events`](https://github.com/umni-su/umni-uni/tree/main/components/um_events).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 Отдельного `UM_FEATURE_*` нет: компонент собирается всегда и не требует
 Kconfig-параметров. `um_events_init()` нужно вызвать до любой публикации или
 подписки — обычно сразу после `um_capabilities_init()`.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_events.h"
@@ -35,7 +34,7 @@ void app_main(void)
 Повторный вызов безопасен: если цикл уже создан, `ESP_ERR_INVALID_STATE`
 превращается в `ESP_OK` с записью в лог.
 
-## События {/* #events */}
+## События {#events}
 
 | ID | Назначение |
 | --- | --- |
@@ -69,7 +68,7 @@ void on_sensor(void *arg, esp_event_base_t base, int32_t id, void *data)
 um_event_subscribe(UMNI_EVENT_SENSOR_CHANGED, on_sensor, NULL);
 ```
 
-## Полезная нагрузка {/* #payload */}
+## Полезная нагрузка {#payload}
 
 | Структура | Поля |
 | --- | --- |
@@ -81,7 +80,7 @@ um_event_subscribe(UMNI_EVENT_SENSOR_CHANGED, on_sensor, NULL);
 `category` — строковый указатель на статическую строку компонента-отправителя.
 Не освобождайте его и не сохраняйте дольше обработчика.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_events.h`.
 
@@ -95,7 +94,7 @@ um_event_subscribe(UMNI_EVENT_SENSOR_CHANGED, on_sensor, NULL);
 `um_event_publish()` отклоняет отрицательные ID, кроме `UMNI_EVENT_ANY`.
 Тип обработчика — `um_event_handler_t`, совместимый с `esp_event_handler_t`.
 
-## Особенности и ограничения {/* #limitations */}
+## Особенности и ограничения {#limitations}
 
 - **Данные копируются при публикации.** `esp_event_post()` копирует payload в
   очередь, поэтому буфер можно освобождать сразу после вызова. Но обработчик

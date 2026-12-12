@@ -2,7 +2,6 @@
 title: УМНЫЙ К1 (UMNI-C1)
 sidebar_label: Обзор
 sidebar_position: 1
-slug: /devices/umni-c1
 description: "Контроллер УМНЫЙ К1 (UMNI-C1): периферия, карта памяти, профиль прошивки и документация."
 ---
 
@@ -12,7 +11,7 @@ description: "Контроллер УМНЫЙ К1 (UMNI-C1): периферия,
 отоплением, тёплыми полами, насосными группами, вентиляцией и другой нагрузкой.
 Он также собирает данные с датчиков и отдаёт их в веб-интерфейс и на сервер.
 
-## Что на борту {/* #hardware */}
+## Что на борту {#hardware}
 
 - Wi-Fi и Ethernet.
 - Слот microSD — обязателен.
@@ -24,7 +23,7 @@ description: "Контроллер УМНЫЙ К1 (UMNI-C1): периферия,
 - Шесть релейных выходов: рекомендуемая нагрузка до 5 А, максимальная — до 10 А
   на канал.
 
-## Карта памяти {/* #sdcard */}
+## Карта памяти {#sdcard}
 
 Карта microSD обязательна: на ней хранятся веб-интерфейс, конфигурация и логи.
 Контроллер поставляется с картой; поддерживаются карты microSDXC, в том числе
@@ -39,9 +38,9 @@ description: "Контроллер УМНЫЙ К1 (UMNI-C1): периферия,
 Если карта не определяется, проверьте формат и контакты; не вынимайте карту во
 время работы без необходимости.
 
-## Прошивка {/* #firmware */}
+## Прошивка {#firmware}
 
-Устройство работает на [UMNI Uni](/docs/umni-uni). Для сборки используйте
+Устройство работает на [UMNI Uni](/docs/umni-uni/). Для сборки используйте
 профиль `umni-c1`:
 
 ```bash
@@ -49,17 +48,17 @@ idf.py -D UMNI_DEVICE=umni-c1 set-target esp32
 idf.py build
 ```
 
-## Разделы {/* #sections */}
+## Разделы {#sections}
 
-- [Назначение клеммных колодок](/docs/devices/umni-c1/terminals)
-- [Типовая схема подключения](/docs/devices/umni-c1/wiring)
-- [Первый запуск](/docs/devices/umni-c1/first-start)
-- [Описание интерфейса](/docs/devices/umni-c1/interface)
-- [Информационная панель](/docs/devices/umni-c1/dashboard)
-- [Панель климата и OpenTherm](/docs/devices/umni-c1/climate)
-- [Панель портов ввода-вывода](/docs/devices/umni-c1/io-panel)
+- [Назначение клеммных колодок](/docs/devices/umni-c1/terminals/)
+- [Типовая схема подключения](/docs/devices/umni-c1/wiring/)
+- [Первый запуск](/docs/devices/umni-c1/first-start/)
+- [Описание интерфейса](/docs/devices/umni-c1/interface/)
+- [Информационная панель](/docs/devices/umni-c1/dashboard/)
+- [Панель климата и OpenTherm](/docs/devices/umni-c1/climate/)
+- [Панель портов ввода-вывода](/docs/devices/umni-c1/io-panel/)
 
-:::warning[Перед подключением]
+::: warning Перед подключением
 
 Не подавайте напряжение на дискретные входы и не подключайте PoE в Ethernet.
 Ошибка в подключении может вывести контроллер из строя.

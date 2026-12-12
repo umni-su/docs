@@ -2,7 +2,6 @@
 title: um_alarm
 sidebar_label: Вход тревоги
 sidebar_position: 20
-slug: /umni-uni/modules/um-alarm
 description: "Модуль um_alarm: вход тревоги с прерыванием, антидребезгом, callback и счётчиком."
 ---
 
@@ -12,7 +11,7 @@ description: "Модуль um_alarm: вход тревоги с прерыван
 
 Исходники: [`components/um_alarm`](https://github.com/umni-su/umni-uni/tree/main/components/um_alarm).
 
-## Включение {/* #enable */}
+## Включение {#enable}
 
 ```ini
 CONFIG_UM_FEATURE_ALARM=y
@@ -22,7 +21,7 @@ CONFIG_UM_CFG_ALARM_DEBOUNCE_MS=50
 
 В `umni-c1` и `umni-c1-v2` вход включён на GPIO 13; в `umni-c1-mini` выключен.
 
-## Инициализация {/* #init */}
+## Инициализация {#init}
 
 ```c
 #include "um_alarm.h"
@@ -43,7 +42,7 @@ void app_main(void)
 В `main.c` используется `UM_ALARM_EDGE_BOTH` без внутренних подтяжек и с
 антидребезгом 400 мс.
 
-## API {/* #api */}
+## API {#api}
 
 Заголовок: `include/um_alarm.h`.
 
@@ -60,7 +59,7 @@ void app_main(void)
 Режимы фронта: `UM_ALARM_EDGE_FALLING`, `UM_ALARM_EDGE_RISING`,
 `UM_ALARM_EDGE_BOTH`.
 
-## Как работает {/* #how */}
+## Как работает {#how}
 
 1. ISR в IRAM фиксирует фронт и проверяет время с прошлого срабатывания.
 2. Событие кладётся в очередь FreeRTOS.
@@ -70,7 +69,7 @@ Callback выполняется в задаче компонента, а не в
 логирование и вызывать `um_event_publish()`, но не стоит блокировать задачу
 надолго.
 
-## Использование в автоматизациях {/* #automations */}
+## Использование в автоматизациях {#automations}
 
 Компонент сам не публикует события. Если нужно управлять выходами по тревоге,
 вызовите `um_event_publish()` из callback:
@@ -88,7 +87,7 @@ static void on_alarm(bool state, void *arg)
 }
 ```
 
-## Ограничения {/* #limitations */}
+## Ограничения {#limitations}
 
 - **Нет REST-эндпоинта.** Состояние и счётчик доступны только через C API.
 - **Нет NVS.** Счётчик живёт до перезагрузки.

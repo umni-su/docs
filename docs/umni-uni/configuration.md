@@ -5,7 +5,7 @@ sidebar_position: 6
 description: "Как устроены sdkconfig.defaults, UMNI_DEVICE, Kconfig и разметка flash в UMNI Uni."
 ---
 
-## Порядок defaults {/* #defaults-order */}
+## Порядок defaults {#defaults-order}
 
 Итоговый `sdkconfig` собирается из нескольких файлов. Поздние переопределяют
 ранние:
@@ -22,7 +22,7 @@ sdkconfig.defaults
 mbedTLS/lwIP/Wi-Fi. Состав функций остаётся в профиле устройства; не добавляйте
 туда `CONFIG_UM_FEATURE_*`.
 
-## UMNI_DEVICE и функции {/* #device-vs-features */}
+## UMNI_DEVICE и функции {#device-vs-features}
 
 `UMNI_DEVICE` — CMake-cache переменная, не Kconfig-символ. Она:
 
@@ -32,7 +32,7 @@ mbedTLS/lwIP/Wi-Fi. Состав функций остаётся в профил
 Сама по себе она ничего не включает. Состав функций задают
 `CONFIG_UM_FEATURE_*`, а пины и параметры — `CONFIG_UM_CFG_*`.
 
-## Смена профиля {/* #change-profile */}
+## Смена профиля {#change-profile}
 
 Правильный способ:
 
@@ -44,7 +44,7 @@ idf.py build
 `set-target` удаляет старый `sdkconfig` (переименовывает в `sdkconfig.old`) и
 очищает `build/`. Без этого defaults не применятся.
 
-## menuconfig {/* #menuconfig */}
+## menuconfig {#menuconfig}
 
 ```bash
 idf.py menuconfig
@@ -57,11 +57,11 @@ idf.py menuconfig
    общий `sdkconfig.defaults`;
 2. пересоздайте `sdkconfig` через `set-target`.
 
-## Как добавить функцию или параметр {/* #add-option */}
+## Как добавить функцию или параметр {#add-option}
 
 Новые опции добавляются в `main/Kconfig.projbuild`:
 
-```kconfig
+```ini
 config UM_FEATURE_MY
     bool "My feature"
     default n
@@ -82,7 +82,7 @@ CONFIG_UM_CFG_MY_GPIO=21
 Не добавляйте `CONFIG_UM_FEATURE_*=y` в общий `sdkconfig.defaults`: там всё
 выключено, включение должно быть в профиле.
 
-:::note[ADC-каналы]
+::: info ADC-каналы
 
 `CONFIG_UM_CFG_AI*_ADC_CHANNEL` и `NTC*_ADC_CHANNEL` — вычисляемые значения от
 `choice`. Меняйте choice-символ, например
@@ -90,7 +90,7 @@ CONFIG_UM_CFG_MY_GPIO=21
 
 :::
 
-## Версия прошивки {/* #version */}
+## Версия прошивки {#version}
 
 Версия задаётся в `sdkconfig.defaults`:
 
@@ -101,7 +101,7 @@ CONFIG_UMNI_FW_VERSION="1.0.3"
 После правки нужен новый `sdkconfig` (`set-target`) или ручная правка текущего
 `sdkconfig`.
 
-## Разметка flash {/* #flash-layout */}
+## Разметка flash {#flash-layout}
 
 Сейчас используется `partitions.csv`, 4 МБ:
 
@@ -122,7 +122,7 @@ Coredump сейчас **выключен**, раздела `coredump` в дей�
 Любое изменение разметки требует `erase-flash` и проверки, что образ влезает в
 OTA-слот.
 
-## Защита от частых переключений {/* #switch-guard */}
+## Защита от частых переключений {#switch-guard}
 
 В `configs/um_switch_guard.h` заданы минимальные паузы между переключениями:
 
