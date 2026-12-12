@@ -1,0 +1,8 @@
+{
+  "POWER": ["VIN", "G"],
+  "J1": ["DC+", "DC+", "OC1", "G"],
+  "INPUTS": ["IN1", "IN2", "G", "IN3", "IN4", "G", "IN5", "IN6", "G"],
+  "J3": ["OT", "OT", "T1", "G", "T2", "G", "5V", "OW", "G"],
+  "RELAYS1": ["COM1", "NO1", "COM2", "NO2", "COM3", "NO3", "COM4", "NO4"],
+  "RELAYS2": ["COM5", "NO5", "COM6", "NO6", "COM7", "NO7", "COM8", "NO8"]
+}
