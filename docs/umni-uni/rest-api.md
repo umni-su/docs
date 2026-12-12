@@ -83,7 +83,7 @@ Authorization: Bearer <token>
 | `POST /api/settings` | Только секция `opentherm` при праве `opentherm` |
 | `POST /api/beep` | По праву `buzzer` |
 | `POST /api/rf/scan` | По праву `rf433` |
-| `GET /api/configuration`, `/api/reboot`, `/api/ota/*`, `/api/trust/*`, `/api/automations`, `/api/cron`, `/api/consts`, `/api/dashboard*`, `/api/log`, `/api/storage/*`, `/api/wifi/scan` | Запрещён |
+| `GET /api/configuration`, `/api/reboot`, `/api/ota/*`, `/api/trust/*`, `/api/automations`, `/api/cron`, `/api/consts`, `/api/dashboard*`, `/api/log`, `/api/storage/*`, `/api/wifi/scan`, `/api/webhooks/test` | Запрещён |
 
 ## Все эндпоинты {#endpoints}
 
@@ -96,6 +96,7 @@ Authorization: Bearer <token>
 | `POST` | `/api/beep` | Писк бузером |
 | `POST` | `/api/opentherm/reset` | Сброс ошибки котла |
 | `POST` | `/api/settings` | Сохранить настройки секции |
+| `POST` | `/api/webhooks/test` | Отправить тестовый вебхук |
 | `POST` | `/api/state` | Текущее состояние capability |
 | `GET` | `/api/configuration` | Прочитать конфигурацию устройства |
 | `POST` | `/api/configuration` | Сохранить конфигурацию устройства |
@@ -355,13 +356,16 @@ disabled`; если `section` не передан — `Invalid arguments`.
     "eth_ip": "192.168.1.200",
     "eth_netmask": "255.255.255.0",
     "eth_gateway": "192.168.1.1",
-    "eth_dns": "8.8.8.8"
+    "eth_dns": "8.8.8.8",
+    "webhook_en": true,
+    "webhook_url": "https://example.com/hook"
   }
 }
 ```
 
 Пароли всегда `null`. **Токен возвращается открытым текстом** — считайте ответ
-секретом.
+секретом. Поля `webhook_en` и `webhook_url` присутствуют только в профилях с
+`CONFIG_UM_FEATURE_WEBHOOKS=y`.
 
 ### POST /api/configuration {#post-configuration}
 
@@ -394,6 +398,9 @@ disabled`; если `section` не передан — `Invalid arguments`.
 | `wifi_sta_*` | SSID, пароль, тип IP (`1` DHCP, `2` static), адреса |
 | `wifi_ap_ssid`, `wifi_ap_password` | Не сохраняются: SSID AP равен hostname, пароль AP — паролю STA |
 | `eth_*` | Тип IP (`1` DHCP, `2` static), адреса |
+
+Поля вебхуков (`webhook_en`, `webhook_url`) этим эндпоинтом не сохраняются —
+используйте `POST /api/settings` с секцией `webhook`.
 
 Сетевые поля валидируются до записи в NVS:
 
@@ -463,10 +470,37 @@ disabled`; если `section` не передан — `Invalid arguments`.
 - `rf433` при `{"mode":"delete","serial":...}` удаляет устройство. В остальных
   случаях нужны `serial`, `label`, `alarm`, `type`.
 - `onewire` обновляет существующий датчик по серийному номеру.
+- `webhook` принимает только `http://`/`https://`-URL с непустым хостом
+  (до 1023 байт); пустая строка удаляет URL. Успех записи в NVS проверяется,
+  ошибка возвращается как `success: false`.
 - Секции `mqtt` в текущем коде нет, хотя она встречается в старой документации.
 
 Успешный ответ обычно `{"success": true}` или `{"success": true, "data": {...}}`;
 конкретные поля зависят от секции.
+
+### POST /api/webhooks/test {#post-webhooks-test}
+
+Синхронно отправляет тестовый payload на сохранённый URL вебхука. Доступен
+только администратору и только при `CONFIG_UM_FEATURE_WEBHOOKS=y`.
+
+```json
+{}
+```
+
+Успех — только при HTTP 2xx от получателя:
+
+```json
+{
+  "success": true,
+  "data": {
+    "message": "Test webhook sent successfully"
+  }
+}
+```
+
+При выключенных вебхуках или пустом URL — `success: false` с ошибкой
+(`Invalid state`), при неверном URL — `Invalid arguments`, при сетевой ошибке
+и 5xx — `Operation failed`, при 4xx от получателя — `Invalid peer response`.
 
 ---
 

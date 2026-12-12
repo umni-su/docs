@@ -126,7 +126,7 @@ um_webserver_register_post("/api/echo", post_echo);
 | --- | --- |
 | Система | `GET /api/systeminfo`, `GET /api/reboot` |
 | Конфигурация | `GET/POST /api/configuration`, `GET /api/conf` |
-| Настройки | `POST /api/settings` |
+| Настройки | `POST /api/settings`, `POST /api/webhooks/test` |
 | Входы/выходы | `POST /api/switch`, `POST /api/beep`, `POST /api/state` |
 | Автоматизации | `/api/automations` |
 | Расписания | `GET/PUT /api/cron` |

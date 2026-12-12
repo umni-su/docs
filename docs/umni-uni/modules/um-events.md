@@ -107,3 +107,7 @@ um_event_subscribe(UMNI_EVENT_SENSOR_CHANGED, on_sensor, NULL);
   с другой базой не увидят подписчики UMNI.
 - **Событие не гарантирует доставку в webhook.** Решение об отправке принимает
   получатель (см. `use_webhooks` и `um_webhooks_is_enabled()`).
+- **Неизменные значения периодических датчиков могут не попадать в
+  syslog/webhook.** `publish_sensor_data()` в `main` фильтрует 1-Wire/NTC/AI
+  (порог 0.1 °C / 41 отсчёт ADC, heartbeat 5 минут). Сама шина событий не
+  фильтруется: `um_automations` и peer-синхронизация получают все события.
