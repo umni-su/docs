@@ -41,6 +41,7 @@ docs/en/                      English translations only, not a copy of docs/
 docs/public/img/              published images and diagrams
 media-src/                    editable diagram sources; never published
 scripts/                      small maintenance scripts
+tools/                        media helpers (extract-altium.py, see tools/README.md)
 .github/                      CI, Pages deploy, PR template
 ```
 
@@ -101,9 +102,11 @@ docs/public/img/
   ecosystem/<page-slug>/
   devices/umni-c1/
   devices/umni-ot-01/
+  devices/_shared/               # symbol-*.svg для схем подключения
 
 media-src/
   fonts/
+  symbols/                       # make-symbols.mjs -> devices/_shared/symbol-*.svg
   umni-uni/<page-slug>/          # .drawio, .excalidraw, source SVG
   umni-uni-tool/<page-slug>/
   devices/<device>/              # EasyEDA extractor, layout JSON, SVG generators
@@ -158,6 +161,13 @@ hand.
 
 - Palette: board `#1E7B4A`, rim `#57B985`, terminal body `#37A26C`, metal
   `#C9D3CE`, dark body `#222222`, silk `#EAF6EE`.
+- Silkscreen text must not touch pads or screws: keep at least 0.6 mm clearance.
+  If an edge strip is too narrow, put the label beside the pad row, not on top of
+  it (as with `12V VIN` on UMNI-C1).
+- On UMNI-C1 the edge modules (power board, UMNI DIO MOD) plug into single-row
+  2.54 mm headers — 1×8 and 1×20; both module boards are 55 mm long and centred
+  on the board's short side. Terminal names live in `board-labels.json`, not in
+  the generator.
 - Wiring diagrams are blocks, not a board render: controller on top, adapter in
   the middle, boiler and power below. Terminal meaning (UM-OT-1 manual plus the
   silkscreen): `IN` is RX and takes the controller `TX`; `OUT` is TX and feeds

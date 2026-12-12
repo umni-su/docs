@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Датчик температуры DS18B20">
+<title>Датчик температуры DS18B20</title>
+<g fill="#F4F8F6" stroke="#3F5A4E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M22 34V26a10 10 0 0 1 20 0v8z"/>
+  <path d="M24 34v10M32 34v10M40 34v10"/>
+  <path d="M32 16v-8" stroke="#008DD2"/>
+  <circle cx="32" cy="6" r="3" fill="#CFE8F5" stroke="#008DD2"/>
+</g>
+</svg>

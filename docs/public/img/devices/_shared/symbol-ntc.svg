@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="NTC-термистор">
+<title>NTC-термистор</title>
+<g fill="#F4F8F6" stroke="#3F5A4E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="20" y="27" width="24" height="10" rx="1"/>
+  <path d="M8 32h12M44 32h12"/>
+  <path d="M16 48L44 18" stroke="#008DD2"/>
+  <path d="M44 18h-7M44 18v7" stroke="#008DD2"/>
+</g>
+</svg>

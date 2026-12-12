@@ -1,0 +1,14 @@
+{
+  "terminalPitch": 5.08,
+  "terminalDepth": 10.2,
+  "terminalMinWidth": 0.8,
+  "minHoleDiameter": 1.6,
+  "kinds": [
+    { "prefix": "DG129-5.08", "kind": "terminal", "pins": "-([0-9]+)P" },
+    { "prefix": "ESP32-DEVKIT", "kind": "module", "size": [25.4, 48.3] },
+    { "prefix": "W5599LITE", "kind": "rj45", "size": [16.0, 21.5] },
+    { "prefix": "HF46F", "kind": "relay", "size": [20.0, 7.0] },
+    { "prefix": "FP-PC817", "kind": "opto", "size": [6.5, 4.6] },
+    { "prefix": "B72207S0461K101", "kind": "varistor", "size": [3.5, 7.0] }
+  ]
+}
