@@ -90,6 +90,7 @@ Authorization: Bearer <token>
 | Метод | Путь | Назначение |
 | --- | --- | --- |
 | `GET` | `/api/systeminfo` | Системная информация, capabilities, сеть, память |
+| `GET` | `/api/diagnostics/tasks` | Остаток стека (watermark) по задачам |
 | `GET` | `/api/conf?section=` | Конфигурация секции |
 | `GET` | `/api/reboot` | Перезагрузка |
 | `POST` | `/api/switch` | Переключить выход или открытый коллектор |
@@ -217,6 +218,29 @@ Authorization: Bearer <token>
 | `storage` | SPIFFS: `mounted`, а при монтировании — `total/used/free` |
 
 `GET /api/systeminfo` разрешён peer-устройствам без прав.
+
+### `GET /api/diagnostics/tasks` {#diagnostics-tasks}
+
+Возвращает минимальный остаток стека (watermark) по известным задачам. Нужен
+для безопасного уменьшения стеков: значение — свободные байты, которые
+оставались в задаче за всё время работы. Ориентир — не опускаться ниже
+512–1024 байт запаса.
+
+Watermark в простое **не показателен**: пики дают peer-действия (HTTP/cJSON),
+OTA и сохранение конфигов. Снимайте значения после нагрузочного сценария,
+иначе можно уменьшить стек и получить stack overflow.
+
+```json
+{
+  "success": true,
+  "data": {
+    "tasks": [
+      {"name": "sensor_pub", "free": 3120},
+      {"name": "httpd", "free": 2876}
+    ]
+  }
+}
+```
 
 ### `GET /api/conf?section=…` {#conf}
 
@@ -446,7 +470,7 @@ disabled`; если `section` не передан — `Invalid arguments`.
 Тело:
 
 ```json
-{"setting": "<section>", "values": {...}}
+{"setting": "<section>", "values": {}}
 ```
 
 | `setting` | Поля `values` | Feature guard |
