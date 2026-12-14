@@ -22,6 +22,36 @@ sdkconfig.defaults
 mbedTLS/lwIP/Wi-Fi. Состав функций остаётся в профиле устройства; не добавляйте
 туда `CONFIG_UM_FEATURE_*`.
 
+## Память сети {#network-memory}
+
+В `sdkconfig.defaults.esp32` заданы консервативные значения под 320 КБ DRAM
+(ESP32 classic), чтобы оставить запас для веб-UI, интеграции и TLS:
+
+| Параметр | Значение | Зачем |
+| --- | ---: | --- |
+| `CONFIG_LWIP_TCPIP_RECVMBOX_SIZE` | 24 | глобальная очередь драйвер → TCP/IP (вместо 32) |
+| `CONFIG_LWIP_TCP_WND_DEFAULT` | 4096 | меньше pbuf в полёте на соединение |
+| `CONFIG_LWIP_TCP_SND_BUF_DEFAULT` | 4096 | то же для отправки |
+| `CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM` | 8 | ≥ `RX_BA_WIN` 6; −3,2 КБ постоянно |
+| `CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM` | 16 | ограничение пика под burst |
+| `CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM` | 16 | ограничение пика TX |
+
+Число сокетов (`CONFIG_LWIP_MAX_SOCKETS`, `httpd.max_open_sockets`) намеренно
+не уменьшается: это ломает одновременную работу веб-UI и интеграции с умным
+сервером, а память даёт не количество сокетов, а глубина очередей.
+
+AP-портал: в режиме конфигурации `max_connections=1`, в штатном AP — 2.
+Это уменьшает per-station/BA-буферы WiFi-драйвера.
+
+Модули `um_automations`, `um_cron`, `um_dashboard` и `um_consts` не держат
+вторую копию состояния в BSS: при сохранении конфига временная копия
+выделяется в heap и освобождается после записи. Это освобождает ~21 КБ DRAM.
+
+Wi-Fi можно полностью исключить из сборки: `CONFIG_UM_FEATURE_WIFI=n`.
+Это освобождает ~21 КБ DRAM и ~370 КБ flash; `um_network` при этом
+принудительно переключает устройство на Ethernet, даже если в NVS был
+сохранён WiFi-режим.
+
 ## UMNI_DEVICE и функции {#device-vs-features}
 
 `UMNI_DEVICE` — CMake-cache переменная, не Kconfig-символ. Она:
