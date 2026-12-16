@@ -25,9 +25,11 @@ description: "Три пути по документации UMNI: готовый
 ## Я разворачиваю сервер {#integrator}
 
 1. [Обзор экосистемы](/docs/ecosystem/): из чего состоит «Умный Сервер».
-2. [Исходники backend](https://github.com/umni-su/umni-ecosystem-backend) и
+2. [Развёртывание сервера](/docs/ecosystem/deployment/): установка из готовых
+   образов, окружение, обновление и локальная сборка.
+3. [Исходники backend](https://github.com/umni-su/umni-ecosystem-backend) и
    [frontend](https://github.com/umni-su/umni-ecosystem-frontend).
-3. REST API контроллера описан в документации прошивки; авторизация — через
+4. REST API контроллера описан в документации прошивки; авторизация — через
    Bearer-токен или доверенное управление `um_trust`.
 
 ## Я хочу помочь с документацией {#contributor}
