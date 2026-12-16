@@ -26,9 +26,11 @@ Pick the path that matches your task.
 ## I deploy the server {#integrator}
 
 1. [Ecosystem overview](/docs/ecosystem/): what the Smart Server consists of.
-2. [Backend source](https://github.com/umni-su/umni-ecosystem-backend) and
+2. [Server deployment](/docs/ecosystem/deployment/) (in Russian): prebuilt image
+   install, environment, updates, and local source builds.
+3. [Backend source](https://github.com/umni-su/umni-ecosystem-backend) and
    [frontend source](https://github.com/umni-su/umni-ecosystem-frontend).
-3. Controller REST API and `um_trust` authentication are documented in the
+4. Controller REST API and `um_trust` authentication are documented in the
    firmware section.
 
 ## I want to help with docs {#contributor}

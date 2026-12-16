@@ -23,6 +23,7 @@ they are different apps.
 
 - Connects UMNI controllers and reads their state.
 - Stores settings, events, and history.
+- Makes full backups of the database and files on a schedule or manually, downloads them in chunks and restores them in place (see [Backup and restore](/en/docs/ecosystem/backup/)).
 - Runs automations and scenarios.
 - Sends notifications.
 - Provides a web interface.
@@ -47,13 +48,17 @@ These details matter for deployment and debugging. See the
 
 ## Deployment {#deploy}
 
-Docker images and run instructions are published in the backend and frontend
-repositories. Production needs:
+The server is deployed with Docker from prebuilt images: PostgreSQL, backend,
+and frontend. See [Server deployment](/docs/ecosystem/deployment/) (in Russian)
+for installation steps, environment settings, updates, and local source builds.
 
-- PostgreSQL;
-- an `env_config/.env` file;
+Production needs:
+
+- a Linux server or VM with Docker Engine and Compose;
+- PostgreSQL (included in the stack);
+- an `env_config/.env` file with `APP_MODE=production`;
 - controller access to the server over HTTP;
-- a reverse proxy if the server is exposed to the internet.
+- a reverse proxy with HTTPS if the server is exposed to the internet.
 
 ::: warning Do not expose everything
 
