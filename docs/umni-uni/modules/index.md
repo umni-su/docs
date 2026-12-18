@@ -51,6 +51,7 @@ description: "Справочник по компонентам UMNI Uni: наз�
 | [`um_ntc`](/docs/umni-uni/modules/um-ntc/) | NTC-термисторы |
 | [`um_onewire`](/docs/umni-uni/modules/um-onewire/) | 1-Wire и DS18B20 |
 | [`um_rf433`](/docs/umni-uni/modules/um-rf433/) | Приёмник 433 МГц |
+| [`um_access`](/docs/umni-uni/modules/um-access/) | СКУД: Wiegand/Dallas, банки ключей, оффлайн-журнал |
 
 ## Управление {#control}
 

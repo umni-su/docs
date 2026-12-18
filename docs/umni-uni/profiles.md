@@ -18,11 +18,12 @@ description: "Профили UMNI Uni, матрица функций, распи
 | `umni-c1-mini` | Собирается | ~1,08 МБ | Урезанная C1 |
 | `umni-c1-v2` | Собирается | ~1,08 МБ | Ревизия C1 |
 | `umni-ot` | Не собирается | — | Пустой профиль, ошибка в `um_dio` |
-| `umni-skud` | Не собирается | — | Нет `configs/sdkconfig.defaults.umni-skud` |
+| `umni-skud` | Собирается | dev ~1,20 МБ | Контроллер СКУД: Wiegand/Dallas, `keys`/`events` по 256 КБ, OTA 1,5 МБ; без OT/RF433/ADC |
 
 OTA-слот в текущей `partitions.csv` — **1,875 МБ**. Production-образы занимают
 около 1,08–1,09 МБ, то есть запас есть, но его нужно проверять после добавления
-зависимостей.
+зависимостей. Профиль `umni-skud` использует `partitions-skud.csv` с OTA-слотом
+**1,5 МБ** и отдельными SPIFFS-разделами `keys` и `events` по 256 КБ.
 
 ::: warning Не обещайте сборку без проверки
 
@@ -53,10 +54,16 @@ OTA-слот в текущей `partitions.csv` — **1,875 МБ**. Production-�
 | Автоматизации | y | y | y |
 | Cron и журнал | y | y | y |
 | Дашборд | y | y | y |
+| СКУД (`um_access`: Wiegand/Dallas) | n | n | n |
 
 `umni-ot` — пустой профиль: все функции выключены. Он пока не собирается, потому
-что `um_dio` требует индексы входов и выходов, которых нет при выключенных
-`UM_FEATURE_INPUTS` / `UM_FEATURE_OUTPUTS`.
+что часть компонентов не закрыта guard-ами для отключённых фич.
+
+`umni-skud` — отдельный профиль: `ACCESS`/`WIEGAND`/`DALLAS` включены,
+Ethernet+Wi-Fi/webserver/webhooks/trust/log/automations включены; OpenTherm,
+RF433, ADC/NTC, 1-Wire-датчики, PCF8574 IO/OC и buzzer выключены. Распиновка:
+Wiegand D0/D1 = GPIO 34/35, Dallas = GPIO 32; разделы `keys` и `events` по
+256 КБ, OTA-слоты 1,5 МБ (`partitions-skud.csv`).
 
 ## Распиновка {#pinout}
 
