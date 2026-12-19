@@ -34,6 +34,11 @@ um_webserver_register_static_fallback();   /* catch-all GET — последни
 | `PUT` | `/api/storage/file?name=<file>` | Загрузить/заменить файл |
 | `POST` | `/api/storage/format?confirm=FORMAT` | Отформатировать раздел |
 
+Для профиля `umni-skud` доступны дополнительные разделы через query-параметр
+`mount`: `mount=keys` — `/keys` (банки ключей `wiegand.txt`, `dallas.txt`),
+`mount=events` — `/events` (сегменты журнала). Формат применяется к основному
+разделу `/spiffs`; после загрузки ключей нужна перезагрузка устройства.
+
 ### Авторизация {#auth}
 
 Только локальный администратор: `Authorization: Bearer <token>` или

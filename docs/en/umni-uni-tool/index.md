@@ -24,6 +24,10 @@ firmware web interface.
 - Update firmware over OTA.
 - Receive syslog over UDP for diagnostics.
 - Work with multiple controllers.
+- Bind to the **Smart Server** and use the Presence voice assistant: text
+  requests, push-to-talk audio upload, and speech playback when the local STT
+  and TTS models are prepared on the server. Details are currently in Russian:
+  [Voice assistant and API](/docs/ecosystem/presence/voice/).
 
 App screens:
 
@@ -34,6 +38,7 @@ App screens:
 | DIO | Digital inputs and outputs |
 | 1-Wire | DS18B20 temperature sensors |
 | RF433 | RF device scanning and control |
+| Smart Server → Voice assistant | Server binding, text requests, PTT input, history and speech playback |
 
 | Home | Climate |
 | --- | --- |
@@ -86,6 +91,28 @@ On Linux, macOS, and Android, ports below 1024 require elevated privileges. Pick
 a port above 1024 if you do not want to run the app as administrator.
 
 :::
+
+## Smart Server and voice {#smart-server}
+
+The **Smart Server → Voice assistant** section binds the tool to a server using
+its URL and an account with the `presence:voice` permission. The access token is
+saved in `smart-server.json`; the password is stored separately in the OS
+credential store (Windows Credential Manager / macOS Keychain / Secret Service)
+via Rust keyring and is never written to `smart-server.json`. On `401` the tool
+re-authenticates with the saved password and retries the request; **Forget
+binding** removes both the token and the saved password. On platforms without a
+secure store (for example Android without native wiring), only the token is
+kept and you have to sign in again after it expires.
+
+Text requests work immediately after binding. The push-to-talk microphone button
+is enabled when `/api/voice/status` reports `stt.available: true`; speech playback
+is enabled when it reports `tts.available: true`. The server uses local
+`faster-whisper` (model `small`) and `Piper` speech; they become available after
+the models are prepared in `storage/models/voice/` and enabled in
+`env_config/.env`. If a provider is disabled or a model is missing, the status
+returns `available: false` with a reason in `detail`, and audio endpoints return
+`503`; text commands keep working. Full reference (in Russian):
+[Voice assistant and API](/docs/ecosystem/presence/voice/).
 
 ## Limitations {#limitations}
 

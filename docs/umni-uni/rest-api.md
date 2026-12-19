@@ -80,9 +80,10 @@ Authorization: Bearer <token>
 | `GET /api/conf?section=...` | По праву capability секции |
 | `POST /api/state` | По праву запрошенной capability |
 | `POST /api/switch` | По праву `outN` / `ocN` |
-| `POST /api/settings` | Только секция `opentherm` при праве `opentherm` |
+| `POST /api/settings` | Только секция `opentherm` при праве `opentherm`; секция `access` при праве `access` |
 | `POST /api/beep` | По праву `buzzer` |
 | `POST /api/rf/scan` | По праву `rf433` |
+| `/api/access/*` | По праву `access` |
 | `GET /api/configuration`, `/api/reboot`, `/api/ota/*`, `/api/trust/*`, `/api/automations`, `/api/cron`, `/api/consts`, `/api/dashboard*`, `/api/log`, `/api/storage/*`, `/api/wifi/scan`, `/api/webhooks/test` | Запрещён |
 
 ## Все эндпоинты {#endpoints}
@@ -109,6 +110,11 @@ Authorization: Bearer <token>
 | `POST` | `/api/storage/format?confirm=FORMAT` | Отформатировать `/spiffs` |
 | `GET` | `/api/wifi/scan` | Сканировать Wi-Fi |
 | `POST` | `/api/rf/scan` | Запустить RF433-сканирование |
+| `GET` | `/api/access/state` | Состояние СКУД, журнала и сервера |
+| `GET` | `/api/access/events?since=&limit=` | События журнала СКУД |
+| `POST` | `/api/access/scan` | Режим поиска СКУД (`{"enable":true}`) |
+| `POST` | `/api/access/keys` | Добавить/удалить/очистить ключи банка |
+| `POST` | `/api/access/events/clear` | Очистить журнал событий |
 | `GET` | `/api/automations` | Список автоматизаций |
 | `POST` | `/api/automations` | Создать автоматизацию |
 | `POST` | `/api/automations/{id}/active` | Включить/выключить правило |
@@ -484,6 +490,7 @@ disabled`; если `section` не передан — `Invalid arguments`.
 | `automations` | `en` (bool) | — |
 | `rf433` | `serial`, `label`, `alarm`, `type`; `mode: "delete"` для удаления | `RF433` |
 | `onewire` | `serial`, `active`, `label`, `calibration` | `ONEWIRE` |
+| `access` | `en` (bool), `url` (string) — сервер доставки событий СКУД | `ACCESS` |
 
 Особенности:
 
@@ -576,6 +583,8 @@ disabled`; если `section` не передан — `Invalid arguments`.
 | `inp1`…`inp6` | `{"value": true}` |
 | `out1`…`out8` | `{"value": false}` |
 | `onewire` | Массив датчиков с `serial`, `temp`, `value`, `active`, `calibration`, `history` |
+| `wiegand` / `dallas` | Банк ключей и последнее считывание (`keys`, `count`, `max`, `last`, `scan`) |
+| `access` | Сервер, журнал (`last_seq`, `ack_seq`, `pending`, `dropped`) и счётчики банков |
 
 История (`data.history`) добавляется, если для capability есть store. Для
 OpenTherm история пока не пишется.
@@ -953,9 +962,9 @@ OpenTherm. Полное описание схемы и ограничений �
 
 | Метод | Путь | Назначение |
 | --- | --- | --- |
-| `GET` | `/api/storage/list?all=0` | Файлы в `/spiffs`; `all=1` показывает `.bak/.new` |
-| `GET` | `/api/storage/file?name=<file>` | Скачать файл (octet-stream, чанками) |
-| `PUT` | `/api/storage/file?name=<file>` | Загрузить файл (до 32 КБ) |
+| `GET` | `/api/storage/list?all=0` | Файлы в `/spiffs`; `all=1` показывает `.bak/.new`; `mount=keys\|events` — раздел ключей/журнала |
+| `GET` | `/api/storage/file?name=<file>` | Скачать файл (octet-stream, чанками); поддерживает `mount=keys\|events` |
+| `PUT` | `/api/storage/file?name=<file>` | Загрузить файл (до 32 КБ); поддерживает `mount=keys\|events` |
 | `POST` | `/api/storage/format?confirm=FORMAT` | Отформатировать раздел |
 
 `GET /api/storage/list`:
@@ -978,6 +987,11 @@ OpenTherm. Полное описание схемы и ограничений �
 `need_reboot: true`: после восстановления конфигов нужна перезагрузка.
 Формат требует `confirm=FORMAT` (или заголовок `X-UMNI-Confirm: FORMAT`),
 удаляет все файлы раздела и не затрагивает NVS.
+
+Для профиля `umni-skud` параметр `mount=keys` адресует `/keys` (`wiegand.txt`,
+`dallas.txt`), `mount=events` — `/events` (сегменты журнала). Формат и загрузка
+через backup не меняют RAM-состояние до перезагрузки; после загрузки ключей
+требуется reboot. Бинарный журнал событий лучше не редактировать вручную.
 
 ---
 

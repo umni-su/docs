@@ -56,7 +56,11 @@ description: "Компоненты UMNI Uni, шина событий, хране
 
 ## Взаимодействие {#interaction}
 
-- Компоненты общаются через шину событий `um_events` (`UMNI_EVENT_BASE`).
+- Компоненты общаются через шину событий `um_events` (`UMNI_EVENT_BASE`), а
+набор возможностей устройства — `um_capabilities`. Для каждого нового
+компонента/фичи (например, `um_access`: `access`, `wiegand`, `dallas`) обновляйте
+`base_config.h`, `um_capabilities`, `main.c`, `um_webserver`, `um_trust`,
+`um_automations` и документацию.
 - Набор возможностей — `um_capabilities` (битовая маска и имена).
 - Конфиги — JSON в `/spiffs` (`um_storage`/`um_store`) плюс NVS (`um_nvs`).
 - REST API и OTA — `um_webserver`; авторизация — `um_trust`
