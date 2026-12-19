@@ -25,13 +25,19 @@ they are different apps.
 - Stores settings, events, and history.
 - Makes full backups of the database and files on a schedule or manually, downloads them in chunks and restores them in place (see [Backup and restore](/en/docs/ecosystem/backup/)).
 - Runs automations and scenarios.
+- Stores **Presence** zones with cameras, camera areas, sensors, devices, gentle
+  assistance rules, and a deterministic text voice API. The new pages are
+  currently in Russian only: [Presence](/docs/ecosystem/presence/) and
+  [Voice assistant and API](/docs/ecosystem/presence/voice/).
 - Sends notifications.
 - Provides a web interface.
 - Supports trusted control between devices.
 
 Some features are still in development: RF433/Zigbee/Tuya integrations, video
-analytics, and separate services. Check the backend and frontend READMEs for the
-current status instead of old articles.
+analytics, Presence rule execution, and separate services. Local STT/TTS
+(faster-whisper and Piper) are connected when their models are prepared.
+Check the backend and frontend READMEs for the current status instead of old
+articles.
 
 ## Backend notes {#backend}
 
