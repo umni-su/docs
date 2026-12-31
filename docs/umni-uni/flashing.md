@@ -59,22 +59,72 @@ idf.py -p COM29 erase-otadata
 Подробности авторизации — в
 [`components/um_trust/README.md`](https://github.com/umni-su/umni-uni/blob/main/components/um_trust/README.md).
 
+## Прошивка через ESP Launchpad (браузер) {#esp-launchpad}
+
+[ESP Launchpad](https://espressif.github.io/esp-launchpad/) умеет прошивать ESP32
+прямо из браузера через Web Serial — без `idf.py` и esptool. Нужен настольный
+Chrome или Edge (Firefox/Safari Web Serial не поддерживают).
+
+1. Откройте <https://espressif.github.io/esp-launchpad/> и перейдите на вкладку
+   **Custom firmware** («Choose your own built firmware image from local
+   storage to flash and use»).
+2. Подключите плату по USB и закройте всё, что занимает порт: `idf.py monitor`,
+   терминалы, другой веб-флашер. Если контроллер не переходит в режим
+   загрузки сам, зажмите **BOOT**, кратко нажмите **EN/RST** и отпустите
+   **BOOT**.
+3. Нажмите **Connect** и выберите COM-порт платы.
+4. Для полной прошивки добавьте четыре файла из каталога сборки и укажите
+   каждому свой **Flash Address** (кнопка **Add File** / перетаскивание файла):
+
+| Flash Address | Файл (пример для `umni-c1`) | Что это |
+| --- | --- | --- |
+| `0x1000` | `build-c1/bootloader/bootloader.bin` | загрузчик |
+| `0x8000` | `build-c1/partition_table/partition-table.bin` | таблица разделов |
+| `0x10000` | `build-c1/ota_data_initial.bin` | начальные OTA-метаданные (`ota_0`) |
+| `0x40000` | `build-c1/umni-c1.bin` | прошивка профиля |
+
+Имя файла приложения совпадает с профилем: `build-<профиль>/<UMNI_DEVICE>.bin`
+(`umni-c1.bin`, `umni-c1-mini.bin`, `umni-c1-v2.bin`). Адреса `0x1000`, `0x8000`
+и `0x10000` фиксированы для ESP32, а `0x40000` — это начало раздела `ota_0` в
+`partitions.csv`. Если таблица разделов менялась, сверьтесь с
+`build-<профиль>/flash_args`.
+
+5. Нажмите **Program**, дождитесь окончания записи и перезагрузите плату
+   (кнопка **EN/RST** или отключение питания).
+
+::: info
+
+Режим и частота flash (`dio`, 40 МГц, размер 4 МБ) уже заданы в заголовках
+образов — отдельно их указывать не нужно.
+
+Файлы из `releases/*.bin` содержат только приложение: для полной прошивки через
+ESP Launchpad нужны также `bootloader.bin`, `partition-table.bin` и
+`ota_data_initial.bin` из каталога сборки.
+
+ESP Launchpad не стирает flash целиком. Если плата ранее использовалась или
+таблица разделов могла отличаться, сначала выполните
+`idf.py -p COMx erase-flash` (или `erase-flash` в esptool): иначе останутся
+старые NVS/SPIFFS-настройки. Для обновления только приложения на уже прошитой
+плате достаточно записать `<UMNI_DEVICE>.bin` по адресу `0x40000`.
+
+:::
+
 ## Ручная прошивка через esptool {#esptool}
 
 Если `idf.py` недоступен, можно прошить собранные файлы напрямую. Команда
-соответствует `build/flash_args`:
+соответствует `build-<профиль>/flash_args` (для `umni-c1` — `build-c1/flash_args`):
 
 ```powershell
 python -m esptool --chip esp32 -b 460800 --before default-reset --after hard-reset write-flash `
   --flash-mode dio --flash-size 4MB --flash-freq 40m `
-  0x1000 build\bootloader\bootloader.bin `
-  0x8000 build\partition_table\partition-table.bin `
-  0x10000 build\ota_data_initial.bin `
-  0x40000 build\umni-uni.bin
+  0x1000 build-c1\bootloader\bootloader.bin `
+  0x8000 build-c1\partition_table\partition-table.bin `
+  0x10000 build-c1\ota_data_initial.bin `
+  0x40000 build-c1\umni-c1.bin
 ```
 
 Адрес `0x40000` соответствует текущей таблице `partitions.csv`. Если таблица
-разделов менялась, сверьтесь с `build/flash_args`.
+разделов менялась, сверьтесь с `build-<профиль>/flash_args`.
 
 ## После прошивки {#after-flash}
 
